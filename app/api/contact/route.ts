@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Contact from "@/models/Contact";
-import { lumynEmailLayout, sendLumynEmail } from "@/lib/resend";
+import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
 
 function escapeHtml(value: string) {
   return value
@@ -49,13 +49,13 @@ export async function POST(request: NextRequest) {
 
     const adminEmail = process.env.LUMYN_ADMIN_EMAIL;
     if (adminEmail) {
-      sendLumynEmail({
+      sendHephanEmail({
         to: adminEmail,
-        subject: `New Lumyn inquiry from ${name.trim()}`,
+        subject: `New Hephan inquiry from ${name.trim()}`,
         replyTo: email.toLowerCase().trim(),
-        html: lumynEmailLayout({
-          title: "New Lumyn inquiry",
-          intro: `${escapeHtml(name.trim())} sent a message through the Lumyn website.`,
+        html: hephanEmailLayout({
+          title: "New Hephan inquiry",
+          intro: `${escapeHtml(name.trim())} sent a message through the Hephan website.`,
           body: `
             <p><strong style="color:#ffffff;">Email:</strong> ${escapeHtml(email.toLowerCase().trim())}</p>
             <p><strong style="color:#ffffff;">Message:</strong></p>

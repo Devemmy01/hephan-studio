@@ -53,7 +53,7 @@ export const ACADEMY_CERTIFICATE_PRICE_CENTS = 200;
 export const REFERRALS_PER_DIAMOND = 10;
 export const DIAMONDS_TO_UNLOCK_CERTIFICATE = 2;
 export const ACADEMY_TUTOR_NAME = "Astra";
-export const ACADEMY_TUTOR_ROLE = "Lumyn Academy learning agent";
+export const ACADEMY_TUTOR_ROLE = "Hephan Academy learning agent";
 
 export type YouTubeLessonVideo = {
   videoId: string;
@@ -183,7 +183,7 @@ function isVaguePracticeItem(value: string) {
 }
 
 export const ACADEMY_WORKSPACE_LAB =
-  "Complete the entire project in Lumyn Academy's built-in workspace. Use its files, preview, terminal evidence, and notes; do not use an external editor, repository, deployment, sandbox, or project link.";
+  "Complete the entire project in Hephan Academy's built-in workspace. Use its files, preview, terminal evidence, and notes; do not use an external editor, repository, deployment, sandbox, or project link.";
 
 const externalProjectLinkPattern =
   /(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|dev|app|co|me|ai)(?:\/\S*)?\b/i;
@@ -470,7 +470,7 @@ export type GeneratedCourse = {
 };
 
 export function ensureInSystemFinalProject(course: GeneratedCourse) {
-  const fallbackFinalProject = `Build a self-contained capstone for ${course.courseTitle} entirely inside the Lumyn Academy workspace, then submit its files, preview or terminal evidence, and implementation notes through the system.`;
+  const fallbackFinalProject = `Build a self-contained capstone for ${course.courseTitle} entirely inside the Hephan Academy workspace, then submit its files, preview or terminal evidence, and implementation notes through the system.`;
   const finalProject = requiresExternalProjectWork(course.finalProject)
     ? fallbackFinalProject
     : course.finalProject;
@@ -497,7 +497,7 @@ export function ensureInSystemFinalProject(course: GeneratedCourse) {
       phases: plan.phases.map((phase) => ({
         ...phase,
         instructions: requiresExternalProjectWork(phase.instructions)
-          ? `Complete the ${phase.title} phase entirely in the Lumyn Academy workspace.`
+          ? `Complete the ${phase.title} phase entirely in the Hephan Academy workspace.`
           : phase.instructions,
         evidence: safeItems(phase.evidence, [
           "Academy workspace files",
@@ -660,7 +660,7 @@ export const mentorshipSteps = [
   {
     title: "Get matched",
     description:
-      "Lumyn reviews your application and confirms the right roadmap, cadence, and expectations.",
+      "Hephan reviews your application and confirms the right roadmap, cadence, and expectations.",
   },
   {
     title: "Build weekly",
@@ -699,7 +699,7 @@ export const academyTestimonials = [
 
 export const academyFaqs = [
   {
-    question: "Is Lumyn Academy beginner-friendly?",
+    question: "Is Hephan Academy beginner-friendly?",
     answer:
       "Yes. Every course has a beginner, intermediate, and advanced track, so you can start from fundamentals or move faster if you already have experience.",
   },

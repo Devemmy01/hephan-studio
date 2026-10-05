@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Resend my download links",
-    description: "Get fresh download links for a Lumyn field guide you already purchased.",
+    description: "Get fresh download links for a Hephan guide you already purchased.",
     path: "/guides/resend",
     noIndex: true,
   });

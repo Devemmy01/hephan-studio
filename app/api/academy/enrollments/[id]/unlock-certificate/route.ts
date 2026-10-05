@@ -52,7 +52,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
     if (body?.method === "payment") {
       if (!isFlutterwaveConfigured()) {
         return NextResponse.json(
-          { error: "Payments are temporarily unavailable. Please contact Lumyn support." },
+          { error: "Payments are temporarily unavailable. Please contact Hephan support." },
           { status: 503 },
         );
       }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
           customer: { email: student.email, name: student.name ?? student.email },
           meta: { studentUid: decoded.uid, enrollmentId: id },
           customizations: {
-            title: "Lumyn Academy Certificate",
+            title: "Hephan Academy Certificate",
             description: "Unlock your course completion certificate",
           },
         }),

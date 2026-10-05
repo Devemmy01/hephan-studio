@@ -1740,7 +1740,7 @@ export default function StudentDashboard() {
       <header className="z-40 border-b border-transparent bg-[#f2f1ed] dark:bg-[#08090c] lg:sticky lg:top-0 lg:border-black/[0.08] lg:bg-[#f8f7f4]/90 lg:backdrop-blur-2xl lg:dark:border-white/[0.08] lg:dark:bg-[#0b0c10]/90">
         <div className="mx-auto hidden h-[72px] max-w-[1720px] items-center justify-between gap-4 px-4 sm:px-6 lg:flex lg:px-8">
           <div className="flex items-center gap-4">
-            <AcademyHomeLink label="Open Lumyn Academy in browser">
+            <AcademyHomeLink label="Open Hephan Academy in browser">
               <AcademyLogo compact />
             </AcademyHomeLink>
             
@@ -1857,7 +1857,7 @@ export default function StudentDashboard() {
         </div>
         <div className="academy-safe-top mx-auto px-5 pb-6 sm:px-6 lg:hidden">
           <div className="flex items-start justify-between gap-4">
-            <AcademyHomeLink label="Open Lumyn Academy in browser">
+            <AcademyHomeLink label="Open Hephan Academy in browser">
               <AcademyLogo className="pt-1" />
             </AcademyHomeLink>
             <div className="flex items-center gap-3">

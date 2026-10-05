@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
   try {
     if (!isFlutterwaveConfigured()) {
       return NextResponse.json(
-        { error: "Payments are temporarily unavailable. Please contact Lumyn support." },
+        { error: "Payments are temporarily unavailable. Please contact Hephan support." },
         { status: 503 },
       );
     }
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
         customer: { email: student.email, name: student.name ?? student.email },
         meta: { studentUid: decoded.uid },
         customizations: {
-          title: "Lumyn Academy AI Tutor",
+          title: "Hephan Academy AI Tutor",
           description: "Monthly subscription for Astra, your AI tutor",
         },
       }),

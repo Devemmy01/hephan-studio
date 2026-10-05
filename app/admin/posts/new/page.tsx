@@ -3,7 +3,7 @@ import PostEditor from "@/components/admin/PostEditor";
 
 export const metadata: Metadata = {
   title: "Create Post | Admin",
-  description: "Create and publish a new blog post in the Lumyn admin panel.",
+  description: "Create and publish a new blog post in the Hephan admin panel.",
 };
 
 export default function NewPostPage() {

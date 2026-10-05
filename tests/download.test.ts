@@ -16,7 +16,7 @@ import { uploadGuideFile, guideFilename } from "@/lib/store/files";
 import { generateDownloadToken } from "@/lib/store/download-tokens";
 import { GET } from "@/app/api/store/download/[token]/route";
 
-const TEST_EMAIL = "test-download@lumyn-test.invalid";
+const TEST_EMAIL = "test-download@hephan-test.invalid";
 const PRODUCT_A = "test-product-a";
 const PRODUCT_B = "test-product-b";
 const cleanupTokens: string[] = [];

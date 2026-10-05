@@ -13,7 +13,7 @@ interface PageProps {
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Checkout",
-    description: "Complete your purchase of a Lumyn field guide.",
+    description: "Complete your purchase of a Hephan guide.",
     path: "/guides/checkout",
     noIndex: true,
   });

@@ -174,7 +174,7 @@ export default function EmployerCostClient() {
     <div className="print-area space-y-6 rounded-2xl border p-6" style={{ borderColor: "var(--border-primary)" }}>
       <div className="hidden items-center justify-between border-b-2 pb-4 print:flex" style={{ borderColor: "#FF4B1F" }}>
         <span className="text-lg font-bold" style={{ color: "#17131f" }}>
-          Lumyn.
+          Hephan.
         </span>
         <div className="text-right">
           <p className="text-sm font-bold" style={{ color: "#FF4B1F" }}>
@@ -209,7 +209,7 @@ export default function EmployerCostClient() {
       </div>
 
       <p className="hidden border-t pt-4 text-[10px] print:block" style={{ borderColor: "#e5e7eb", color: "#9ca3af" }}>
-        Generated with Lumyn&apos;s free employer cost calculator — lumynhq.studio/tools
+        Generated with Hephan&apos;s free employer cost calculator — lumynhq.studio/tools
       </p>
     </div>
   );

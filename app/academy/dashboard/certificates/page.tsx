@@ -8,7 +8,7 @@ import AcademyCourse from "@/models/AcademyCourse";
 import AcademyEnrollment from "@/models/AcademyEnrollment";
 import AcademyStudent from "@/models/AcademyStudent";
 
-export const metadata: Metadata = { title: "Certificates | Lumyn Academy" };
+export const metadata: Metadata = { title: "Certificates | Hephan Academy" };
 export const dynamic = "force-dynamic";
 
 type PageProps = {
@@ -26,7 +26,7 @@ async function findCertificateRecord(certificateId: string) {
     return {
       studentUid: enrollment.studentUid,
       certificate: enrollment.certificate,
-      courseTitle: catalogCourse?.content?.courseTitle ?? "a Lumyn Academy course",
+      courseTitle: catalogCourse?.content?.courseTitle ?? "a Hephan Academy course",
     };
   }
 
@@ -37,7 +37,7 @@ async function findCertificateRecord(certificateId: string) {
     return {
       studentUid: legacyCourse.studentUid,
       certificate: legacyCourse.certificate,
-      courseTitle: legacyCourse.course?.courseTitle ?? "a Lumyn Academy course",
+      courseTitle: legacyCourse.course?.courseTitle ?? "a Hephan Academy course",
     };
   }
 
@@ -57,7 +57,7 @@ export default async function AcademyCertificatesPage({ searchParams }: PageProp
     record.certificate.certificateName?.trim() ||
     student?.certificateName?.trim() ||
     student?.name?.trim() ||
-    "Lumyn Academy Student";
+    "Hephan Academy Student";
   const issuedAt = new Date(record.certificate.issuedAt).toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
@@ -102,7 +102,7 @@ export default async function AcademyCertificatesPage({ searchParams }: PageProp
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/72 sm:text-base">
                 This certificate recognizes successful completion of{" "}
                 <strong className="text-white">{record.courseTitle}</strong>{" "}
-                by Lumyn Academy.
+                by Hephan Academy.
               </p>
               <div className="mt-8 grid max-w-xs gap-4">
                 <div className="rounded-2xl border border-white/12 bg-white/[0.045] p-4">
@@ -123,7 +123,7 @@ export default async function AcademyCertificatesPage({ searchParams }: PageProp
                   Credential
                 </p>
                 <h2 className="mt-2 text-lg font-black uppercase tracking-[0.05em] text-white">
-                  Lumyn Academy
+                  Hephan Academy
                 </h2>
                 <p className="mt-4 text-sm leading-6 text-white/58">
                   Issued for completing the course requirements, practical work,

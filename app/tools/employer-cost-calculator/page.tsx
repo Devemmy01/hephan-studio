@@ -38,7 +38,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "Lumyn Employer Cost Calculator",
+      name: "Hephan Employer Cost Calculator",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "NGN" },

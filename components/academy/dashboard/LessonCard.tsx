@@ -214,7 +214,7 @@ export function LessonCard({
               )}
               <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-white/60">
                 {lesson.videoLearningGoal ??
-                  "Watch a strong visual explanation first, then use Lumyn for practice and assessment."}
+                  "Watch a strong visual explanation first, then use Hephan for practice and assessment."}
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
@@ -1568,7 +1568,7 @@ function buildHtmlPreview(
   const bodyHasMarkup =
     bodyContent.replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
   if (!bodyHasMarkup && !js.trim()) {
-    return `<!doctype html><html><head>${previewStyle}</head><body><main class="lumyn-empty-preview"><div><p>No visible output yet</p><h1>Your HTML body is empty.</h1><span>Add something between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>, like <code>&lt;h1&gt;Hello&lt;/h1&gt;</code>, then click Run code.</span></div></main></body></html>`;
+    return `<!doctype html><html><head>${previewStyle}</head><body><main class="hephan-empty-preview"><div><p>No visible output yet</p><h1>Your HTML body is empty.</h1><span>Add something between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>, like <code>&lt;h1&gt;Hello&lt;/h1&gt;</code>, then click Run code.</span></div></main></body></html>`;
   }
 
   const script = `${buildPreviewScript(js)}${buildPreviewNavigation(htmlPages, js)}`;
@@ -1592,7 +1592,7 @@ function buildHtmlPreview(
 function buildPreviewScript(js: string) {
   if (!js.trim()) return "";
   const serialized = JSON.stringify(js).replace(/<\/script/gi, "<\\/script");
-  return `<script>const lumynOutput=document.getElementById('output');const lumynWrite=(...args)=>{if(!lumynOutput)return;lumynOutput.textContent+=args.map(v=>typeof v==='object'?JSON.stringify(v,null,2):String(v)).join(' ')+'\\n';};const originalLog=console.log;const originalError=console.error;console.log=(...args)=>{originalLog(...args);lumynWrite(...args);};console.error=(...args)=>{originalError(...args);lumynWrite('Error:',...args);};try{(0,eval)(${serialized})}catch(error){lumynWrite('Error:',error.message)}if(lumynOutput&&!lumynOutput.textContent.trim())lumynOutput.textContent='Code ran. Use console.log(...) to print here, or update the page from script.js.';<\/script>`;
+  return `<script>const hephanOutput=document.getElementById('output');const hephanWrite=(...args)=>{if(!hephanOutput)return;hephanOutput.textContent+=args.map(v=>typeof v==='object'?JSON.stringify(v,null,2):String(v)).join(' ')+'\\n';};const originalLog=console.log;const originalError=console.error;console.log=(...args)=>{originalLog(...args);hephanWrite(...args);};console.error=(...args)=>{originalError(...args);hephanWrite('Error:',...args);};try{(0,eval)(${serialized})}catch(error){hephanWrite('Error:',error.message)}if(hephanOutput&&!hephanOutput.textContent.trim())hephanOutput.textContent='Code ran. Use console.log(...) to print here, or update the page from script.js.';<\/script>`;
 }
 
 function buildPreviewNavigation(htmlPages: Record<string, string>, js: string) {
@@ -1603,7 +1603,7 @@ function buildPreviewNavigation(htmlPages: Record<string, string>, js: string) {
     "<\\/script",
   );
   const serializedJs = JSON.stringify(js).replace(/<\/script/gi, "<\\/script");
-  return `<script>const lumynPages=${serializedPages};const lumynUserScript=${serializedJs};function lumynBodyFromPage(html){const parsed=new DOMParser().parseFromString(html,'text/html');return parsed.body?parsed.body.innerHTML:html;}function lumynRunUserScript(){if(!lumynUserScript.trim())return;try{(0,eval)(lumynUserScript)}catch(error){console.error(error)}}document.addEventListener('click',(event)=>{const link=event.target.closest&&event.target.closest('a[href]');if(!link)return;const rawHref=link.getAttribute('href')||'';const pageName=rawHref.split('#')[0].split('?')[0].split('/').pop();if(!pageName||!lumynPages[pageName])return;event.preventDefault();document.body.innerHTML=lumynBodyFromPage(lumynPages[pageName]);lumynRunUserScript();});<\/script>`;
+  return `<script>const hephanPages=${serializedPages};const hephanUserScript=${serializedJs};function hephanBodyFromPage(html){const parsed=new DOMParser().parseFromString(html,'text/html');return parsed.body?parsed.body.innerHTML:html;}function hephanRunUserScript(){if(!hephanUserScript.trim())return;try{(0,eval)(hephanUserScript)}catch(error){console.error(error)}}document.addEventListener('click',(event)=>{const link=event.target.closest&&event.target.closest('a[href]');if(!link)return;const rawHref=link.getAttribute('href')||'';const pageName=rawHref.split('#')[0].split('?')[0].split('/').pop();if(!pageName||!hephanPages[pageName])return;event.preventDefault();document.body.innerHTML=hephanBodyFromPage(hephanPages[pageName]);hephanRunUserScript();});<\/script>`;
 }
 
 function previewBaseStyles() {
@@ -1616,11 +1616,11 @@ function previewBaseStyles() {
     ::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(124,108,246,.6);background-clip:content-box}
     ::-webkit-scrollbar-thumb:hover{background:rgba(124,108,246,.78);background-clip:content-box}
     #output{white-space:pre-wrap;border:1px solid #e2e8f0;border-radius:12px;min-height:96px;padding:14px;background:#f8fafc;color:#0f172a}
-    .lumyn-empty-preview{display:grid;min-height:248px;place-items:center;padding:24px;text-align:center}
-    .lumyn-empty-preview div{max-width:380px}
-    .lumyn-empty-preview p{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7c6cf6}
-    .lumyn-empty-preview h1{margin:0;font-size:22px}
-    .lumyn-empty-preview span{display:block;margin:12px 0 0;line-height:1.6;color:#64748b}
+    .hephan-empty-preview{display:grid;min-height:248px;place-items:center;padding:24px;text-align:center}
+    .hephan-empty-preview div{max-width:380px}
+    .hephan-empty-preview p{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7c6cf6}
+    .hephan-empty-preview h1{margin:0;font-size:22px}
+    .hephan-empty-preview span{display:block;margin:12px 0 0;line-height:1.6;color:#64748b}
   `;
 }
 

@@ -18,8 +18,8 @@ function getAuthErrorMessage(error: unknown) {
     return error instanceof Error ? error.message : "Authentication failed. Please try again.";
   }
   const messages: Record<string, string> = {
-    "auth/configuration-not-found": "Student sign-in is not configured yet. Please contact Lumyn support.",
-    "auth/operation-not-allowed": "This sign-in method is not enabled yet. Please contact Lumyn support.",
+    "auth/configuration-not-found": "Student sign-in is not configured yet. Please contact Hephan support.",
+    "auth/operation-not-allowed": "This sign-in method is not enabled yet. Please contact Hephan support.",
     "auth/invalid-credential": "The email or password you entered is incorrect.",
     "auth/email-already-in-use": "An account already exists for this email.",
     "auth/weak-password": "Choose a stronger password with at least 6 characters.",
@@ -155,7 +155,7 @@ export default function AcademyAuthForm() {
             {status !== "loading" && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="relative z-10 ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
           </button>
         </form>
-        <p className="relative mt-5 text-center text-[10px] leading-5 text-[#8a8298] dark:text-white/30">By continuing, you agree to Lumyn’s <a href="/terms" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Terms</a> and acknowledge the <a href="/privacy" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Privacy Policy</a>. Subscription and certificate payments are also covered by our <a href="/refund-policy" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Refund Policy</a>.</p>
+        <p className="relative mt-5 text-center text-[10px] leading-5 text-[#8a8298] dark:text-white/30">By continuing, you agree to Hephan’s <a href="/terms" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Terms</a> and acknowledge the <a href="/privacy" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Privacy Policy</a>. Subscription and certificate payments are also covered by our <a href="/refund-policy" className="font-semibold text-[#6757df] underline underline-offset-2 hover:text-[#17131f] dark:text-white/55 dark:hover:text-white">Refund Policy</a>.</p>
       </div>
     </div>
   );

@@ -163,7 +163,7 @@ export default async function JournalPostPage({ params }: PageProps) {
           </h1>
 
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] md:gap-4" style={{ color: "var(--text-tertiary)" }}>
-            <span>Lumyn</span>
+            <span>Hephan</span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.createdAt?.toISOString()}>
               {new Date(post.createdAt || Date.now()).toLocaleDateString("en-US", {
@@ -192,7 +192,7 @@ export default async function JournalPostPage({ params }: PageProps) {
           if (!split) {
             return (
               <article
-                className="prose prose-lumyn max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
+                className="prose prose-hephan max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
                 aria-label="Article content"
                 style={{ color: "var(--text-secondary)" }}
                 dangerouslySetInnerHTML={{ __html: post.content }}
@@ -201,7 +201,7 @@ export default async function JournalPostPage({ params }: PageProps) {
           }
           return (
             <article
-              className="prose prose-lumyn max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
+              className="prose prose-hephan max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
               aria-label="Article content"
               style={{ color: "var(--text-secondary)" }}
             >

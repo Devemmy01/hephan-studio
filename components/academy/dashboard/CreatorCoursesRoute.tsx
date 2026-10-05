@@ -162,7 +162,7 @@ export function CreatorCoursesRoute() {
             </p>
           </div>
           <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
-            <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Lumyn&apos;s cut per sale</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Hephan&apos;s cut per sale</p>
             <p className="mt-1.5 text-xl font-semibold">{pricing.platformSharePercent}%</p>
             <p className="mt-1 text-xs text-neutral-500">You keep {100 - pricing.platformSharePercent}% of every purchase.</p>
           </div>
@@ -559,7 +559,7 @@ function CourseEditor({
           <span>
             You&apos;ll need to pay the one-time creator listing fee
             {pricing && pricing.listingFeeCents > 0 ? ` (${pricing.currency} ${(pricing.listingFeeCents / 100).toFixed(2)})` : ""}
-            {" "}before this (or any) course can be submitted for review. Lumyn keeps {pricing?.platformSharePercent ?? 20}% of every sale after that.
+            {" "}before this (or any) course can be submitted for review. Hephan keeps {pricing?.platformSharePercent ?? 20}% of every sale after that.
           </span>
           <button
             type="button"

@@ -6,18 +6,18 @@ import { buildMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Our Software Studio",
   description:
-    "Contact Lumyn about a custom software project, MVP, web application, product partnership, Lumyn Academy, or general support.",
+    "Contact Hephan about a custom software project, MVP, web application, product partnership, Hephan Academy, or general support.",
   path: "/contact",
-  keywords: ["contact software development studio", "hire software development team", "Lumyn contact"],
+  keywords: ["contact software development studio", "hire software development team", "Hephan contact"],
 });
 
 const jsonLd = buildWebPageJsonLd({
   path: "/contact",
-  name: "Contact Lumyn",
+  name: "Contact Hephan",
   description:
-    "Contact Lumyn about product work, partnerships, Lumyn Academy, MindFuel, or general support.",
+    "Contact Hephan about product work, partnerships, Hephan Academy, MindFuel, or general support.",
   pageType: "ContactPage",
-  keywords: ["contact Lumyn", "Lumyn product studio", "Lumyn support"],
+  keywords: ["contact Hephan", "Hephan product studio", "Hephan support"],
 });
 
 export default function ContactPage() {

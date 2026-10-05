@@ -195,7 +195,7 @@ export function LearningRoute({
                 <div className="mt-6 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm leading-6 text-amber-700 dark:text-amber-200">
                   <p>
                     This assessment isn&apos;t available yet. Your progress is
-                    safe. Check back shortly, or reach out to Lumyn support if
+                    safe. Check back shortly, or reach out to Hephan support if
                     this persists.
                   </p>
                 </div>

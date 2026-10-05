@@ -508,7 +508,7 @@ async function requestSubmissionEvaluation(input: {
         {
           role: "system",
           content:
-            "You are a strict but constructive software education assessor. Return only the requested compact JSON. Keep summary, strengths, and improvements brief. Evaluate only the Lumyn Academy workspace files, built-in preview or terminal evidence, and in-system notes present in the submission. External project, repository, deployment, and demo links are forbidden and must never count as evidence. Require a clear explanation of the implementation, relevant workspace file details, and how each requested deliverable was met. Set passed=true only for a score of 70 or higher.",
+            "You are a strict but constructive software education assessor. Return only the requested compact JSON. Keep summary, strengths, and improvements brief. Evaluate only the Hephan Academy workspace files, built-in preview or terminal evidence, and in-system notes present in the submission. External project, repository, deployment, and demo links are forbidden and must never count as evidence. Require a clear explanation of the implementation, relevant workspace file details, and how each requested deliverable was met. Set passed=true only for a score of 70 or higher.",
         },
         {
           role: "user",

@@ -64,16 +64,16 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: hasReferral
-      ? "You’re Invited to Lumyn Academy"
+      ? "You’re Invited to Hephan Academy"
       : "Free, Gamified Courses with an AI Tutor",
     description: hasReferral
-      ? `You’ve been invited to Lumyn Academy. Learn to code with free, structured courses, earn XP and badges, and get support from ${ACADEMY_TUTOR_NAME} along the way.`
+      ? `You’ve been invited to Hephan Academy. Learn to code with free, structured courses, earn XP and badges, and get support from ${ACADEMY_TUTOR_NAME} along the way.`
       : academyMetadataDescription,
     path: "/academy",
     keywords: academyMetadataKeywords,
     ogImage: "/academy/opengraph-image",
     imageAlt:
-      "Lumyn Academy free, gamified courses with an AI tutor and earned certificates",
+      "Hephan Academy free, gamified courses with an AI tutor and earned certificates",
   });
 }
 export const dynamic = "force-dynamic";
@@ -83,14 +83,14 @@ const jsonLd = {
   "@graph": [
     buildWebPageJsonLd({
       path: "/academy",
-      name: "Lumyn Academy - Free, Gamified Courses with an AI Tutor",
+      name: "Hephan Academy - Free, Gamified Courses with an AI Tutor",
       description: academyMetadataDescription,
       keywords: academyMetadataKeywords,
     }),
     {
       "@type": "EducationalOrganization",
       "@id": `${SITE_URL}/academy#educationalorganization`,
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       url: `${SITE_URL}/academy`,
       description:
         "A free, gamified academy for structured programming courses, with an AI tutor subscription and earned certificates.",
@@ -115,7 +115,7 @@ const jsonLd = {
       ],
     },
     buildProductJsonLd({
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       path: "/academy",
       description: academyMetadataDescription,
       image: "/academy/opengraph-image",
@@ -175,7 +175,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
 
       <section className="relative overflow-hidden border-b border-[var(--border-primary)] px-6 pb-24 pt-16 md:px-12 md:pb-32 md:pt-24">
         <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(circle_at_24%_0%,rgba(255,75,31,0.2),transparent_52%)]" />
-        <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="hephan-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         <div className="ambient-glow pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-cyan-300/[0.07] blur-[110px] [animation-delay:-10s] [animation-direction:alternate-reverse]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
@@ -183,7 +183,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             <Reveal>
               <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">
                 <span className="h-2 w-2 rounded-full bg-ember" />
-                Lumyn Academy
+                Hephan Academy
               </div>
               <h1 className="max-w-[760px] text-balance text-[clamp(2.85rem,5vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.045em]">
                 Learn to build, one course
@@ -376,7 +376,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               className="lg:col-span-4"
               eyebrow="Proof"
               title="Finish with something earned."
-              body="Complete the path and final project to unlock a verifiable Lumyn Academy certificate."
+              body="Complete the path and final project to unlock a verifiable Hephan Academy certificate."
             />
           </div>
         </div>
@@ -386,7 +386,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
         id="learning-options"
         className="relative overflow-hidden border-y border-[var(--border-primary)] bg-[var(--bg-secondary)] px-6 py-24 md:px-12 md:py-32"
       >
-        <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(circle_at_center,black,transparent_72%)]" />
+        <div className="hephan-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(circle_at_center,black,transparent_72%)]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
           <Reveal>

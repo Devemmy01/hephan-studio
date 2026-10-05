@@ -241,7 +241,7 @@ export function AcademyInstallPrompt({
                 Your academy, one tap away
               </p>
               <h2 id="academy-install-title" className="mt-1 text-lg font-semibold tracking-[-0.035em] sm:text-xl">
-                Install Lumyn Academy
+                Install Hephan Academy
               </h2>
             </div>
           </div>

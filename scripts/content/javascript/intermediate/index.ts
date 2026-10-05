@@ -15,7 +15,7 @@ export const javascriptIntermediateCourse: GeneratedCourse = {
   difficulty: "Intermediate",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Library Inventory Manager entirely inside the Lumyn Academy workspace: a class-based program that models a library catalog with an inheritance hierarchy, manages checking items in and out using array methods and custom errors, and demonstrates saving and reloading the catalog with JSON.stringify() and JSON.parse(), combining every skill from this course.",
+    "Build a Library Inventory Manager entirely inside the Hephan Academy workspace: a class-based program that models a library catalog with an inheritance hierarchy, manages checking items in and out using array methods and custom errors, and demonstrates saving and reloading the catalog with JSON.stringify() and JSON.parse(), combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build a class-based Library Inventory Manager with a small inheritance hierarchy: a LibraryItem base class, and Book and Dvd subclasses that extend it. A Library class manages an array of LibraryItem objects using array methods like filter, map, and reduce. This project deliberately combines every major topic from the course: classes, constructors, and instance methods; inheritance with extends and super, plus method overriding and polymorphism; array methods, destructuring, and spread syntax; custom Error subclasses caught with try/catch/finally; JSON.stringify() and JSON.parse() for saving and reloading data; and simple assertion-style tests organized with describe/it to confirm the whole system behaves correctly.",

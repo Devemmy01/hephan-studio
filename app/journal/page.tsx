@@ -47,7 +47,7 @@ const jsonLd = {
   "@graph": [
     buildWebPageJsonLd({
       path: "/journal",
-      name: "Lumyn Journal",
+      name: "Hephan Journal",
       description:
         "Essays on software engineering, product strategy, AI learning, and building useful digital products.",
       pageType: "Blog",
@@ -61,7 +61,7 @@ const jsonLd = {
     {
       "@type": "Blog",
       "@id": `${SITE_URL}/journal#blog`,
-      name: "Lumyn Journal",
+      name: "Hephan Journal",
       description:
         "Essays on software engineering, product strategy, AI learning, and building useful digital products.",
       url: `${SITE_URL}/journal`,
@@ -122,7 +122,7 @@ export default async function JournalPage({ searchParams }: PageProps) {
         accent="working form."
         description="Essays on software engineering, product judgment, learning, and the thinking behind the tools we build."
         signals={["Product thinking", "Engineering", "Learning"]}
-        note="Lumyn journal"
+        note="Hephan Journal"
       />
 
       <SectionWrapper background="default">

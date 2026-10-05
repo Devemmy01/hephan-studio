@@ -540,7 +540,7 @@ export function CertificateCard({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
               {enrollment.certificate.certificateName?.trim() ||
                 studentName ||
-                "Lumyn Academy Student"}
+                "Hephan Academy Student"}
             </p>
             <p className="mt-3 text-sm font-semibold">
               {enrollment.courseTitle}

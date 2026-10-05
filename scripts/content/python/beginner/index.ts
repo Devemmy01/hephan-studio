@@ -15,7 +15,7 @@ export const pythonBeginnerCourse: GeneratedCourse = {
   difficulty: "Beginner",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Personal Expense Tracker entirely inside the Lumyn Academy workspace: a program that stores expenses, calculates totals and breakdowns by category, and saves/loads the expense log from a file, combining every skill from this course.",
+    "Build a Personal Expense Tracker entirely inside the Hephan Academy workspace: a program that stores expenses, calculates totals and breakdowns by category, and saves/loads the expense log from a file, combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build a command-line-style Personal Expense Tracker that stores a list of expenses (each with a category and amount), calculates useful summaries, and persists the data to a file so it survives between runs. This project deliberately combines every major topic from the course: variables and data types, conditionals, loops, lists and dictionaries, functions, string formatting, error handling, and file I/O.",

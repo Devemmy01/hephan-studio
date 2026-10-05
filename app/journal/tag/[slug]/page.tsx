@@ -35,7 +35,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
   return buildMetadata({
     title: `${label} Articles${page > 1 ? ` | Page ${page}` : ""}`,
-    description: `Essays and guides tagged "${label}" from the Lumyn journal — software engineering, product strategy, and building useful digital products.`,
+    description: `Essays and guides tagged "${label}" from the Hephan Journal — software engineering, product strategy, and building useful digital products.`,
     path: `/journal/tag/${slug}${page > 1 ? `?page=${page}` : ""}`,
     noIndex: count < MIN_POSTS_TO_INDEX,
   });
@@ -70,7 +70,7 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
       buildWebPageJsonLd({
         path: `/journal/tag/${slug}`,
         name: `${label} Articles`,
-        description: `Essays tagged "${label}" from the Lumyn journal.`,
+        description: `Essays tagged "${label}" from the Hephan Journal.`,
         pageType: "CollectionPage",
       }),
     ],
@@ -89,7 +89,7 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
         accent="articles."
         description={`Essays and guides tagged "${label}."`}
         signals={["Product thinking", "Engineering", "Learning"]}
-        note="Lumyn journal"
+        note="Hephan Journal"
       />
 
       <SectionWrapper background="default">

@@ -1,4 +1,4 @@
-import { sendLumynEmail, lumynEmailLayout } from "@/lib/resend";
+import { sendHephanEmail, hephanEmailLayout } from "@/lib/resend";
 import { absoluteUrl } from "@/lib/seo";
 import { getProduct } from "@/lib/store/products";
 import { formatNaira } from "@/lib/store/format";
@@ -18,7 +18,7 @@ export async function sendStoreReceiptEmail({
     .map((title) => `<li style="margin:6px 0;">${title}</li>`)
     .join("");
 
-  const html = lumynEmailLayout({
+  const html = hephanEmailLayout({
     title: "Your guide is ready",
     intro: `Thanks for your order. Here's your receipt and your download links.`,
     body: `
@@ -32,9 +32,9 @@ export async function sendStoreReceiptEmail({
     ctaHref: downloadPageUrl,
   });
 
-  await sendLumynEmail({
+  await sendHephanEmail({
     to: order.email,
-    subject: "Your Lumyn field guide — receipt and downloads",
+    subject: "Your Hephan field guide — receipt and downloads",
     html,
     text: `Thanks for your order (${order.reference}). Amount paid: ${formatNaira(order.amountKobo)}. Download your files: ${downloadPageUrl}`,
   });
@@ -49,18 +49,18 @@ export async function sendStoreResendEmail({
 }) {
   const links = references
     .map((reference) => absoluteUrl(`/guides/download/${reference}`))
-    .map((url) => `<li style="margin:6px 0;"><a href="${url}" style="color:#b5a7ff;">${url}</a></li>`)
+    .map((url) => `<li style="margin:6px 0;"><a href="${url}" style="color:#FF4B1F;">${url}</a></li>`)
     .join("");
 
-  const html = lumynEmailLayout({
+  const html = hephanEmailLayout({
     title: "Your download links",
     intro: "Here are fresh links to every guide on file for this email address.",
     body: `<ul style="margin:0;padding-left:20px;">${links}</ul>`,
   });
 
-  await sendLumynEmail({
+  await sendHephanEmail({
     to: email,
-    subject: "Your Lumyn field guide download links",
+    subject: "Your Hephan field guide download links",
     html,
     text: `Your download links:\n${references.map((r) => absoluteUrl(`/guides/download/${r}`)).join("\n")}`,
   });

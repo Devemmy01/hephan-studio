@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
   appleWebApp: {
     capable: true,
-    title: "Lumyn Academy",
+    title: "Hephan Academy",
     statusBarStyle: "black-translucent",
   },
   other: {

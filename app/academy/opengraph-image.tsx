@@ -75,7 +75,7 @@ export default function AcademyOpenGraphImage() {
               color: "#8B8F96",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+            {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative logo in a generated image */}
             <img src={SYMBOL_SRC} width={44} height={44} />
             Hephan Academy
           </div>

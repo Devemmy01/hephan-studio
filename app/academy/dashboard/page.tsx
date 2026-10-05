@@ -4,7 +4,7 @@ import StudentDashboard from "@/components/academy/StudentDashboard";
 export const metadata: Metadata = {
   title: "Student Dashboard",
   description:
-    "Lumyn Academy student dashboard for enrolled courses, assignments, quizzes, progress, certificates, XP, and diamonds.",
+    "Hephan Academy student dashboard for enrolled courses, assignments, quizzes, progress, certificates, XP, and diamonds.",
 };
 
 export const dynamic = "force-dynamic";

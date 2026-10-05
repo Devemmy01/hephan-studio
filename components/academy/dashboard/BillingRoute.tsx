@@ -158,7 +158,7 @@ export function BillingRoute({
           <DashboardIcon type="card" />
         </div>
         <p className="mt-4 text-sm leading-6 text-neutral-600 dark:text-white/55">
-          Every course, lesson, quiz, assignment, and project on Lumyn Academy
+          Every course, lesson, quiz, assignment, and project on Hephan Academy
           is free with no subscription required. This plan only unlocks{" "}
           {ACADEMY_TUTOR_NAME}, unlimited AI tutoring, and free certificates on
           every course you complete. You can also unlock a certificate without

@@ -48,7 +48,7 @@ export function CreatorEarningsRoute() {
           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">Creator studio</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Earnings</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-white/50">
-            What you&apos;ve earned across every course sale, after Lumyn&apos;s cut. Paystack settles this to your bank on its normal schedule.
+            What you&apos;ve earned across every course sale, after Hephan&apos;s cut. Paystack settles this to your bank on its normal schedule.
           </p>
         </div>
       </section>

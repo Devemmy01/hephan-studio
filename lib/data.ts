@@ -28,7 +28,7 @@ What if software was designed to be as small and powerful as possible?
 
 What if the measure of a great tool was not how much it could do, but how efficiently it solved the problem?
 
-This is the question Lumyn is trying to answer. Each product we build starts with a different constraint: what is absolutely necessary? What delivers the most impact?
+This is the question Hephan is trying to answer. Each product we build starts with a different constraint: what is absolutely necessary? What delivers the most impact?
 
 The tools that help you work better are almost always the ones that stay out of your way.
 
@@ -40,7 +40,7 @@ The apps that seem most powerful are often the ones hindering your productivity.
 
 ## Building Differently
 
-At Lumyn, we're starting with precision. Every feature has to earn its place. Every interaction has to prove it adds value rather than friction. We validate before we scale.
+At Hephan, we're starting with precision. Every feature has to earn its place. Every interaction has to prove it adds value rather than friction. We validate before we scale.
 
 This is harder than it sounds. Adding feels like progress. Removing feels like risk. But the best tools (a surgical instrument, a clean code base, a sharp brief) are always the ones where everything unnecessary has been removed.
 

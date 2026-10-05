@@ -15,7 +15,7 @@ export const pythonIntermediateCourse: GeneratedCourse = {
   difficulty: "Intermediate",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Contact Book Manager entirely inside the Lumyn Academy workspace: a class-based program that stores contacts, supports adding, searching, and removing them, saves and loads the contact list to a JSON file, and uses a custom exception for invalid operations, combining every skill from this course.",
+    "Build a Contact Book Manager entirely inside the Hephan Academy workspace: a class-based program that stores contacts, supports adding, searching, and removing them, saves and loads the contact list to a JSON file, and uses a custom exception for invalid operations, combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build a class-based Contact Book Manager with two classes: a Contact class representing one person's details, and a ContactBook class that manages a list of Contact objects. This project deliberately combines every major topic from the course: classes and instance methods, custom exceptions, the json module for saving and loading data, comprehensions and safe dictionary access, and structured error handling with try/except and finally.",

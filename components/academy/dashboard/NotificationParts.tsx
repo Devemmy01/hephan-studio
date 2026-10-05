@@ -37,7 +37,7 @@ export function buildAcademyNotifications(
       id: "start-first-course",
       title: "Enroll in your first course",
       message:
-        "Browse the Lumyn Academy catalog and start a free, structured learning path.",
+        "Browse the Hephan Academy catalog and start a free, structured learning path.",
       href: "/academy/dashboard/catalog",
       actionLabel: "Browse catalog",
       createdAt: now,
@@ -171,7 +171,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
 
       if (academyRegistration?.showNotification) {
         await academyRegistration.showNotification(
-          `Lumyn Academy: ${notification.title}`,
+          `Hephan Academy: ${notification.title}`,
           options,
         );
         return true;
@@ -182,7 +182,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
   }
 
   const browserNotification = new Notification(
-    `Lumyn Academy: ${notification.title}`,
+    `Hephan Academy: ${notification.title}`,
     options,
   );
   browserNotification.onclick = () => {

@@ -15,7 +15,7 @@ export const typescriptBeginnerCourse: GeneratedCourse = {
   difficulty: "Beginner",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a typed 'Library Catalog' entirely inside the Lumyn Academy workspace: an in-memory program that models books with an interface, stores them in a typed array, and manages them through a class that implements a catalog interface, combining every skill from this course.",
+    "Build a typed 'Library Catalog' entirely inside the Hephan Academy workspace: an in-memory program that models books with an interface, stores them in a typed array, and manages them through a class that implements a catalog interface, combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build an in-memory Library Catalog system that models books with an interface, stores and searches them using typed arrays and typed functions, and manages the whole collection through a class that implements a Catalog interface. This project deliberately combines every major topic from the course: type annotations, typed functions, interfaces (including optional and readonly properties and extension), union and literal types with narrowing, typed arrays and enums, and a class implementing an interface with access modifiers.",

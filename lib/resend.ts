@@ -7,9 +7,9 @@ type SendEmailInput = {
 };
 
 const RESEND_API_URL = "https://api.resend.com/emails";
-const fromEmail = process.env.RESEND_FROM_EMAIL ?? "Lumyn <hello@lumynhq.studio>";
+const fromEmail = process.env.RESEND_FROM_EMAIL ?? "Hephan <hello@lumynhq.studio>";
 
-export async function sendLumynEmail({
+export async function sendHephanEmail({
   to,
   subject,
   html,
@@ -46,7 +46,7 @@ export async function sendLumynEmail({
   return response.json();
 }
 
-export function lumynEmailLayout({
+export function hephanEmailLayout({
   title,
   intro,
   body,
@@ -61,25 +61,25 @@ export function lumynEmailLayout({
 }) {
   const cta =
     ctaLabel && ctaHref
-      ? `<a href="${ctaHref}" style="display:inline-block;margin-top:28px;border-radius:999px;background:#7c6cf6;color:#ffffff;padding:14px 22px;text-decoration:none;font-weight:700;">${ctaLabel}</a>`
+      ? `<a href="${ctaHref}" style="display:inline-block;margin-top:28px;border-radius:999px;background:#FF4B1F;color:#100F0E;padding:14px 22px;text-decoration:none;font-weight:600;">${ctaLabel}</a>`
       : "";
 
   return `
     <style>
       @media only screen and (max-width: 600px) {
-        .lumyn-email-shell { padding: 0px !important; }
-        .lumyn-email-card { padding: 20px !important; border-radius: 18px !important; }
-        .lumyn-email-title { font-size: 28px !important; }
+        .hephan-email-shell { padding: 0px !important; }
+        .hephan-email-card { padding: 20px !important; border-radius: 18px !important; }
+        .hephan-email-title { font-size: 28px !important; }
       }
     </style>
-    <div class="lumyn-email-shell" style="margin:0;padding:4px;font-family:Inter,Arial,sans-serif;color:#ffffff;">
-      <div class="lumyn-email-card" style="max-width:640px;margin:0 auto;border:1px solid rgba(255,255,255,0.12);border-radius:28px;background:linear-gradient(135deg,#09090b,#15101f);padding:28px;">
-        <p style="margin:0 0 28px;color:#b5a7ff;font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Lumyn</p>
-        <h1 class="lumyn-email-title" style="margin:0 0 18px;font-size:34px;line-height:1.05;letter-spacing:0;color:#ffffff;">${title}</h1>
-        <p style="margin:0 0 22px;color:#d8d5e2;font-size:17px;line-height:1.7;">${intro}</p>
-        <div style="color:#aaa4b8;font-size:15px;line-height:1.75;">${body}</div>
+    <div class="hephan-email-shell" style="margin:0;padding:4px;font-family:'Instrument Sans',Arial,sans-serif;color:#F2EDE5;">
+      <div class="hephan-email-card" style="max-width:640px;margin:0 auto;border:1px solid #26231F;border-radius:24px;background:#100F0E;padding:28px;">
+        <p style="margin:0 0 28px;color:#8B8F96;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;"><span style="color:#FF4B1F;">&#9679;</span>&nbsp; Hephan</p>
+        <h1 class="hephan-email-title" style="margin:0 0 18px;font-family:Sora,Arial,sans-serif;font-size:34px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#F2EDE5;">${title}</h1>
+        <p style="margin:0 0 22px;color:#F2EDE5;font-size:17px;line-height:1.6;">${intro}</p>
+        <div style="color:#B9B4AB;font-size:15px;line-height:1.7;">${body}</div>
         ${cta}
-        <p style="margin:34px 0 0;color:#6f6a7d;font-size:12px;line-height:1.6;">Thoughtful software. Intentional impact.</p>
+        <p style="margin:34px 0 0;color:#8B8F96;font-size:12px;line-height:1.6;">Hephan. Build the whole thing.</p>
       </div>
     </div>
   `;

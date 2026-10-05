@@ -13,7 +13,7 @@ export async function activateMarketplacePayment(data: PaystackChargeData) {
   await connectDB();
 
   const payment = await MarketplacePayment.findOne({ reference: data.reference });
-  if (!payment) throw new Error("Payment reference was not issued by Lumyn Marketplace.");
+  if (!payment) throw new Error("Payment reference was not issued by Hephan Marketplace.");
   if (payment.status === "success") {
     return { payment, alreadyProcessed: true };
   }

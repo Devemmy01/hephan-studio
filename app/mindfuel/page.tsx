@@ -109,7 +109,7 @@ export default function MindFuelPage() {
 
           <Reveal delay={120} variant="scale">
             <div className="dark-visual relative min-h-[560px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#070707] p-3 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:p-5">
-              <div className="lumyn-soft-glow lumyn-grid absolute inset-0" />
+              <div className="hephan-soft-glow hephan-grid absolute inset-0" />
               <div className="relative mx-auto h-[500px] w-full max-w-[780px] rounded-[1.6rem] border border-white/15 bg-[radial-gradient(circle_at_50%_35%,rgba(52,211,153,0.13),transparent_45%),#07100d] p-3 shadow-2xl">
                 <Image
                   src="/mindfuel2.png"

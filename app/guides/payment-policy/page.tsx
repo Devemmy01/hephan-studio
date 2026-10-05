@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Payment Policy",
-    description: "Payment, delivery, and refund terms for Lumyn field guides.",
+    description: "Payment, delivery, and refund terms for Hephan guides.",
     path: "/guides/payment-policy",
   });
 }
@@ -43,7 +43,7 @@ export default function PaymentPolicyPage() {
     <PolicyPage
       eyebrow="Store"
       title="Payment Policy"
-      summary="How payment, delivery, and refunds work for Lumyn field guides."
+      summary="How payment, delivery, and refunds work for Hephan guides."
       updated="2026"
       sections={sections}
     />

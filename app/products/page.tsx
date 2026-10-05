@@ -11,9 +11,9 @@ import { SITE_URL, buildMetadata, buildProductJsonLd, buildWebPageJsonLd, serial
 export const metadata: Metadata = buildMetadata({
   title: "Products",
   description:
-    "Explore Lumyn products including Lumyn Academy, the flagship learning platform, and MindFuel, a social reflection app.",
+    "Products Hephan builds and runs: Hephan Academy, a free coding education platform, and MindFuel, a personal growth app. Hardware is next.",
   path: "/products",
-  keywords: ["Lumyn products", "Lumyn Academy", "MindFuel app", "AI learning platform", "digital products"],
+  keywords: ["Hephan products", "Hephan Academy", "MindFuel app", "AI learning platform", "digital products"],
 });
 
 const jsonLd = {
@@ -21,16 +21,16 @@ const jsonLd = {
   "@graph": [
     buildWebPageJsonLd({
       path: "/products",
-      name: "Lumyn Products",
+      name: "Hephan Products",
       description:
-        "Explore Lumyn Academy and MindFuel, the focused product portfolio built and operated by Lumyn.",
+        "Hephan Academy and MindFuel, the products built and run by Hephan.",
       pageType: "CollectionPage",
-      keywords: ["Lumyn products", "Lumyn Academy", "MindFuel"],
+      keywords: ["Hephan products", "Hephan Academy", "MindFuel"],
     }),
     {
       "@type": "ItemList",
       "@id": `${SITE_URL}/products#product-list`,
-      name: "Lumyn product portfolio",
+      name: "Hephan product portfolio",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -45,7 +45,7 @@ const jsonLd = {
       ],
     },
     buildProductJsonLd({
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       path: "/academy",
       description: academyPositioning,
       image: "/og-image.png",
@@ -65,7 +65,7 @@ const jsonLd = {
 const ownedProducts = [
   {
     status: "Education product",
-    title: "Lumyn Academy",
+    title: "Hephan Academy",
     href: "/academy",
     description: academyPositioning,
     primaryAction: "Explore Academy",
@@ -86,17 +86,17 @@ const ownedProducts = [
 ];
 
 const productPrinciples = [
-  "Owned by Lumyn",
-  "Built around real user value",
-  "Designed for calmer digital behavior",
-  "Supported by modern engineering systems",
+  "Built and run by Hephan",
+  "Made for real, daily use",
+  "Designed to respect people's time",
+  "Kept running long after launch",
 ];
 
 function ProductVisual({ type }: { type: string }) {
   if (type === "mindfuel") {
     return (
       <div className="dark-visual relative min-h-72 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#070707]">
-        <div className="lumyn-soft-glow absolute inset-0" />
+        <div className="hephan-soft-glow absolute inset-0" />
         <Image
           src="/mindfuel.png"
           alt="MindFuel product preview"
@@ -111,11 +111,11 @@ function ProductVisual({ type }: { type: string }) {
 
   return (
     <div className="dark-visual relative min-h-72 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#070707] p-5">
-      <div className="lumyn-grid lumyn-soft-glow absolute inset-0" />
+      <div className="hephan-grid hephan-soft-glow absolute inset-0" />
       
       <Image
         src="/aca.png"
-        alt="Lumyn Academy product preview"
+        alt="Hephan Academy product preview"
         width={1279}
         height={924}
         sizes="(max-width: 768px) 100vw, 50vw"
@@ -134,24 +134,23 @@ export default function ProductsPage() {
       />
 
       <InteriorHero
-        eyebrow="Lumyn products"
+        eyebrow="Hephan products"
         title="Small portfolio."
-        accent="Distinct purpose."
-        description="A focused portfolio of learning and reflection products designed to feel calm, useful, and unmistakably human."
+        accent="Clear purpose."
+        description="Products we build and run ourselves. Software today, with our first hardware on the way."
         primaryAction={{ label: "Explore products", href: "#owned-products" }}
         secondaryAction={{ label: "Open Academy", href: "/academy" }}
-        signals={["Lumyn Academy", "MindFuel", "More in progress"]}
+        signals={["Hephan Academy", "MindFuel", "HPN-H coming"]}
         note="Owned products"
       />
 
       <SectionWrapper id="owned-products" background="default" size="lg" separator>
         <Reveal className="mb-12 max-w-3xl">
-          <p className="label-sm mb-5">Owned Products</p>
-          <h2 className="heading-md mb-5">Products in the Lumyn portfolio.</h2>
+          <p className="label-sm mb-5">Owned products</p>
+          <h2 className="heading-md mb-5">What we build and run.</h2>
           <p className="body-lg">
-            This page is reserved for products Lumyn owns, operates, and builds
-            intentionally. Lumyn Academy is the flagship learning product, and
-            MindFuel remains part of the wider ecosystem.
+            These are products Hephan owns and operates. Hephan Academy is our
+            flagship learning product, and MindFuel is our personal growth app.
           </p>
         </Reveal>
 
@@ -190,12 +189,11 @@ export default function ProductsPage() {
       <SectionWrapper background="secondary" size="lg" separator>
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <Reveal>
-            <p className="label-sm mb-5">Product Standard</p>
-            <h2 className="heading-md mb-6">Small portfolio. High intention.</h2>
+            <p className="label-sm mb-5">Product standard</p>
+            <h2 className="heading-md mb-6">Few products. Each one finished.</h2>
             <p className="body-lg">
-              Lumyn does not list client projects or loose experiments here.
-              Products earn this page when they are owned by Lumyn and shaped by
-              the studio's long-term product philosophy.
+              Client work and experiments live elsewhere. A product earns a place
+              here when we own it, run it, and stand behind it for the long term.
             </p>
           </Reveal>
 
@@ -217,7 +215,7 @@ export default function ProductsPage() {
       <SectionWrapper background="default" size="sm">
         <CTA
           headline="Start with the flagship product."
-          subtext="Lumyn Academy is the clearest expression of the studio's product philosophy, while MindFuel expands the ecosystem."
+          subtext="Hephan Academy shows how we build: clear paths, real projects and progress you can see."
           primaryCTA={{ label: "Open Academy", href: "/academy" }}
           secondaryCTA={{ label: "Explore MindFuel", href: "/mindfuel" }}
         />

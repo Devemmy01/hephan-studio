@@ -150,7 +150,7 @@ export const module6: GeneratedModule = {
       estimatedTime: "20 minutes",
       codeExample: {
         language: "python",
-        code: 'app_name = "Lumyn Academy"  # global variable\n\ndef show_local():\n    message = "Loading..."  # local variable\n    print(app_name)  # reading the global is fine\n    print(message)\n\nshow_local()\n# print(message) here would raise a NameError, because message is local to show_local()',
+        code: 'app_name = "Hephan Academy"  # global variable\n\ndef show_local():\n    message = "Loading..."  # local variable\n    print(app_name)  # reading the global is fine\n    print(message)\n\nshow_local()\n# print(message) here would raise a NameError, because message is local to show_local()',
         explanation: "app_name is global and readable inside the function; message is local and only exists while show_local() is running.",
       },
       completionStatus: "not_started",

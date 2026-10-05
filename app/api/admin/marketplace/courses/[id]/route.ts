@@ -80,7 +80,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
           accountNumber: decryptField(bankDetails.accountNumber),
         });
         const splitCode = await createPaystackSplit({
-          name: `Lumyn Marketplace — ${creator.email}`,
+          name: `Hephan Marketplace — ${creator.email}`,
           creatorSubaccountCode: subaccountCode,
         });
         creator.creatorProfile = {

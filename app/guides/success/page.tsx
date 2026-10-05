@@ -14,7 +14,7 @@ interface PageProps {
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Order confirmed",
-    description: "Your Lumyn field guide purchase is confirmed.",
+    description: "Your Hephan field guide purchase is confirmed.",
     path: "/guides/success",
     noIndex: true,
   });

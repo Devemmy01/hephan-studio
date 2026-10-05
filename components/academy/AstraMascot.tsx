@@ -20,7 +20,7 @@ const ASTRA_ASSETS: Record<AstraExpression, string> = {
 export default function AstraMascot({
   expression = "happy",
   className,
-  label = "Astra, Lumyn Academy learning assistant",
+  label = "Astra, Hephan Academy learning assistant",
   priority = false,
 }: AstraMascotProps) {
   return (

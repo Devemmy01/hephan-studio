@@ -111,7 +111,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                     <td className="px-6 py-4 align-top">
                       <div className="flex items-start justify-end gap-2">
                         <a
-                          href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Lumyn")}`}
+                          href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Hephan")}`}
                           className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-[#7c6cf6]/60"
                         >
                           Reply
@@ -164,7 +164,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                   </span>
                   <div className="flex items-center gap-2">
                     <a
-                      href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Lumyn")}`}
+                      href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Hephan")}`}
                       className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] px-3 text-xs font-semibold text-neutral-200"
                     >
                       Reply

@@ -6,7 +6,7 @@ import PostEditor from "@/components/admin/PostEditor";
 
 export const metadata: Metadata = {
   title: "Edit Post | Admin",
-  description: "Update and republish an existing Lumyn journal post.",
+  description: "Update and republish an existing Hephan journal post.",
 };
 
 export default async function EditPostPage({

@@ -27,7 +27,7 @@ export async function PATCH(request: NextRequest) {
 
     if (avatarUrl && !avatarUrls.has(avatarUrl)) {
       return NextResponse.json(
-        { success: false, error: "Choose one of the available Lumyn avatars." },
+        { success: false, error: "Choose one of the available Hephan avatars." },
         { status: 400 },
       );
     }

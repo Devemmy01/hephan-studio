@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import AdminNav from "./AdminNav";
 
 export const metadata: Metadata = {
-  title: "Lumyn Admin",
+  title: "Hephan Admin",
   robots: { index: false, follow: false, nocache: true },
 };
 

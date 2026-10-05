@@ -41,7 +41,7 @@ export default function AdminLogin() {
 
       <div className="w-full max-w-md bg-[#0a0a0a] border border-[#222] p-8 sm:p-12 relative z-10 rounded-3xl shadow-2xl">
         <div className="flex justify-center mb-10">
-          <span className="text-white font-bold tracking-widest text-2xl uppercase">LUMYN / ADMIN</span>
+          <span className="text-white font-bold tracking-widest text-2xl uppercase">HEPHAN / ADMIN</span>
         </div>
 
         <h1 className="text-sm font-semibold text-neutral-500 uppercase tracking-widest text-center mb-8">
@@ -113,7 +113,7 @@ export default function AdminLogin() {
         </form>
 
         <p className="mt-10 text-center text-xs tracking-widest font-semibold uppercase text-neutral-600">
-          Reserved for Lumyn members.
+          Reserved for Hephan members.
         </p>
       </div>
     </div>

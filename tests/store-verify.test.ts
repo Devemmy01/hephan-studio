@@ -12,7 +12,7 @@ import Entitlement from "@/models/Entitlement";
 import { fulfillOrder } from "@/lib/store/payments";
 import type { PaystackChargeData } from "@/lib/paystack";
 
-const TEST_EMAIL = "test-store-verify@lumyn-test.invalid";
+const TEST_EMAIL = "test-store-verify@hephan-test.invalid";
 const createdReferences: string[] = [];
 
 async function makePendingOrder(overrides: Partial<{ amountKobo: number; currency: string }> = {}) {

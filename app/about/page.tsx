@@ -5,20 +5,20 @@ import InteriorHero from "@/components/InteriorHero";
 import { buildMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Our Product Studio",
+  title: "About Hephan",
   description:
-    "Meet Lumyn, an independent product and software development studio building calm, intelligent digital products, custom software, and learning experiences.",
+    "Hephan is an independent product studio. We build software first, then the hardware that runs it, with one small team from first spec to last release.",
   path: "/about",
-  keywords: ["about Lumyn", "independent product studio", "software development studio"],
+  keywords: ["about Hephan", "independent product studio", "software and hardware studio"],
 });
 
 const jsonLd = buildWebPageJsonLd({
   path: "/about",
-  name: "About Lumyn",
+  name: "About Hephan",
   description:
-    "Lumyn is an independent product studio building thoughtful software, learning products, and reflection tools with a small craft-led team.",
+    "Hephan is an independent product studio. We build software first, then the hardware that runs it.",
   pageType: "AboutPage",
-  keywords: ["about Lumyn", "independent product studio", "software product studio"],
+  keywords: ["about Hephan", "independent product studio", "software and hardware studio"],
 });
 
 const teamValues = [
@@ -53,13 +53,13 @@ export default function AboutPage() {
       />
 
       <InteriorHero
-        eyebrow="About Lumyn"
+        eyebrow="About Hephan"
         title="Small studio."
         accent="Serious intent."
-        description="Lumyn is an independent product studio building thoughtful software that helps people navigate a noisy world with more clarity."
-        primaryAction={{ label: "Work with Lumyn", href: "/contact" }}
+        description="Hephan is an independent product studio. We build software first, then the hardware that runs it."
+        primaryAction={{ label: "Work with us", href: "/contact" }}
         secondaryAction={{ label: "See our products", href: "/products" }}
-        signals={["Independent", "Long-term", "Craft-led"]}
+        signals={["Independent", "Software first", "Hardware next"]}
         note="Studio profile"
       />
 
@@ -68,19 +68,20 @@ export default function AboutPage() {
         <p className="label-sm mb-6">Mission</p>
         <div className="space-y-5 text-charcoal-muted leading-relaxed text-base md:text-lg">
           <p>
-            The goal is simple: create tools that help people think clearly in a noisy digital world.
+            The goal is simple: build the whole thing, and build it well.
           </p>
           <p>
-            We started Lumyn because we were frustrated. Frustrated with software that interrupted
-            constantly. Frustrated with dashboards that showed everything and explained nothing.
-            Frustrated with apps designed to maximise engagement rather than value.
+            We started as a software studio because we were tired of products that interrupted
+            constantly, dashboards that showed everything and explained nothing, and apps built
+            for engagement instead of use.
           </p>
           <p>
-            We thought: what would software look like if it was built for the person using it,
-            rather than for the company that built it?
+            We kept asking one question: what would this look like if it were built for the
+            person using it? More and more, the answer reached past the screen. So we are
+            building the hardware too.
           </p>
           <p>
-            That question became Lumyn.
+            That is Hephan. Software first, then the hardware that runs it.
           </p>
         </div>
       </SectionWrapper>
@@ -89,13 +90,13 @@ export default function AboutPage() {
       <SectionWrapper background="default">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div className="rounded-[2rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-6 md:p-8">
-            <p className="label-sm mb-5">Who We Are</p>
+            <p className="label-sm mb-5">Who we are</p>
             <h2 className="heading-md text-charcoal mb-6 max-w-xl">
               Independent by design.
             </h2>
             <div className="space-y-5 text-charcoal-muted leading-relaxed">
               <p>
-                Lumyn is a small, independent digital product studio. We don't have investors
+                Hephan is a small, independent product studio. We don't have investors
                 pushing for scale. We don't have a mandate to grow user counts above all else.
               </p>
               <p>
@@ -108,8 +109,7 @@ export default function AboutPage() {
                 because they can't hide behind process.
               </p>
               <p>
-                Everything we build is designed to earn its place in someone's life. Not to
-                demand it.
+                Everything we build should earn its place in someone's life, not demand it.
               </p>
             </div>
 
@@ -156,9 +156,9 @@ export default function AboutPage() {
 
       {/* Approach */}
       <SectionWrapper background="secondary" container="narrow">
-        <p className="label-sm mb-6">Our Approach</p>
+        <p className="label-sm mb-6">Our approach</p>
         <h2 className="heading-md text-charcoal mb-8">
-          How We Work
+          How we work
         </h2>
         <div className="space-y-8">
           {[
@@ -199,10 +199,10 @@ export default function AboutPage() {
       {/* CTA */}
       <SectionWrapper background="default" size="sm">
         <CTA
-          headline="Follow our journey"
-          subtext="We share thinking through our journal as we build and ship impactful digital products."
-          primaryCTA={{ label: "Get in Touch", href: "/contact" }}
-          secondaryCTA={{ label: "Read the Journal", href: "/journal" }}
+          headline="Want to build with us?"
+          subtext="Tell us what you are making. We will tell you how we would build it."
+          primaryCTA={{ label: "Start a project", href: "/contact" }}
+          secondaryCTA={{ label: "Read the journal", href: "/journal" }}
         />
       </SectionWrapper>
     </>

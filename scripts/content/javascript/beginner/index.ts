@@ -15,7 +15,7 @@ export const javascriptBeginnerCourse: GeneratedCourse = {
   difficulty: "Beginner",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Contact List Manager entirely inside the Lumyn Academy workspace: an in-memory, console-driven program that stores contacts, searches and reports on them, validates new entries safely, and round-trips the data through a JSON snapshot, combining every skill from this course.",
+    "Build a Contact List Manager entirely inside the Hephan Academy workspace: an in-memory, console-driven program that stores contacts, searches and reports on them, validates new entries safely, and round-trips the data through a JSON snapshot, combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build a console-driven Contact List Manager that stores a list of contacts (each with a name, phone number, email, and group) entirely in memory, using an array of objects. The project deliberately combines every major topic from the course: variables and data types, conditionals, loops, arrays and objects, functions, template literals and string methods, try/catch error handling, and JSON.stringify/JSON.parse. There is no file or network access involved; everything runs and prints through console.log() inside the workspace.",

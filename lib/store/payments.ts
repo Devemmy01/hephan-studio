@@ -75,7 +75,7 @@ export async function fulfillOrder(data: PaystackChargeData): Promise<FulfillRes
 
   const existing = await Order.findOne({ reference: data.reference });
   if (!existing) {
-    throw new Error("This payment reference wasn't issued by the Lumyn store.");
+    throw new Error("This payment reference wasn't issued by the Hephan store.");
   }
 
   if (existing.status === "paid") {

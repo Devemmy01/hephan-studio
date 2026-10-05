@@ -47,7 +47,7 @@ export function CertificateRoute({
               Certificates
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-white/50">
-              Every completed course earns a verified Lumyn Academy credential.
+              Every completed course earns a verified Hephan Academy credential.
               Subscribers and students with 2 diamonds unlock certificates for
               free. Everyone else can unlock one for {certificatePrice}.
             </p>

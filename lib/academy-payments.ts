@@ -40,7 +40,7 @@ export async function activateAcademyPayment(data: FlutterwaveCharge) {
   if (!reference) throw new Error("Payment reference was missing.");
 
   const payment = await AcademyPayment.findOne({ reference });
-  if (!payment) throw new Error("Payment reference was not issued by Lumyn Academy.");
+  if (!payment) throw new Error("Payment reference was not issued by Hephan Academy.");
   if (payment.status === "success") {
     return { payment, student: null, alreadyProcessed: true };
   }

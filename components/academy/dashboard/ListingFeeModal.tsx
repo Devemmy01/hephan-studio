@@ -103,7 +103,7 @@ export function ListingFeeModal({
             <span>
               You&apos;ll be charged {pricing.currency} {(pricing.listingFeeCents / 100).toFixed(2)} now
             </span>
-            <span>Lumyn keeps {pricing.platformSharePercent}% of every future sale</span>
+            <span>Hephan keeps {pricing.platformSharePercent}% of every future sale</span>
           </div>
         )}
 
@@ -209,7 +209,7 @@ export function ListingFeeModal({
               onChange={(event) => setAcceptedGuidelines(event.target.checked)}
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#7c6cf6] dark:border-white/20"
             />
-            <span>I confirm this is original content I have the rights to, contains no copyrighted material I don&apos;t own, and meets Lumyn&apos;s quality guidelines above.</span>
+            <span>I confirm this is original content I have the rights to, contains no copyrighted material I don&apos;t own, and meets Hephan&apos;s quality guidelines above.</span>
           </label>
         </div>
 

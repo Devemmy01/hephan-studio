@@ -31,10 +31,10 @@ function hasAcademyWorkspaceEvidence(content: string) {
 
 function validateInSystemProject(content: string) {
   if (!hasAcademyWorkspaceEvidence(content)) {
-    return "Build and submit the project using the Lumyn Academy workspace files. External work cannot be assessed.";
+    return "Build and submit the project using the Hephan Academy workspace files. External work cannot be assessed.";
   }
   if (containsExternalProjectLink(projectNarrative(content))) {
-    return "External project, repository, deployment, and demo links are not accepted. Submit only the files, preview evidence, terminal evidence, and notes created inside Lumyn Academy.";
+    return "External project, repository, deployment, and demo links are not accepted. Submit only the files, preview evidence, terminal evidence, and notes created inside Hephan Academy.";
   }
   return null;
 }

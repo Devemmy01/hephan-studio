@@ -1,4 +1,14 @@
-# Lumyn
+# Hephan
+
+Website for Hephan (say HEF-an), a product studio: software first, then the hardware that runs it.
+
+## Brand
+
+- Color tokens, radii and type helpers: [app/globals.css](app/globals.css) (light default, `html.dark` override) mapped in [tailwind.config.ts](tailwind.config.ts). Prefer the semantic classes (`bg-bg`, `bg-surface`, `text-fg`, `text-muted`, `border-border`, `text-accent-text`) over raw hex.
+- Fonts: Sora (display), Instrument Sans (body), JetBrains Mono (labels), loaded in [app/layout.tsx](app/layout.tsx).
+- Logo: [components/Logo.tsx](components/Logo.tsx). SVG lockups and symbols live in `public/brand/`.
+- Shared UI: [components/ui/](components/ui/) (Button, Card, SectionHeader, FeatureCard, Step, WorkCard).
+- Favicons, app icons and `og-image.png` are generated from the brand SVGs: `npm run brand:assets`.
 
 ## Store, ads, and free tools
 

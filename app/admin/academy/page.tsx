@@ -219,7 +219,7 @@ export default async function AcademyAdminPage() {
     <div className="space-y-8">
       <div className="relative overflow-hidden rounded-3xl border border-[#242424] bg-gradient-to-br from-[#11101a] via-[#0a0a0a] to-[#080808] p-7 sm:p-9">
         <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#7c6cf6]/20 blur-[90px]" />
-        <p className="relative text-[10px] font-bold uppercase tracking-[0.22em] text-[#998dff]">Lumyn operations</p>
+        <p className="relative text-[10px] font-bold uppercase tracking-[0.22em] text-[#998dff]">Hephan operations</p>
         <h1 className="relative mt-3 text-3xl font-bold tracking-tighter text-white sm:text-4xl">Academy command center</h1>
         <p className="relative mt-3 max-w-3xl text-sm leading-6 text-neutral-400">
           Manage students, the course catalog, diamonds, certificates, and pricing.

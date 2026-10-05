@@ -41,7 +41,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "Lumyn Send Money to Nigeria Comparison",
+      name: "Hephan Send Money to Nigeria Comparison",
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "NGN" },

@@ -15,7 +15,7 @@ export const typescriptIntermediateCourse: GeneratedCourse = {
   difficulty: "Intermediate",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a typed Order Management System entirely inside the Lumyn Academy workspace: a generic, in-memory repository for storing and querying orders, a type guard that safely validates incoming order data shaped as unknown before it enters the system, typed custom errors for invalid and missing orders, and a small typed test suite proving it all works correctly, combining every skill from this course.",
+    "Build a typed Order Management System entirely inside the Hephan Academy workspace: a generic, in-memory repository for storing and querying orders, a type guard that safely validates incoming order data shaped as unknown before it enters the system, typed custom errors for invalid and missing orders, and a small typed test suite proving it all works correctly, combining every skill from this course.",
   finalProjectPlan: {
     overview:
       "You'll build a single-file, console.log-driven Order Management System in main.ts. It deliberately combines every major topic from this course: a generic Repository<T> class built with generics and constrained with extends, utility types (Partial, Pick, Omit, Record) for updates and reporting, a type guard validating unknown incoming order data before it's trusted, typed custom Error subclasses for domain-specific failures, optional chaining and nullish coalescing for safely reading optional fields, and a typed assertion-based test suite verifying the whole system's correctness.",

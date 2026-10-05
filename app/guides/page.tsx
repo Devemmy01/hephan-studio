@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const jsonLd = buildWebPageJsonLd({
   path: "/guides",
-  name: "Lumyn Field Guides",
+  name: "Hephan Guides",
   description: "Practical field guides for running a business in Nigeria.",
   pageType: "CollectionPage",
 });

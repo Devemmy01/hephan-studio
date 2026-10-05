@@ -78,7 +78,7 @@ export default function ToolLayout({
           </div>
         )}
 
-        <div className="no-print prose prose-lumyn mt-16 max-w-none" style={{ color: "var(--text-secondary)" }}>
+        <div className="no-print prose prose-hephan mt-16 max-w-none" style={{ color: "var(--text-secondary)" }}>
           <h2 className="heading-sm mb-6" style={{ color: "var(--text-primary)" }}>
             How this is calculated
           </h2>

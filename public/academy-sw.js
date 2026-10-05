@@ -1,4 +1,4 @@
-var CACHE_NAME = "lumyn-academy-v4";
+var CACHE_NAME = "hephan-academy-v5";
 var APP_SHELL = [
   "/academy/dashboard",
   "/academy/dashboard/learning",
@@ -85,7 +85,7 @@ self.addEventListener("push", function (event) {
   if (!event.data) return;
   var payload = event.data.json();
   event.waitUntil(
-    self.registration.showNotification(payload.title || "Lumyn Academy", {
+    self.registration.showNotification(payload.title || "Hephan Academy", {
       body: payload.body || "You have a new Academy update.",
       icon: payload.icon || "/android-chrome-192x192.png",
       badge: payload.badge || "/android-chrome-192x192.png",

@@ -155,7 +155,7 @@ export function AccountPanel({
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-bold">Install Lumyn Academy</p>
+                      <p className="text-sm font-bold">Install Hephan Academy</p>
                       {installStatus === "installed" && (
                         <span className="rounded-full bg-emerald-500/15 px-2 py-1 text-[9px] font-black uppercase tracking-wider text-emerald-300">Installed</span>
                       )}
@@ -230,7 +230,7 @@ export function AccountPanel({
                 <label className="block">
                   <span className="text-sm font-bold">Certificate name</span>
                   <span className="mt-1 block text-xs text-neutral-500 dark:text-white/40">
-                    This is the full name that will appear on your Lumyn Academy
+                    This is the full name that will appear on your Hephan Academy
                     certificates.
                   </span>
                   <input

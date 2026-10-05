@@ -70,7 +70,7 @@ export function DashboardAuthScreen() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.16] [background-image:linear-gradient(rgba(124,108,246,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(124,108,246,0.18)_1px,transparent_1px)] [background-size:88px_88px] dark:opacity-[0.1]" />
 
       <header className="academy-safe-top relative z-10 mx-auto flex min-h-16 max-w-[1120px] items-center justify-between px-4 sm:min-h-20 sm:px-8">
-        <AcademyHomeLink label="Open Lumyn Academy in browser" className="inline-flex items-center gap-3">
+        <AcademyHomeLink label="Open Hephan Academy in browser" className="inline-flex items-center gap-3">
           <AcademyLogo compact />
         </AcademyHomeLink>
         <AcademyThemeToggle />
@@ -81,7 +81,7 @@ export function DashboardAuthScreen() {
           <section className="relative order-2 hidden min-h-[520px] overflow-hidden rounded-[1.7rem] border border-black/[0.08] bg-white/60 p-8 shadow-[0_24px_80px_rgba(55,44,112,0.12)] dark:border-white/10 dark:bg-white/[0.035] md:flex md:flex-col md:justify-between sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none lg:order-1 lg:p-10">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6757df] dark:text-[#b9b1ff]">
-                Lumyn Academy
+                Hephan Academy
               </p>
               <h1 className="mt-4 max-w-sm text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#15131f] dark:text-white">
                 Meet {ACADEMY_TUTOR_NAME}.

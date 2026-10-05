@@ -147,17 +147,17 @@ export default function ContactForm() {
           {/* Info sidebar */}
           <aside className="space-y-6" aria-label="Contact information">
             <div className="rounded-[1.75rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-6">
-              <h3 className="font-semibold text-charcoal mb-3 tracking-tight">What We Work On</h3>
+              <h3 className="font-semibold text-charcoal mb-3 tracking-tight">What we work on</h3>
               <ul className="space-y-2 text-sm text-charcoal-muted">
                 {[
-                  "Full-stack web applications",
-                  "High-performance digital tools",
-                  "Progressive Web Apps (PWAs)",
-                  "Internal productivity tools",
-                  "Modern engineering solutions",
+                  "Web and mobile apps",
+                  "Back ends and APIs",
+                  "Internal tools for your team",
+                  "AI features that earn their place",
+                  "Connected devices (coming)",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
