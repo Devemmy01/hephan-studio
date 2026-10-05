@@ -40,8 +40,8 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lumyn | Product & Software Development Studio",
-    template: "%s | Lumyn",
+    default: "Hephan: Build the whole thing",
+    template: "%s | Hephan",
   },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
@@ -68,20 +68,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Lumyn | Product & Software Development Studio",
+    title: "Hephan: Build the whole thing",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: absoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: "Lumyn | Modern Product Studio",
+        alt: "Hephan. Build the whole thing.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumyn | Product & Software Development Studio",
+    title: "Hephan: Build the whole thing",
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
     creator: "@lumynstudio",
@@ -115,7 +115,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       legalName: SITE_LEGAL_NAME,
-      alternateName: ["Lumyn Studio", "Lumyn Product Studio", "Lumyn Academy"],
+      alternateName: ["Hephan Studio", "Hephan Labs", "Hephan Guides", "Hephan Academy"],
       slogan: SITE_TAGLINE,
       url: SITE_URL,
       logo: {
@@ -137,6 +137,8 @@ const jsonLd = {
       knowsAbout: [
         "Product strategy",
         "Product design",
+        "Connected hardware",
+        "Embedded software",
         "Software engineering",
         "Web application development",
         "Applied AI",
@@ -147,7 +149,7 @@ const jsonLd = {
       brand: [
         {
           "@type": "Brand",
-          name: "Lumyn Academy",
+          name: "Hephan Academy",
           url: absoluteUrl("/academy"),
         },
         {
@@ -165,10 +167,10 @@ const jsonLd = {
             name: "Product Strategy Consulting",
             serviceType: "Product strategy consulting",
             description:
-              "Clarifying the product, the system, and the path to market before expensive code gets written.",
+              "We work out what the product must do, and how it reaches people, before code gets written.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -179,10 +181,10 @@ const jsonLd = {
             name: "Product Design",
             serviceType: "Digital product design",
             description:
-              "Design systems and interfaces that feel coherent at every size, built on foundations a product can grow on.",
+              "Interfaces and design systems that hold together at every size, built so the product can grow.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -193,10 +195,10 @@ const jsonLd = {
             name: "Custom Software Development",
             serviceType: "Custom software engineering",
             description:
-              "Fast, durable web applications and MVPs built with modern technology and careful technical judgment.",
+              "Fast, durable web and mobile apps, from first version to the systems behind them.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -207,17 +209,17 @@ const jsonLd = {
             name: "Applied AI Integration",
             serviceType: "Applied AI product development",
             description:
-              "Useful AI woven into real product workflows, integrated with intent rather than added as a decoration.",
+              "AI features that do a real job inside the product, not decoration.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "SoftwareApplication",
-            name: "Lumyn Academy",
+            name: "Hephan Academy",
             applicationCategory: "EducationalApplication",
             url: absoluteUrl("/academy"),
           },
@@ -237,7 +239,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: ["Lumyn Product Studio", "Lumyn Academy", "MindFuel"],
+      alternateName: ["Hephan Studio", "Hephan Academy", "MindFuel"],
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       inLanguage: "en",
@@ -277,7 +279,7 @@ export default function RootLayout({
           rel="alternate"
           type="text/plain"
           href="/llms.txt"
-          title="Lumyn AI-readable site summary"
+          title="Hephan AI-readable site summary"
         />
         <script
           type="application/ld+json"

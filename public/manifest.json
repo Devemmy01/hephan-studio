@@ -1,7 +1,7 @@
 {
-  "name": "Lumyn",
-  "short_name": "Lumyn",
-  "description": "Calm intelligent digital tools by a quiet product studio.",
+  "name": "Hephan",
+  "short_name": "Hephan",
+  "description": "Hephan is a product studio. We build software first, then the hardware that runs it.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -56,12 +56,12 @@
     {
       "name": "Products",
       "url": "/products",
-      "description": "Browse Lumyn products"
+      "description": "Browse Hephan products"
     },
     {
       "name": "Journal",
       "url": "/journal",
-      "description": "Read the Lumyn journal"
+      "description": "Read the Hephan journal"
     }
   ]
 }

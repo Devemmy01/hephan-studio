@@ -26,26 +26,24 @@ export const SITE_URL = normalizeSiteUrl(
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lumynhq.studio",
 );
 
-export const SITE_NAME = "Lumyn";
-export const SITE_LEGAL_NAME = "Lumyn Product Studio";
+export const SITE_NAME = "Hephan";
+export const SITE_LEGAL_NAME = "Hephan";
 export const DEFAULT_OG_IMAGE = "/og-image.png";
 export const SITE_DESCRIPTION =
-  "Lumyn is an independent product studio building thoughtful digital products, applied AI experiences, modern web software, Lumyn Academy, and MindFuel.";
-export const SITE_TAGLINE =
-  "Independent product studio for thoughtful software, applied AI, learning, and reflection products.";
+  "Hephan is a product studio. We build software first, then the hardware that runs it.";
+export const SITE_TAGLINE = "Build the whole thing.";
 export const SITE_KEYWORDS = [
-  "Lumyn",
-  "Lumyn product studio",
-  "independent product studio",
-  "digital product studio",
+  "Hephan",
+  "Hephan Studio",
+  "product studio",
+  "software and hardware product studio",
   "software product studio",
-  "applied AI product studio",
   "custom software development company",
-  "product design agency",
-  "MVP development agency",
-  "AI integration consultant",
+  "product design studio",
+  "MVP development studio",
+  "connected hardware",
   "hire a software development studio",
-  "Lumyn Academy",
+  "Hephan Academy",
   "learn Python for free",
   "free coding platform",
   "gamified coding courses",
@@ -89,7 +87,7 @@ export function buildMetadata({
   const url = absoluteUrl(path);
   const usableImage = ogImage.startsWith("data:") ? DEFAULT_OG_IMAGE : ogImage;
   const fullOgImage = absoluteUrl(usableImage);
-  const socialTitle = `${title} | ${SITE_NAME}`;
+  const socialTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const combinedKeywords = Array.from(new Set([...keywords, ...SITE_KEYWORDS]));
 
   return {

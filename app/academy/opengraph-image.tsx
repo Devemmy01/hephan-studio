@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Lumyn Academy personalized learning paths across technology, business, design, and creative skills";
+  "Hephan Academy personalized learning paths across technology, business, design, and creative skills";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const SYMBOL_SRC = `data:image/svg+xml;utf8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g fill="none" stroke="#F2EDE5" stroke-width="18"><path d="M30 104V24"/><path d="M30 76H44L56 64H90"/><path d="M90 104V36"/></g><circle cx="30" cy="18" r="12" fill="#F2EDE5"/><circle cx="90" cy="25" r="10.5" fill="none" stroke="#FF4B1F" stroke-width="9"/></svg>',
+)}`;
 
 const learningAreas = ["Technology", "Business", "Design", "Creative skills"];
 
@@ -17,8 +21,8 @@ export default function AcademyOpenGraphImage() {
           width: "100%",
           height: "100%",
           overflow: "hidden",
-          background: "#09090f",
-          color: "#f7f5ff",
+          background: "#100F0E",
+          color: "#F2EDE5",
           fontFamily: "Arial, sans-serif",
           padding: "64px 72px",
         }}
@@ -33,7 +37,7 @@ export default function AcademyOpenGraphImage() {
             right: -110,
             top: -180,
             background:
-              "radial-gradient(circle, rgba(128, 97, 255, 0.54) 0%, rgba(128, 97, 255, 0) 70%)",
+              "radial-gradient(circle, rgba(255, 75, 31, 0.45) 0%, rgba(255, 75, 31, 0) 70%)",
           }}
         />
         <div
@@ -46,7 +50,7 @@ export default function AcademyOpenGraphImage() {
             right: 120,
             bottom: -300,
             background:
-              "radial-gradient(circle, rgba(65, 173, 229, 0.3) 0%, rgba(65, 173, 229, 0) 72%)",
+              "radial-gradient(circle, rgba(255, 176, 59, 0.18) 0%, rgba(255, 176, 59, 0) 72%)",
           }}
         />
 
@@ -68,26 +72,12 @@ export default function AcademyOpenGraphImage() {
               fontWeight: 700,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#c5bdff",
+              color: "#8B8F96",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                width: 40,
-                height: 40,
-                alignItems: "flex-end",
-                padding: 7,
-                borderRadius: 11,
-                background: "linear-gradient(145deg, #ddd8ff, #755cff)",
-                color: "#17121f",
-                fontSize: 24,
-                letterSpacing: 0,
-              }}
-            >
-              L
-            </div>
-            Lumyn Academy
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+            <img src={SYMBOL_SRC} width={44} height={44} />
+            Hephan Academy
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -109,7 +99,7 @@ export default function AcademyOpenGraphImage() {
                 maxWidth: 850,
                 fontSize: 27,
                 lineHeight: 1.35,
-                color: "#b8b5c5",
+                color: "#8B8F96",
               }}
             >
               Personalized AI learning paths with guided lessons, active practice,
@@ -124,17 +114,17 @@ export default function AcademyOpenGraphImage() {
                 style={{
                   display: "flex",
                   padding: "12px 18px",
-                  border: "1px solid rgba(197, 189, 255, 0.25)",
+                  border: "1px solid rgba(242, 237, 229, 0.18)",
                   borderRadius: 999,
-                  background: "rgba(124, 108, 246, 0.1)",
-                  color: "#d8d3ff",
+                  background: "rgba(242, 237, 229, 0.05)",
+                  color: "#F2EDE5",
                   fontSize: 18,
                 }}
               >
                 {area}
               </div>
             ))}
-            <div style={{ display: "flex", color: "#8b8799", fontSize: 18 }}>
+            <div style={{ display: "flex", color: "#8B8F96", fontSize: 18 }}>
               + more
             </div>
           </div>

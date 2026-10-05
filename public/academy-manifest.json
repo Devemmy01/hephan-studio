@@ -1,10 +1,10 @@
 {
-  "name": "Lumyn Academy",
+  "name": "Hephan Academy",
   "short_name": "Academy",
   "id": "/academy/dashboard",
   "lang": "en",
   "dir": "ltr",
-  "description": "An installable Lumyn Academy workspace for free courses, projects, progress, and certificates.",
+  "description": "An installable Hephan Academy workspace for free courses, projects, progress, and certificates.",
   "start_url": "/academy/dashboard",
   "scope": "/academy/dashboard",
   "display": "standalone",
