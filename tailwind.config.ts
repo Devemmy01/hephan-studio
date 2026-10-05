@@ -11,8 +11,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Light theme palette
+        // ─── Hephan semantic tokens (values in app/globals.css, flip per theme) ───
+        surface: "var(--surface)",
+        "surface-2": "var(--surface-2)",
+        band: "var(--band)",
+        fg: "var(--fg)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
+        "accent-text": "var(--accent-text)",
+        "on-accent": "var(--on-accent)",
+        // ─── Hephan raw palette (fixed in both themes) ───
+        forge: "#100F0E",
+        coal: "#1A1816",
+        graphite: "#26231F",
+        ash: "#F2EDE5",
+        paper: "#FAF8F4",
+        bone: "#E4DDD1",
+        ember: { DEFAULT: "#FF4B1F", deep: "#C0300B" },
+        molten: "#FFB03B",
+        steel: { DEFAULT: "#8B8F96", deep: "#58534B" },
+        signal: { DEFAULT: "#4FD8C4", deep: "#086F63" },
+        // Legacy light theme palette (DEFAULT is the Hephan token)
         bg: {
+          DEFAULT: "var(--bg)",
           light: "#FFFFFF",
           50: "#F9F9F9",
           100: "#F3F3F3",
@@ -38,18 +59,39 @@ const config: Config = {
         },
         // Borders & dividers
         border: {
+          DEFAULT: "var(--border)",
           light: "#E8E8E8",
           dark: "#2D2D2D",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-instrument)", "system-ui", "sans-serif"],
+        display: ["var(--font-sora)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
+      letterSpacing: {
+        display: "-0.03em",
+        label: "0.08em",
+      },
+      // Hephan site radii. Named (not sm/md/lg/xl) so existing rounded-* classes keep their sizes.
+      borderRadius: {
+        chip: "10px",
+        control: "16px",
+        card: "24px",
+        stage: "32px",
+      },
+      // Hephan type scale: [size, line-height]. Mobile variants are the *-sm keys.
       fontSize: {
-        "display-xl": ["clamp(3rem, 8vw, 6rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
-        "display-lg": ["clamp(2.25rem, 5vw, 4rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
-        "display-md": ["clamp(1.75rem, 3.5vw, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
-        "display-sm": ["clamp(1.375rem, 2.5vw, 1.875rem)", { lineHeight: "1.2", letterSpacing: "-0.015em" }],
+        "display-xl": ["88px", { lineHeight: "92px", letterSpacing: "-0.03em" }],
+        "display-lg": ["64px", { lineHeight: "68px", letterSpacing: "-0.03em" }],
+        "display-sm": ["44px", { lineHeight: "48px", letterSpacing: "-0.03em" }],
+        h2: ["48px", { lineHeight: "54px", letterSpacing: "-0.03em" }],
+        "h2-sm": ["32px", { lineHeight: "38px", letterSpacing: "-0.03em" }],
+        h3: ["28px", { lineHeight: "34px", letterSpacing: "-0.02em" }],
+        "body-lg": ["21px", { lineHeight: "32px" }],
+        body: ["17px", { lineHeight: "27px" }],
+        "body-sm": ["14px", { lineHeight: "22px" }],
+        label: ["12px", { lineHeight: "16px", letterSpacing: "0.08em" }],
       },
       spacing: {
         "section": "clamp(5rem, 10vw, 9rem)",
@@ -63,6 +105,7 @@ const config: Config = {
         "violet-glow": "0 0 24px rgba(124,108,246,0.18)",
         "violet-glow-lg": "0 0 48px rgba(124,108,246,0.22)",
         "violet-glow-btn": "0 4px 20px rgba(124,108,246,0.24)",
+        "ember-glow": "0 0 120px 20px rgba(255,75,31,0.28)",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
@@ -80,6 +123,7 @@ const config: Config = {
         "marquee":  "marquee 28s linear infinite",
         "float-y":  "floatY 5s ease-in-out infinite",
         "pulse-glow": "pulseGlow 4s ease-in-out infinite",
+        "ember-drift": "emberDrift 18s ease-in-out infinite alternate",
       },
       keyframes: {
         fadeUp: {
@@ -101,6 +145,10 @@ const config: Config = {
         floatY: {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%":      { transform: "translateY(-8px)" },
+        },
+        emberDrift: {
+          "0%":   { transform: "translate3d(-4%, 0, 0) scale(1)" },
+          "100%": { transform: "translate3d(4%, -3%, 0) scale(1.08)" },
         },
         pulseGlow: {
           "0%, 100%": { opacity: "0.5" },

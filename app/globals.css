@@ -3,54 +3,83 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-inter: 'Inter', system-ui, sans-serif;
-    
-    --bg-primary: #f7f4ef;
-    --bg-secondary: #eee9e1;
-    --bg-tertiary: #e4ddd2;
-    --text-primary: #17131f;
-    --text-secondary: #5f596a;
-    --text-tertiary: #8b8495;
-    --border-primary: rgba(23, 19, 31, 0.12);
-    --border-secondary: rgba(23, 19, 31, 0.18);
-    
-    --accent: #ffffff;
-    --scrollbar-track: rgba(23, 19, 31, 0.08);
-    --scrollbar-thumb: rgba(23, 19, 31, 0.28);
-    --scrollbar-thumb-hover: rgba(124, 108, 246, 0.52);
+  /* ─── Hephan tokens ───
+     Raw palette is fixed; semantic tokens flip with the theme class the
+     inline script in app/layout.tsx puts on <html> (light is the default
+     token set, html.dark overrides it). Legacy --bg-primary/--text-* names
+     map onto the semantic tokens so unmigrated pages pick up the palette. */
+  :root,
+  html.light {
+    --forge: #100f0e;
+    --coal: #1a1816;
+    --graphite: #26231f;
+    --ash: #f2ede5;
+    --paper: #faf8f4;
+    --bone: #e4ddd1;
+    --ember: #ff4b1f;
+    --ember-deep: #c0300b;
+    --molten: #ffb03b;
+    --steel: #8b8f96;
+    --steel-deep: #58534b;
+    --signal: #4fd8c4;
+    --signal-deep: #086f63;
+
+    --bg: var(--paper);
+    --surface: #ffffff;
+    --surface-2: var(--ash);
+    --band: var(--forge);
+    --fg: var(--forge);
+    --muted: var(--steel-deep);
+    --border: var(--bone);
+    --accent: var(--ember);
+    --on-accent: var(--forge);
+    --accent-text: var(--ember-deep);
+    --accent-glow: rgba(255, 75, 31, 0.15);
+
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+
+    color-scheme: light;
+    --bg-primary: var(--bg);
+    --bg-secondary: var(--surface-2);
+    --bg-tertiary: var(--bone);
+    --text-primary: var(--fg);
+    --text-secondary: var(--muted);
+    --text-tertiary: #6e685f;
+    --border-primary: var(--border);
+    --border-secondary: #d3cabb;
+
+    --scrollbar-track: rgba(16, 15, 14, 0.06);
+    --scrollbar-thumb: rgba(16, 15, 14, 0.26);
+    --scrollbar-thumb-hover: rgba(255, 75, 31, 0.6);
     --reveal-duration: 0.9s;
     --reveal-ease: cubic-bezier(0.85, 0, 0.15, 1);
   }
 
   html.dark {
     color-scheme: dark;
-    --bg-primary: #050505;
-    --bg-secondary: #0a0a0a;
-    --bg-tertiary: #111111;
-    --text-primary: #ffffff;
-    --text-secondary: #999999;
-    --text-tertiary: #666666;
-    --border-primary: #222222;
-    --border-secondary: #333333;
-    --scrollbar-track: rgba(255, 255, 255, 0.07);
-    --scrollbar-thumb: rgba(255, 255, 255, 0.28);
-    --scrollbar-thumb-hover: rgba(124, 108, 246, 0.58);
-  }
+    --bg: var(--forge);
+    --surface: var(--coal);
+    --surface-2: var(--graphite);
+    --band: var(--coal);
+    --fg: var(--ash);
+    --muted: var(--steel);
+    --border: var(--graphite);
+    --accent-text: var(--ember);
 
-  html.light {
-    color-scheme: light;
-    --bg-primary: #f7f4ef;
-    --bg-secondary: #eee9e1;
-    --bg-tertiary: #e4ddd2;
-    --text-primary: #17131f;
-    --text-secondary: #5f596a;
-    --text-tertiary: #8b8495;
-    --border-primary: rgba(23, 19, 31, 0.12);
-    --border-secondary: rgba(23, 19, 31, 0.18);
-    --scrollbar-track: rgba(23, 19, 31, 0.08);
-    --scrollbar-thumb: rgba(23, 19, 31, 0.28);
-    --scrollbar-thumb-hover: rgba(124, 108, 246, 0.52);
+    --bg-primary: var(--bg);
+    --bg-secondary: var(--surface);
+    --bg-tertiary: var(--graphite);
+    --text-primary: var(--fg);
+    --text-secondary: var(--muted);
+    --text-tertiary: #7d8087;
+    --border-primary: var(--border);
+    --border-secondary: #3a3631;
+    --scrollbar-track: rgba(242, 237, 229, 0.06);
+    --scrollbar-thumb: rgba(242, 237, 229, 0.26);
+    --scrollbar-thumb-hover: rgba(255, 75, 31, 0.6);
   }
 
   html {
@@ -80,8 +109,13 @@
     background-color: var(--scrollbar-thumb-hover);
   }
 
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   body {
-    @apply font-sans antialiased selection:bg-[#7c6cf6] selection:text-white;
+    @apply font-sans antialiased selection:bg-ember selection:text-forge;
     background-color: var(--bg-primary);
     color: var(--text-primary);
   }
@@ -101,6 +135,17 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
 }
 
 @layer components {
+  /* ─── Hephan type helpers ─── */
+  .eyebrow {
+    @apply font-mono text-label uppercase;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-display;
+  }
+
   /* ─── Layout ─── */
   .section-padding {
     @apply py-32 md:py-48 lg:py-56;
@@ -269,7 +314,7 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   html.dark .spatial-render {
     filter:
       drop-shadow(0 35px 32px rgba(0, 0, 0, 0.5))
-      drop-shadow(0 0 26px rgba(124, 108, 246, 0.18));
+      drop-shadow(0 0 26px rgba(255, 75, 31, 0.16));
   }
 
   .spatial-orb-object {
@@ -302,8 +347,8 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
     height: 0.45rem;
     content: "";
     border-radius: 999px;
-    background: #7c6cf6;
-    box-shadow: 0 0 18px rgba(124, 108, 246, 0.75);
+    background: var(--ember);
+    box-shadow: 0 0 18px rgba(255, 75, 31, 0.6);
   }
 
   .spatial-ring-a {
@@ -405,14 +450,14 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
 
   .lumyn-hero-glow {
     background:
-      radial-gradient(circle at 20% 20%, rgba(124, 108, 246, 0.24), transparent 32%),
-      radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 28%);
+      radial-gradient(circle at 20% 20%, rgba(255, 75, 31, 0.2), transparent 32%),
+      radial-gradient(circle at 80% 10%, rgba(255, 176, 59, 0.08), transparent 28%);
   }
 
   .lumyn-soft-glow {
     background:
-      radial-gradient(circle at 24% 18%, rgba(124, 108, 246, 0.22), transparent 32%),
-      radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.08), transparent 28%);
+      radial-gradient(circle at 24% 18%, rgba(255, 75, 31, 0.16), transparent 32%),
+      radial-gradient(circle at 82% 10%, rgba(255, 176, 59, 0.06), transparent 28%);
   }
 
   .ambient-glow {
@@ -436,11 +481,11 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .input-field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition-all duration-300 focus:border-[#7c6cf6] focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(124,108,246,0.12)] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition-all duration-300 focus:border-ember focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(255,75,31,0.12)] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .textarea-field {
-    @apply w-full min-h-40 resize-y rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition-all duration-300 focus:border-[#7c6cf6] focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(124,108,246,0.12)] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply w-full min-h-40 resize-y rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition-all duration-300 focus:border-ember focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(255,75,31,0.12)] disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
 
@@ -455,28 +500,28 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
 }
 
 .btn-primary:hover {
-  background: #7c6cf6;
-  border-color: #7c6cf6;
-  color: #ffffff;
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--forge);
 }
 
 html.dark .btn-primary {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #09090b !important;
+  background: var(--ash) !important;
+  border-color: var(--ash) !important;
+  color: var(--forge) !important;
 }
 
 html.light .btn-primary {
-  background: #17131f !important;
-  border-color: #17131f !important;
-  color: #ffffff !important;
+  background: var(--forge) !important;
+  border-color: var(--forge) !important;
+  color: var(--ash) !important;
 }
 
 html.dark .btn-primary:hover,
 html.light .btn-primary:hover {
-  background: #7c6cf6 !important;
-  border-color: #7c6cf6 !important;
-  color: #ffffff !important;
+  background: var(--ember) !important;
+  border-color: var(--ember) !important;
+  color: var(--forge) !important;
 }
 
 @media (max-width: 640px) {
@@ -496,8 +541,8 @@ html.light .btn-primary:hover {
 }
 
 .btn-secondary:hover {
-  border-color: #7c6cf6;
-  background: rgba(124, 108, 246, 0.1);
+  border-color: var(--ember);
+  background: rgba(255, 75, 31, 0.08);
   color: var(--text-primary);
 }
 
@@ -686,14 +731,14 @@ html.light .academy-auth-input:-webkit-autofill:focus {
 }
 
 html.light .dark-visual .btn-primary {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #0a0a0a !important;
+  background: var(--ash) !important;
+  border-color: var(--ash) !important;
+  color: var(--forge) !important;
 }
 html.light .dark-visual .btn-primary:hover {
-  background: #7c6cf6 !important;
-  border-color: #7c6cf6 !important;
-  color: #ffffff !important;
+  background: var(--ember) !important;
+  border-color: var(--ember) !important;
+  color: var(--forge) !important;
 }
 
 @keyframes academy-float {
@@ -903,30 +948,24 @@ html.light .academy-dashboard-shell .text-white {
   color: #fff;
 }
 
-@layer base {
-  :root {
-    --accent: #7c6cf6;
-    --accent-glow: rgba(124, 108, 246, 0.15);
-  }
-}
 @layer components {
   .btn-primary {
-    @apply relative overflow-hidden bg-white text-black px-8 py-4 font-semibold tracking-wider text-sm transition-all duration-300 hover:bg-[#7c6cf6] hover:text-white shadow-[0_0_0_1px_rgba(255,255,255,1)] rounded-full;
+    @apply relative overflow-hidden bg-white text-black px-8 py-4 font-semibold tracking-wider text-sm transition-all duration-300 hover:bg-ember hover:text-forge shadow-[0_0_0_1px_rgba(255,255,255,1)] rounded-full;
   }
   .btn-secondary {
-    @apply border border-white/20 text-white px-8 py-4 font-semibold tracking-wider text-sm transition-all duration-300 hover:border-[#7c6cf6] hover:bg-[#7c6cf6]/10 rounded-full;
+    @apply border border-white/20 text-white px-8 py-4 font-semibold tracking-wider text-sm transition-all duration-300 hover:border-ember hover:bg-ember/10 rounded-full;
   }
   .accent-glow {
-    @apply absolute inset-0 bg-[#7c6cf6] opacity-0 blur-3xl transition-opacity duration-700;
+    @apply absolute inset-0 bg-ember opacity-0 blur-3xl transition-opacity duration-700;
   }
   .group:hover .accent-glow {
     @apply opacity-20;
   }
   .purple-border-hover {
-    @apply transition-colors duration-300 hover:border-[#7c6cf6];
+    @apply transition-colors duration-300 hover:border-ember;
   }
   .purple-text-highlight {
-    @apply text-[#7c6cf6];
+    @apply text-accent-text;
   }
   
   /* ─── Prose Typography for Article Content ─── */
@@ -968,7 +1007,7 @@ html.light .academy-dashboard-shell .text-white {
   }
   
   .prose-lumyn code {
-    @apply text-[#7c6cf6] bg-white/[0.06] px-2 py-1 rounded text-sm;
+    @apply text-accent-text bg-white/[0.06] px-2 py-1 rounded text-sm;
   }
   
   .prose-lumyn pre {
@@ -976,7 +1015,7 @@ html.light .academy-dashboard-shell .text-white {
   }
   
   .prose-lumyn blockquote {
-    @apply border-l-4 border-[#7c6cf6] pl-4 py-2 italic text-white/70;
+    @apply border-l-4 border-ember pl-4 py-2 italic text-white/70;
   }
 }
 
@@ -1084,8 +1123,8 @@ html.light .academy-dashboard-shell .text-white {
   }
 
   html.light .dark-visual .btn-secondary:hover {
-    border-color: #7c6cf6;
-    background-color: rgba(124, 108, 246, 0.16);
+    border-color: var(--ember);
+    background-color: rgba(255, 75, 31, 0.14);
     color: #ffffff;
   }
 
