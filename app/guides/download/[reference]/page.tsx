@@ -81,7 +81,7 @@ export default async function DownloadPage({ params }: PageProps) {
 
         <p className="mt-8 text-xs" style={{ color: "var(--text-tertiary)" }}>
           Lost this page? Use{" "}
-          <Link href="/guides/resend" className="underline" style={{ color: "#FF4B1F" }}>
+          <Link href="/guides/resend" className="underline" style={{ color: "var(--accent-text)" }}>
             resend links
           </Link>{" "}
           with the email you paid with.

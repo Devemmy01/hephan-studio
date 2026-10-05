@@ -63,7 +63,7 @@ export function CourseStudioPreview() {
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
                   Current module
                 </p>
-                <h3 className="mt-2 text-xl font-semibold">Making Decisions</h3>
+                <p className="mt-2 text-xl font-semibold">Making Decisions</p>
               </div>
               <div className="flex h-14 w-14 items-center justify-center rounded-full border-[5px] border-ember text-xs font-bold">
                 42%

@@ -230,13 +230,13 @@ export default async function JournalPostPage({ params }: PageProps) {
             className="group flex flex-col gap-2 rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1"
             style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
           >
-            <p className="label-sm">Free Tools</p>
+            <p className="label-sm">Labs</p>
             <p className="font-medium" style={{ color: "var(--text-primary)" }}>
               Invoicing, money transfer, and hiring-cost calculators
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-              style={{ color: "#FF4B1F" }}
+              style={{ color: "var(--accent-text)" }}
             >
               Try a free tool
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -250,13 +250,13 @@ export default async function JournalPostPage({ params }: PageProps) {
             className="group flex flex-col gap-2 rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1"
             style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
           >
-            <p className="label-sm">Field Guides</p>
+            <p className="label-sm">Guides</p>
             <p className="font-medium" style={{ color: "var(--text-primary)" }}>
               Practical guides on pricing, visibility, and getting paid
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-              style={{ color: "#FF4B1F" }}
+              style={{ color: "var(--accent-text)" }}
             >
               Browse field guides
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -303,7 +303,7 @@ export default async function JournalPostPage({ params }: PageProps) {
       {finalRelated.length > 0 && (
         <SectionWrapper background="default" size="sm">
           <div className="container-mid">
-            <p className="label-sm mb-6">Continue Reading</p>
+            <h2 className="label-sm mb-6">Continue reading</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {finalRelated.map((related: IPost, i: number) => (
                 <BlogCard

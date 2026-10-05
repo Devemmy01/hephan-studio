@@ -109,9 +109,9 @@ export default function InvoiceGeneratorClient() {
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+        <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
           Your business
-        </h3>
+        </h2>
         <div className="space-y-3">
           <input
             className="input-field"
@@ -130,15 +130,15 @@ export default function InvoiceGeneratorClient() {
             <label className="mb-1 block text-xs" style={{ color: "var(--text-tertiary)" }}>
               Logo (optional)
             </label>
-            <input type="file" accept="image/*" onChange={handleLogoUpload} className="text-xs" />
+            <input type="file" accept="image/*" aria-label="Logo (optional)" onChange={handleLogoUpload} className="text-xs" />
           </div>
         </div>
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+        <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
           Client
-        </h3>
+        </h2>
         <div className="space-y-3">
           <input
             className="input-field"
@@ -161,13 +161,13 @@ export default function InvoiceGeneratorClient() {
           <label className="mb-1 block text-xs" style={{ color: "var(--text-tertiary)" }}>
             Invoice number
           </label>
-          <input className="input-field" value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
+          <input className="input-field" aria-label="Invoice number" value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
         </div>
         <div>
           <label className="mb-1 block text-xs" style={{ color: "var(--text-tertiary)" }}>
             Currency
           </label>
-          <select className="input-field" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
+          <select className="input-field" aria-label="Currency" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
             {Object.keys(CURRENCY_SYMBOLS).map((code) => (
               <option key={code} value={code}>
                 {code}
@@ -179,25 +179,26 @@ export default function InvoiceGeneratorClient() {
           <label className="mb-1 block text-xs" style={{ color: "var(--text-tertiary)" }}>
             Issue date
           </label>
-          <input type="date" className="input-field" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} />
+          <input type="date" className="input-field" aria-label="Issue date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} />
         </div>
         <div>
           <label className="mb-1 block text-xs" style={{ color: "var(--text-tertiary)" }}>
             Due date
           </label>
-          <input type="date" className="input-field" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+          <input type="date" className="input-field" aria-label="Due date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
         </div>
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+        <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
           Line items
-        </h3>
+        </h2>
         <div className="space-y-3">
           {lineItems.map((item) => (
             <div key={item.id} className="grid grid-cols-[1fr_60px_90px_28px] gap-2">
               <input
                 className="input-field"
+                aria-label="Description"
                 placeholder="Description"
                 value={item.description}
                 onChange={(e) => updateLineItem(item.id, { description: e.target.value })}
@@ -206,6 +207,7 @@ export default function InvoiceGeneratorClient() {
                 type="number"
                 min={0}
                 className="input-field"
+                aria-label="Quantity"
                 value={item.quantity}
                 onChange={(e) => updateLineItem(item.id, { quantity: Number(e.target.value) })}
               />
@@ -213,6 +215,7 @@ export default function InvoiceGeneratorClient() {
                 type="number"
                 min={0}
                 className="input-field"
+                aria-label="Rate"
                 value={item.rate}
                 onChange={(e) => updateLineItem(item.id, { rate: Number(e.target.value) })}
               />
@@ -256,6 +259,7 @@ export default function InvoiceGeneratorClient() {
             min={0}
             max={100}
             className="input-field w-24"
+            aria-label="Withholding tax percent"
             value={withholdingTaxPercent}
             onChange={(e) => setWithholdingTaxPercent(Number(e.target.value))}
           />
@@ -268,6 +272,7 @@ export default function InvoiceGeneratorClient() {
             type="number"
             min={0}
             className="input-field"
+            aria-label={`Discount (${currency})`}
             value={discountAmount}
             onChange={(e) => setDiscountAmount(Number(e.target.value))}
           />
@@ -275,9 +280,9 @@ export default function InvoiceGeneratorClient() {
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+        <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
           Bank details
-        </h3>
+        </h2>
         <div className="space-y-3">
           <input
             className="input-field"
@@ -320,7 +325,7 @@ export default function InvoiceGeneratorClient() {
               className="rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-colors"
               style={{
                 backgroundColor: template === option ? "#FF4B1F" : "transparent",
-                color: template === option ? "white" : "var(--text-secondary)",
+                color: template === option ? "#100F0E" : "var(--text-secondary)",
               }}
             >
               {option}

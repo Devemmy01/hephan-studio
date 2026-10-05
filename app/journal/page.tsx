@@ -144,7 +144,7 @@ export default async function JournalPage({ searchParams }: PageProps) {
             {/* Featured */}
             {featured && (
               <div className="mb-10">
-                <p className="label-sm mb-5">Featured</p>
+                <h2 className="label-sm mb-5">Featured</h2>
                 <BlogCard
                   title={featured.title}
                   slug={featured.slug}
@@ -160,7 +160,7 @@ export default async function JournalPage({ searchParams }: PageProps) {
             {/* Rest */}
             {rest.length > 0 && (
               <div className={featured ? "border-t pt-10" : ""} style={featured ? { borderColor: "var(--border-primary)" } : {}}>
-                {featured && <p className="label-sm mb-6">All Articles</p>}
+                <h2 className={featured ? "label-sm mb-6" : "sr-only"}>All articles</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {rest.map((post: IPost, i: number) => (
                     <BlogCard

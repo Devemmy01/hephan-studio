@@ -18,7 +18,7 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
           </div>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold tracking-tight" style={{ color: "#FF4B1F" }}>
+          <p className="text-2xl font-bold tracking-tight" style={{ color: "#C0300B" }}>
             INVOICE
           </p>
           <p className="mt-1 text-xs text-neutral-500">{invoice.invoiceNumber}</p>
@@ -27,17 +27,17 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
 
       <div className="mt-6 grid grid-cols-2 gap-6 text-xs">
         <div>
-          <p className="mb-1 font-semibold uppercase tracking-wide text-neutral-400">Billed to</p>
+          <p className="mb-1 font-semibold uppercase tracking-wide text-neutral-500">Billed to</p>
           <p className="font-medium">{invoice.client.name || "Client name"}</p>
           <p className="whitespace-pre-line text-neutral-500">{invoice.client.address}</p>
         </div>
         <div className="text-right">
           <p>
-            <span className="text-neutral-400">Issued </span>
+            <span className="text-neutral-500">Issued </span>
             {invoice.issueDate || "—"}
           </p>
           <p>
-            <span className="text-neutral-400">Due </span>
+            <span className="text-neutral-500">Due </span>
             {invoice.dueDate || "—"}
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
 
       <table className="mt-8 w-full text-xs">
         <thead>
-          <tr className="border-b text-neutral-400" style={{ borderColor: "#eee" }}>
+          <tr className="border-b text-neutral-500" style={{ borderColor: "#eee" }}>
             <th className="pb-2 text-left font-semibold">Description</th>
             <th className="pb-2 text-right font-semibold">Qty</th>
             <th className="pb-2 text-right font-semibold">Rate</th>
@@ -92,14 +92,14 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
           )}
           <div className="flex justify-between border-t pt-1.5 text-sm font-bold" style={{ borderColor: "#FF4B1F" }}>
             <span>Total</span>
-            <span style={{ color: "#FF4B1F" }}>{formatCurrency(totals.total, invoice.currency)}</span>
+            <span style={{ color: "#C0300B" }}>{formatCurrency(totals.total, invoice.currency)}</span>
           </div>
         </div>
       </div>
 
       {(invoice.bank.accountName || invoice.bank.accountNumber || invoice.bank.bankName) && (
         <div className="mt-8 rounded-xl p-4 text-xs" style={{ backgroundColor: "#f7f4ef" }}>
-          <p className="mb-1 font-semibold uppercase tracking-wide text-neutral-400">Payment details</p>
+          <p className="mb-1 font-semibold uppercase tracking-wide text-neutral-500">Payment details</p>
           <p>{invoice.bank.accountName}</p>
           <p>
             {invoice.bank.accountNumber} · {invoice.bank.bankName}

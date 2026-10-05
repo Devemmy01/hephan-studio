@@ -37,7 +37,6 @@ export default function BlogCard({
         "group flex h-full flex-col gap-5 overflow-hidden rounded-card border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-fg/30 sm:p-7",
         variant === "featured" && "min-h-[340px] justify-end md:p-10"
       )}
-      aria-label={`Read: ${title}`}
     >
       {/* Tags */}
       {tags.length > 0 && (

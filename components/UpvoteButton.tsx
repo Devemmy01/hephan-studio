@@ -63,7 +63,7 @@ export default function UpvoteButton({ postId, initialUpvotes }: UpvoteButtonPro
         borderColor: hasUpvoted ? "var(--accent)" : "var(--border-primary)",
         color: hasUpvoted ? "var(--accent)" : "var(--text-secondary)"
       }}
-      aria-label="Upvote this post"
+      aria-label={`${upvotes} upvotes. Upvote this post`}
     >
       <div className="relative flex items-center justify-center">
         <svg

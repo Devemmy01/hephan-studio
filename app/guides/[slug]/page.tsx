@@ -102,7 +102,7 @@ export default async function GuideProductPage({ params }: PageProps) {
                         fill="none"
                         aria-hidden="true"
                         className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                        style={{ color: "#FF4B1F" }}
+                        style={{ color: "var(--accent-text)" }}
                       >
                         <path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>

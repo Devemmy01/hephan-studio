@@ -165,7 +165,7 @@ export default function ContactForm() {
             </div>
 
             <div className="dark-visual rounded-[1.75rem] border border-white/10 bg-[#09090b] p-6 text-white">
-              <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">What to expect</p>
+              <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">What to expect</p>
               <h3 className="text-2xl font-medium tracking-[-0.035em] text-white">A thoughtful response, not a sales sequence.</h3>
               <p className="mt-4 text-sm leading-7 text-white/55">
                 We read every message and respond with a useful next step.

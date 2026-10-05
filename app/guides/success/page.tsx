@@ -93,7 +93,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
 
         <p className="mt-8 text-xs" style={{ color: "var(--text-tertiary)" }}>
           Keep this page or the email — you can always come back to{" "}
-          <Link href={`/guides/download/${order.reference}`} className="underline" style={{ color: "#FF4B1F" }}>
+          <Link href={`/guides/download/${order.reference}`} className="underline" style={{ color: "var(--accent-text)" }}>
             your download page
           </Link>{" "}
           later.

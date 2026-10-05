@@ -177,7 +177,7 @@ export default function EmployerCostClient() {
           Hephan.
         </span>
         <div className="text-right">
-          <p className="text-sm font-bold" style={{ color: "#FF4B1F" }}>
+          <p className="text-sm font-bold" style={{ color: "#C0300B" }}>
             EMPLOYER COST BREAKDOWN
           </p>
           <p className="text-[10px]" style={{ color: "#6b7280" }}>
@@ -282,7 +282,7 @@ function Row({ label, value, strong, accent }: { label: string; value: string; s
   return (
     <div className="flex justify-between" style={{ color: strong ? "var(--text-primary)" : "var(--text-secondary)" }}>
       <span className={strong ? "font-semibold" : ""}>{label}</span>
-      <span className={strong ? "font-bold" : ""} style={accent ? { color: "#FF4B1F" } : undefined}>
+      <span className={strong ? "font-bold" : ""} style={accent ? { color: "#C0300B" } : undefined}>
         {value}
       </span>
     </div>

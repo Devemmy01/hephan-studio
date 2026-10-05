@@ -47,7 +47,7 @@
     --bg-tertiary: var(--bone);
     --text-primary: var(--fg);
     --text-secondary: var(--muted);
-    --text-tertiary: #6e685f;
+    --text-tertiary: #635d54;
     --border-primary: var(--border);
     --border-secondary: #d3cabb;
 
@@ -74,7 +74,7 @@
     --bg-tertiary: var(--graphite);
     --text-primary: var(--fg);
     --text-secondary: var(--muted);
-    --text-tertiary: #7d8087;
+    --text-tertiary: #8a8e95;
     --border-primary: var(--border);
     --border-secondary: #3a3631;
     --scrollbar-track: rgba(242, 237, 229, 0.06);
@@ -224,17 +224,17 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
 
   .body-lg {
     @apply text-lg md:text-xl leading-8;
-    color: color-mix(in srgb, var(--text-primary) 65%, transparent);
+    color: var(--muted);
   }
 
   .body-md {
     @apply text-base leading-7;
-    color: color-mix(in srgb, var(--text-primary) 60%, transparent);
+    color: var(--muted);
   }
 
   .body-sm {
     @apply text-sm leading-6;
-    color: color-mix(in srgb, var(--text-primary) 55%, transparent);
+    color: var(--muted);
   }
 
   .text-charcoal {
@@ -242,7 +242,7 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .text-charcoal-muted {
-    color: color-mix(in srgb, var(--text-primary) 60%, transparent);
+    color: var(--muted);
   }
 
   /* ─── Minimal Buttons ─── */
@@ -275,7 +275,8 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] text-xs font-medium text-white/55;
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] text-xs font-medium;
+    color: color-mix(in srgb, var(--fg) 80%, transparent);
   }
 
   .btn-ghost {
