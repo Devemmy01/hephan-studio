@@ -1,11 +1,11 @@
 "use client";
 
 import clsx from "clsx";
+import { HephanSymbol } from "@/components/Logo";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
 type AdminUser = {
   name?: string | null;
@@ -37,10 +37,10 @@ export default function AdminNav({ user }: { user: AdminUser }) {
     <>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/[0.07] bg-[#08080b] lg:flex">
         <div className="flex h-24 items-center border-b border-white/[0.07] px-7">
-          <Link href="/admin" className="flex items-center gap-3" aria-label="Lumyn admin home">
-            <Image src="/logo.png" alt="Lumyn Logo" width={36} height={36} />
+          <Link href="/admin" className="flex items-center gap-3" aria-label="Hephan admin home">
+            <HephanSymbol size={32} className="text-white" title="" />
             <span>
-              <span className="block text-sm font-bold tracking-[0.18em] text-white">LUMYN</span>
+              <span className="block text-sm font-bold tracking-[0.18em] text-white">HEPHAN</span>
               <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">Operations</span>
             </span>
           </Link>
@@ -74,10 +74,10 @@ export default function AdminNav({ user }: { user: AdminUser }) {
         <div className="border-t border-white/[0.07] p-4">
           <div className="mb-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
             <div className="flex items-center gap-3">
-              <Image src="/logo.png" alt="Lumyn Logo" width={36} height={36} />
+              <HephanSymbol size={32} className="text-white" title="" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{user?.name || "Admin"}</p>
-                <p className="truncate text-xs text-white/50">{user?.email || "Lumyn operations"}</p>
+                <p className="truncate text-xs text-white/50">{user?.email || "Hephan operations"}</p>
               </div>
             </div>
           </div>
@@ -103,8 +103,8 @@ export default function AdminNav({ user }: { user: AdminUser }) {
       <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#08080b]/90 px-4 backdrop-blur-xl lg:hidden">
         <div className="flex h-16 items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="Lumyn Logo" width={36} height={36} />
-            <span className="text-xs font-bold tracking-[0.18em]">LUMYN / ADMIN</span>
+            <HephanSymbol size={32} className="text-white" title="" />
+            <span className="text-xs font-bold tracking-[0.18em]">HEPHAN / ADMIN</span>
           </Link>
           <button
             type="button"

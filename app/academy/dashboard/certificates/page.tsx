@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HephanLogo } from "@/components/Logo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import StudentDashboard from "@/components/academy/StudentDashboard";
@@ -92,7 +92,7 @@ export default async function AcademyCertificatesPage({ searchParams }: PageProp
           <div className="absolute inset-5 border border-white/20 [clip-path:polygon(0_0,92%_0,100%_12%,100%_100%,8%_100%,0_88%)]" />
           <div className="relative grid h-full gap-8 px-8 py-10 sm:px-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:px-16 lg:py-14">
             <section>
-              <Image src="/logomain.png" alt="Lumyn" width={180} height={48} priority />
+              <HephanLogo height={48} className="text-white" />
               <p className="mt-8 text-[10px] font-black uppercase tracking-[0.28em] text-[#b9b1ff] lg:mt-12">
                 Certificate of completion
               </p>

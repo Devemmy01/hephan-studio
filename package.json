@@ -31,7 +31,8 @@
     "store:upload": "ts-node --project tsconfig.seed.json scripts/store-upload.ts",
     "generate:catalog": "ts-node --project tsconfig.seed.json scripts/generate_academy_catalog.ts",
     "draft:seo": "ts-node --project tsconfig.seed.json scripts/generate_seo_drafts.ts",
-    "publish:seo": "ts-node --project tsconfig.seed.json scripts/publish_seo_drafts.ts"
+    "publish:seo": "ts-node --project tsconfig.seed.json scripts/publish_seo_drafts.ts",
+    "brand:assets": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",

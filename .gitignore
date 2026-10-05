@@ -44,3 +44,6 @@ next-env.d.ts
 # Source PDFs for the guide store — uploaded to GridFS via
 # `npm run store:upload`, not served from the repo/build.
 /PDF/
+
+# Hephan brand kit source (assets are copied into /public/brand and /components)
+/brand/
