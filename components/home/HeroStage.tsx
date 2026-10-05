@@ -14,7 +14,7 @@ function Phone() {
 
         <div className="mt-3 rounded-2xl bg-graphite p-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-label text-steel">HPN-H-001</span>
+            <span className="font-mono text-[10px] uppercase tracking-label text-steel">Workshop</span>
             <span className="font-mono text-[10px] uppercase tracking-label text-steel">Preview</span>
           </div>
           <p className="mt-4 font-display text-[44px] font-semibold leading-none tracking-display text-ash">
@@ -66,7 +66,7 @@ function Device() {
           ))}
         </div>
         <div className="rounded-lg border border-white/10 bg-black/25 px-3 py-2 font-mono text-[10px] uppercase tracking-label text-steel">
-          HPN-H-001
+          Concept
         </div>
       </div>
     </div>
@@ -83,7 +83,7 @@ function CodePanel() {
       </div>
       <p className="text-steel">
         <span className="text-molten">const</span> <span className="text-ash">unit</span> ={" "}
-        <span className="text-ash">device</span>(<span className="text-signal">&quot;HPN-H-001&quot;</span>);
+        <span className="text-ash">device</span>(<span className="text-signal">&quot;workshop&quot;</span>);
       </p>
       <p className="text-steel">
         <span className="text-molten">await</span> <span className="text-ash">unit</span>.sync();

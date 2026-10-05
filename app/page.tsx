@@ -234,12 +234,7 @@ export default async function HomePage() {
               <FeatureCard
                 title="Hardware"
                 body="Devices that run on our own software. That comes later, once the software is right."
-                meta={
-                  <>
-                    <Tag>Later</Tag>
-                    <Tag>HPN-H</Tag>
-                  </>
-                }
+                meta={<Tag>Later</Tag>}
               >
                 <ul className="grid gap-2 font-mono text-label uppercase text-muted">
                   {["Same team, same standard", "Built on software we already run", "Tested in the field before it ships"].map((item) => (

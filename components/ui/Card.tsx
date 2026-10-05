@@ -32,7 +32,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={clsx("eyebrow", className)}>{children}</p>;
 }
 
-/** Small mono pill, e.g. "Live" or "HPN-H". */
+/** Small mono pill, e.g. "Live" or "Later". */
 export function Tag({
   children,
   tone = "muted",

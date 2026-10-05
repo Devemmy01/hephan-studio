@@ -25,18 +25,18 @@ export default function Nameplate() {
         <Screw className="bottom-3 right-3" />
 
         <div className="relative flex items-center justify-between font-mono text-[11px] uppercase tracking-label text-steel">
-          <span>Hephan</span>
+          <span>Hardware</span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_rgba(255,75,31,0.8)]" />
-            Reserved
+            Later
           </span>
         </div>
         <p className="relative mt-8 font-mono text-[40px] font-medium leading-none tracking-[0.02em] text-ash md:text-[52px]">
-          HPN-H-001
+          HEPHAN
         </p>
         <div className="relative mt-8 h-px bg-white/10" />
         <p className="relative mt-4 font-mono text-[11px] uppercase tracking-label text-steel">
-          Reserved for our first device
+          Software first. Hardware next.
         </p>
       </div>
     </div>
