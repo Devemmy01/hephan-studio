@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
 import Reveal from "@/components/Reveal";
-import SpatialVisual from "@/components/SpatialVisuals";
+import HeroStage from "@/components/home/HeroStage";
+import Nameplate from "@/components/home/Nameplate";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { Tag } from "@/components/ui/Card";
+import FeatureCard from "@/components/ui/FeatureCard";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Step from "@/components/ui/Step";
+import WorkCard from "@/components/ui/WorkCard";
 import dbConnect from "@/lib/mongodb";
 import { academyPositioning, mindFuelPositioning } from "@/lib/ecosystem";
 import {
@@ -17,22 +23,25 @@ import Post, { IPost } from "@/models/Post";
 
 export const dynamic = "force-dynamic";
 
+const HOME_TITLE = "Hephan: Build the whole thing";
+const HOME_DESCRIPTION =
+  "Hephan is a product studio. We build software first, then the hardware that runs it.";
+
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Product & Software Development Studio",
-    description:
-      "Lumyn designs and builds custom software, modern web applications, digital products, and practical learning experiences for founders, teams, and ambitious learners.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     path: "/",
     keywords: [
-      "product development studio",
+      "product studio",
+      "software and hardware product studio",
       "custom software development studio",
       "web application development",
-      "MVP development",
-      "AI learning platform",
+      "connected hardware",
     ],
-    imageAlt: "Lumyn product and software development studio",
+    imageAlt: "Hephan. Build the whole thing.",
   }),
-  title: { absolute: "Lumyn | Product & Software Development Studio" },
+  title: { absolute: HOME_TITLE },
 };
 
 const jsonLd = {
@@ -40,21 +49,14 @@ const jsonLd = {
   "@graph": [
     buildWebPageJsonLd({
       path: "/",
-      name: "Lumyn - Product & Software Development Studio",
-      description:
-        "Lumyn is an independent product studio building thoughtful digital products, applied AI experiences, modern web software, Lumyn Academy, and MindFuel.",
-      keywords: [
-        "product studio",
-        "software product studio",
-        "applied AI",
-        "Lumyn Academy",
-        "MindFuel",
-      ],
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      keywords: ["product studio", "software", "hardware", "Hephan Academy", "MindFuel"],
     }),
     {
       "@type": "ItemList",
       "@id": `${SITE_URL}/#products`,
-      name: "Lumyn products",
+      name: "Hephan products",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -69,7 +71,7 @@ const jsonLd = {
       ],
     },
     buildProductJsonLd({
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       path: "/academy",
       description: academyPositioning,
       image: "/og-image.png",
@@ -86,141 +88,62 @@ const jsonLd = {
   ],
 };
 
-const capabilities = [
+const subBrands = [
   {
-    number: "01",
-    title: "Product strategy",
-    copy: "Clear decisions before expensive code. We shape the product, the system, and the path to market.",
+    title: "Labs",
+    body: "Free tools we built for our own work. Use them for yours.",
+    href: "/tools",
   },
   {
-    number: "02",
-    title: "Design systems",
-    copy: "Interfaces that feel coherent at every size, with foundations your product can grow on.",
+    title: "Guides",
+    body: "Short, practical field guides on building and selling online.",
+    href: "/guides",
   },
   {
-    number: "03",
-    title: "Software engineering",
-    copy: "Fast, durable web products built with modern technology and careful technical judgment.",
-  },
-  {
-    number: "04",
-    title: "AI experiences",
-    copy: "Useful intelligence woven into real workflows, not AI added just to decorate a pitch.",
+    title: "Academy",
+    body: "Learn to code on a clear path, from first line to shipped project.",
+    href: "/academy",
   },
 ];
 
-const process = [
-  ["01", "Understand", "Find the sharpest version of the problem."],
-  ["02", "Shape", "Turn the signal into a focused product direction."],
-  ["03", "Build", "Design and engineer the complete experience."],
-  ["04", "Refine", "Learn from reality and make the product better."],
+const specs: [string, string][] = [
+  ["Model", "HPN-H-001"],
+  ["Class", "Connected device"],
+  ["Software", "Written in-house"],
+  ["Status", "In design"],
 ];
 
-function ArrowIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 8h9.5M9 4.5 12.5 8 9 11.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const steps: { number: string; title: string; lines: [string, string] }[] = [
+  { number: "01", title: "Spec", lines: ["Write down what it must do.", "Agree on it before we build."] },
+  { number: "02", title: "Prototype", lines: ["Make a rough version fast.", "Put it in real hands."] },
+  { number: "03", title: "Field test", lines: ["Use it where it will live.", "Fix what breaks."] },
+  { number: "04", title: "Ship", lines: ["Release it and keep it running.", "Updates don't stop at launch."] },
+];
 
-function AcademyMark() {
-  return (
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7c6cf6] text-sm font-bold tracking-[-0.03em] text-white shadow-[0_12px_30px_rgba(124,108,246,0.3)]">
-      A
-    </div>
-  );
-}
+// TODO(confirm): StoryForge and ScrollHouse Radio copy and links are placeholders.
+const work = [
+  {
+    name: "StoryForge",
+    kind: "Web app",
+    description: "A writing tool for shaping stories from first idea to finished draft.",
+    note: "Case study soon",
+  },
+  {
+    name: "ScrollHouse Radio",
+    kind: "Audio",
+    description: "An online radio station with live shows, schedules and a listening app.",
+    note: "Case study soon",
+  },
+  {
+    name: "MindFuel",
+    kind: "Mobile app",
+    description: "A personal growth network. People write down what life is teaching them and grow together.",
+    href: "/mindfuel",
+    image: { src: "/mindfuel2.png", alt: "MindFuel app screens on a phone" },
+  },
+];
 
-function AcademyProductVisual() {
-  const modules = [
-    ["Product foundations", "100%"],
-    ["Working with AI models", "68%"],
-    ["Build and ship", "22%"],
-  ];
-
-  return (
-    <div className="dark-visual relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0a0a0c] p-6 shadow-[0_30px_100px_rgba(0,0,0,0.32)] sm:rounded-[2rem] sm:p-8">
-      <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-20" />
-      <div className="ambient-glow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7c6cf6]/15 blur-[100px] [animation-duration:22s]" />
-
-      <div className="relative flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <AcademyMark />
-          <div>
-            <p className="text-sm font-semibold text-white">My learning path</p>
-            <p className="text-xs text-white/35">AI Product Engineer</p>
-          </div>
-        </div>
-        <p className="text-4xl font-medium tracking-[-0.05em] text-white">
-          68<span className="text-base text-white/30">%</span>
-        </p>
-      </div>
-
-      <div className="relative mt-6 h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full w-[68%] rounded-full bg-[#7c6cf6]" />
-      </div>
-
-      <div className="relative mt-8 space-y-3">
-        {modules.map(([title, progress], index) => (
-          <div
-            key={title}
-            className="flex items-center justify-between border-b border-white/[0.06] pb-3 last:border-0 last:pb-0"
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] ${
-                  index === 0
-                    ? "bg-emerald-400 text-black"
-                    : index === 1
-                      ? "bg-[#7c6cf6] text-white"
-                      : "bg-white/10 text-white/40"
-                }`}
-              >
-                {index + 1}
-              </span>
-              <p className="text-sm font-medium text-white/75">{title}</p>
-            </div>
-            <span className="text-xs text-white/30">{progress}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MindFuelProductVisual() {
-  return (
-    <div className="dark-visual group relative min-h-[420px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[radial-gradient(circle_at_50%_38%,rgba(52,211,153,0.12),transparent_48%),linear-gradient(145deg,#111817,#050606)] shadow-[0_30px_100px_rgba(0,0,0,0.32)] sm:min-h-[480px] sm:rounded-[2rem]">
-      <div className="ambient-glow pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 rounded-full bg-emerald-400/10 blur-[100px] [animation-delay:-14s]" />
-      <Image
-        src="/mindfuel2.png"
-        alt="MindFuel mobile reflection experience"
-        fill
-        sizes="(max-width: 767px) 92vw, 55vw"
-        className="object-contain object-center p-6 drop-shadow-[0_30px_45px_rgba(0,0,0,0.5)] transition duration-700 group-hover:scale-[1.02] sm:p-8"
-      />
-      <div className="absolute right-5 top-5 flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3 py-2 backdrop-blur-xl sm:right-6 sm:top-6">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
-        <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/65">
-          Live mobile experience
-        </span>
-      </div>
-    </div>
-  );
-}
+const container = "mx-auto max-w-[1280px] px-4 md:px-8";
 
 export default async function HomePage() {
   let latestPosts: IPost[] = [];
@@ -242,396 +165,187 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <section className="relative -mt-24 overflow-hidden bg-[color:var(--bg-primary)] pb-20 pt-36 md:-mt-28 md:pb-28 md:pt-48 lg:pb-36">
-        <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[54rem] bg-[radial-gradient(circle_at_72%_0%,rgba(124,108,246,0.2),transparent_52%)]" />
-        <div className="ambient-glow pointer-events-none absolute left-[-8rem] top-56 h-72 w-72 rounded-full bg-cyan-300/[0.06] blur-[100px] [animation-delay:-9s] [animation-direction:alternate-reverse]" />
-        <div className="container-wide relative">
-          <div className="border-b border-black/10 pb-10 dark:border-white/10 md:pb-14">
-            <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between md:mb-16">
-              <p className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[color:var(--text-tertiary)]">
-                <span className="h-2 w-2 rounded-full bg-[#7c6cf6] shadow-[0_0_18px_rgba(124,108,246,0.75)]" />
-                Independent product studio
-              </p>
-              {/* <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[color:var(--text-tertiary)]">
-                Lagos / Working worldwide
-              </p> */}
-            </div>
-
-            <h1 className="max-w-[1320px] text-balance text-[clamp(3.8rem,9.35vw,9.25rem)] font-medium leading-[0.82] tracking-[-0.074em] text-[color:var(--text-primary)]">
-              We make the complex
-              <span className="block pl-[8vw] font-[Georgia] font-normal italic tracking-[-0.055em] text-[#8f7ff7] sm:pl-[13vw]">
-                feel beautifully simple.
-              </span>
+      {/* 1. Hero */}
+      <section className="pb-20 pt-16 md:pb-28 md:pt-24">
+        <div className={container}>
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="eyebrow">Product studio · Software + hardware</p>
+            <h1 className="mt-6 text-balance font-display text-display-sm font-semibold text-fg md:text-display-lg lg:text-display-xl">
+              Build the whole thing<span className="text-ember">.</span>
             </h1>
-
-            <div className="mt-11 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
-              
-              <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
-                <p className="max-w-2xl text-balance text-lg leading-8 text-[color:var(--text-secondary)] md:text-xl">
-                  Lumyn turns ambitious ideas into clear digital products.
-                </p>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex min-h-14 items-center justify-between gap-8 rounded-full bg-[color:var(--text-primary)] px-6 text-sm font-semibold text-[color:var(--bg-primary)] transition hover:bg-[#7c6cf6] hover:text-white sm:min-w-[205px]"
-                  >
-                    Build with Lumyn
-                    <span className="transition-transform group-hover:translate-x-1">
-                      <ArrowIcon />
-                    </span>
-                  </Link>
-                  <Link
-                    href="#featured-products"
-                    className="group inline-flex min-h-14 items-center justify-between gap-7 rounded-full border border-black/10 px-6 text-sm font-semibold transition hover:border-[#7c6cf6] dark:border-white/10 sm:min-w-[190px]"
-                  >
-                    Explore the work
-                    <span className="text-[#7c6cf6] transition-transform group-hover:translate-y-0.5">
-                      ↓
-                    </span>
-                  </Link>
-                </div>
-              </div>
+            <p className="mx-auto mt-6 max-w-2xl text-body text-muted md:text-body-lg">
+              We make software first, then the hardware that runs it. One team and one
+              standard, from the first line of code to the last screw.
+            </p>
+            <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <ButtonLink href="/contact" size="lg">
+                Start a project
+                <ArrowIcon />
+              </ButtonLink>
+              <ButtonLink href="#work" variant="secondary" size="lg">
+                See our work
+              </ButtonLink>
             </div>
           </div>
 
-          <Reveal
-            delay={100}
-            variant="fade"
-            className="mt-14 grid grid-cols-2 border-y border-black/10 dark:border-white/10 sm:grid-cols-4 md:mt-20"
-          >
-            {[
-              ["01", "Studio practice"],
-              ["02", "Products in market"],
-              ["03", "Connected ecosystem"],
-              ["∞", "Room to evolve"],
-            ].map(([value, label]) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-4 border-black/10 px-4 py-5 odd:border-r dark:border-white/10 sm:border-r sm:px-6 sm:last:border-r-0"
-                >
-                  <span className="text-xl font-medium tracking-[-0.04em] text-[color:var(--text-primary)]">
-                    {value}
-                  </span>
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[color:var(--text-tertiary)]">
-                    {label}
-                  </span>
-                </div>
-              ))}
-          </Reveal>
+          <div className="mt-14 md:mt-20">
+            <HeroStage />
+          </div>
         </div>
       </section>
 
-      <section
-        id="philosophy"
-        className="border-y border-black/10 bg-[color:var(--bg-secondary)] py-20 dark:border-white/10 md:py-28 lg:py-36"
-      >
-        <div className="container-wide">
-          <Reveal className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
-            <div className="order-2 lg:order-1">
-              <SpatialVisual variant="orbital" />
-            </div>
-            <div className="order-1 lg:order-2">
-              <p className="label-sm">How we think</p>
-              <h2 className="mt-6 max-w-4xl text-balance text-[clamp(2.7rem,5.8vw,5.8rem)] font-medium leading-[0.94] tracking-[-0.06em]">
-                Technology should feel less like machinery,
-                <span className="block font-[Georgia] font-normal italic text-[#8f7ff7]">
-                  more like momentum.
-                </span>
-              </h2>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-[color:var(--text-secondary)]">
-                We connect strategy, design and engineering early, removing
-                friction before it becomes expensive and making every detail
-                earn its place.
-              </p>
-            </div>
+      {/* 2. Two halves */}
+      <section aria-labelledby="halves-title" className="pb-24 md:pb-32">
+        <div className={container}>
+          <Reveal>
+            <SectionHeader
+              id="halves-title"
+              eyebrow="What we make"
+              title="Two halves. One product."
+              body="Most teams stop at the screen. We build the app and the thing it talks to, so they work as one."
+            />
           </Reveal>
 
-          <div id="capabilities" className="mt-12 grid gap-3 md:grid-cols-2 lg:mt-16">
-            {capabilities.map((capability, index) => (
-              <Reveal
-                key={capability.title}
-                delay={index * 70}
-                variant="up"
+          <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2">
+            <Reveal className="h-full">
+              <FeatureCard
+                title="Software"
+                body="Web apps, mobile apps and the systems behind them. Designed, built and run by the same team."
+                meta={<Tag tone="live">Live</Tag>}
               >
-                <div
-                  className={`group relative flex min-h-[220px] overflow-hidden rounded-[1.5rem] border p-6 transition duration-500 hover:-translate-y-1 md:min-h-[250px] md:p-8 ${
-                    index === 1
-                      ? "border-[#7c6cf6] bg-[#7c6cf6] text-white shadow-[0_28px_80px_rgba(124,108,246,0.2)]"
-                      : index === 2
-                        ? "dark-visual border-white/10 bg-[#0b0b0d] text-white shadow-[0_28px_80px_rgba(0,0,0,0.22)]"
-                        : "border-black/10 bg-[color:var(--bg-primary)] hover:border-[#7c6cf6]/35 dark:border-white/10"
-                  }`}
-                >
-                  {index === 1 && (
-                    <div className="pointer-events-none absolute -right-12 -top-16 h-60 w-60 rounded-full border border-white/15" />
-                  )}
-                  {index === 2 && (
-                    <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-25" />
-                  )}
-                  <div className="relative flex w-full flex-col justify-between">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-xs font-semibold ${
-                        index === 1 || index === 2
-                          ? "text-white/50"
-                          : "text-[color:var(--text-tertiary)]"
-                      }`}
-                    >
-                      {capability.number}
-                    </span>
-                    <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-                        index === 1 || index === 2
-                          ? "border-white/20 text-white/70 group-hover:bg-white group-hover:text-[#17131f]"
-                          : "border-black/10 text-[color:var(--text-tertiary)] group-hover:border-[#7c6cf6] group-hover:bg-[#7c6cf6] group-hover:text-white dark:border-white/10"
-                      }`}
-                    >
-                      <ArrowIcon />
-                    </span>
-                  </div>
-                  <div className="max-w-xl">
-                    <h3 className="text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-                      {capability.title}
-                    </h3>
-                    <p
-                      className={`mt-4 max-w-lg text-sm leading-6 ${
-                        index === 1 || index === 2
-                          ? "text-white/60"
-                          : "text-[color:var(--text-secondary)]"
-                      }`}
-                    >
-                      {capability.copy}
-                    </p>
-                  </div>
-                  </div>
-                </div>
+                <ul className="grid gap-2 font-mono text-label uppercase text-muted">
+                  {["Web and mobile apps", "Back ends and APIs", "AI features that earn their place"].map((item) => (
+                    <li key={item} className="flex items-center gap-3 border-t border-border pt-2">
+                      <span className="h-1 w-1 rounded-full bg-fg" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </FeatureCard>
+            </Reveal>
+            <Reveal className="h-full" delay={80}>
+              <FeatureCard
+                title="Hardware"
+                body="Devices that run on our own software. We are designing the first one now."
+                meta={
+                  <>
+                    <Tag>Coming</Tag>
+                    <Tag>HPN-H</Tag>
+                  </>
+                }
+              >
+                <ul className="grid gap-2 font-mono text-label uppercase text-muted">
+                  {["Industrial design", "Electronics and firmware", "Field tested before it ships"].map((item) => (
+                    <li key={item} className="flex items-center gap-3 border-t border-border pt-2">
+                      <span className="h-1 w-1 rounded-full bg-fg" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </FeatureCard>
+            </Reveal>
+          </div>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {subBrands.map((brand, index) => (
+              <Reveal key={brand.href} className="h-full" delay={index * 60}>
+                <FeatureCard size="sm" title={brand.title} body={brand.body} href={brand.href} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section
-        id="featured-products"
-        className="bg-[color:var(--bg-primary)] py-20 md:py-28 lg:py-36"
-      >
-        <div className="container-wide">
-          <Reveal className="mb-12 flex flex-col gap-7 md:mb-16 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="label-sm mb-5">Featured products</p>
-              <h2 className="max-w-4xl text-balance text-[clamp(2.8rem,6vw,6.5rem)] font-medium leading-[0.94] tracking-[-0.055em]">
-                Products with a point of view.
-              </h2>
-            </div>
-            <p className="max-w-sm text-base leading-7 text-[color:var(--text-secondary)] md:text-right">
-              Built inside Lumyn, shaped by the same belief that software should
-              feel useful, calm, and alive.
+      {/* 3. Showpiece band */}
+      <section aria-labelledby="showpiece-title" className="bg-band py-24 text-ash md:py-32">
+        <div className={`${container} grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20`}>
+          <Reveal>
+            <p className="eyebrow !text-steel">The first device</p>
+            <h2
+              id="showpiece-title"
+              className="mt-4 text-balance font-display text-h2-sm font-semibold text-ash md:text-display-lg"
+            >
+              Software is the fire. Hardware is the metal.
+            </h2>
+            <p className="mt-6 max-w-xl text-body text-steel md:text-body-lg">
+              Our first device is on the bench. It runs software we wrote, on hardware we
+              designed, so nothing gets lost between the two.
             </p>
-          </Reveal>
-
-          <article
-            id="academy"
-            className="grid gap-0 overflow-hidden rounded-[2rem] border border-black/10 bg-[color:var(--bg-secondary)] dark:border-white/10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:gap-10 lg:p-10"
-          >
-            <Reveal className="p-6 sm:p-8 lg:p-0">
-              <div className="flex items-center gap-3">
-                <AcademyMark />
-                <div>
-                  <p className="text-sm font-semibold">Lumyn Academy</p>
-                  <p className="text-xs text-[color:var(--text-tertiary)]">
-                    Flagship product · AI learning
-                  </p>
+            <dl className="mt-10 max-w-md font-mono text-label uppercase">
+              {specs.map(([term, value]) => (
+                <div key={term} className="flex justify-between gap-6 border-t border-white/10 py-3">
+                  <dt className="text-steel">{term}</dt>
+                  <dd className="text-ash">{value}</dd>
                 </div>
-              </div>
-              <h3 className="mt-9 text-balance text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.92] tracking-[-0.055em]">
-                A learning path built for you.
-              </h3>
-              <p className="mt-7 max-w-lg text-lg leading-8 text-[color:var(--text-secondary)]">
-                {academyPositioning}
-              </p>
-              <div className="my-8 flex flex-wrap gap-2">
-                {["Generated paths", "Astra AI tutor", "Practical projects"].map(
-                  (feature) => (
-                    <span
-                      key={feature}
-                      className="rounded-full border border-black/10 px-4 py-2 text-xs text-[color:var(--text-secondary)] dark:border-white/10"
-                    >
-                      {feature}
-                    </span>
-                  ),
-                )}
-              </div>
-              <Link href="/academy" className="btn-primary">
-                Explore Academy
-                <span className="ml-2">
-                  <ArrowIcon />
-                </span>
-              </Link>
-            </Reveal>
-
-            <Reveal
-              delay={110}
-              variant="scale"
-              className="px-2 pb-2 sm:px-5 sm:pb-5 lg:p-0"
-            >
-              <AcademyProductVisual />
-            </Reveal>
-          </article>
-
-          <div className="h-5 md:h-8" />
-
-          <article
-            id="mindfuel"
-            className="grid gap-0 overflow-hidden rounded-[2rem] border border-black/10 bg-[color:var(--bg-secondary)] dark:border-white/10 lg:grid-cols-[1.28fr_0.72fr] lg:items-center lg:gap-10 lg:p-10"
-          >
-            <Reveal
-              delay={110}
-              variant="scale"
-              className="order-2 px-2 pb-2 sm:px-5 sm:pb-5 lg:order-1 lg:p-0"
-            >
-              <MindFuelProductVisual />
-            </Reveal>
-
-            <Reveal className="order-1 p-6 sm:p-8 lg:order-2 lg:p-0">
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/mindlogo.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-xl object-cover"
-                />
-                <div>
-                  <p className="text-sm font-semibold">MindFuel</p>
-                  <p className="text-xs text-[color:var(--text-tertiary)]">
-                    Live product · Reflection network
-                  </p>
-                </div>
-              </div>
-              <h3 className="mt-9 text-balance text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.92] tracking-[-0.055em]">
-                Growth feels better together.
-              </h3>
-              <p className="mt-7 max-w-lg text-lg leading-8 text-[color:var(--text-secondary)]">
-                {mindFuelPositioning}
-              </p>
-              <div className="my-8 flex flex-wrap gap-2">
-                {["Document life", "Share perspective", "Grow together"].map(
-                  (feature) => (
-                    <span
-                      key={feature}
-                      className="rounded-full border border-black/10 px-4 py-2 text-xs text-[color:var(--text-secondary)] dark:border-white/10"
-                    >
-                      {feature}
-                    </span>
-                  ),
-                )}
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href="https://www.mind-fuel.app" className="btn-primary">
-                  Visit MindFuel
-                  <span className="ml-2">
-                    <ArrowIcon />
-                  </span>
-                </Link>
-                <Link href="/mindfuel" className="btn-secondary">
-                  Learn more
-                </Link>
-              </div>
-            </Reveal>
-          </article>
-        </div>
-      </section>
-
-      <section
-        id="process"
-        className="border-y border-black/10 bg-[color:var(--bg-secondary)] py-20 dark:border-white/10 md:py-28 lg:py-32"
-      >
-        <div className="container-wide">
-          <Reveal className="grid gap-7 md:grid-cols-[1fr_0.72fr] md:items-end lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="label-sm">The Lumyn way</p>
-              <h2 className="mt-5 max-w-lg text-[clamp(2.6rem,5vw,5rem)] font-medium leading-[0.96] tracking-[-0.055em]">
-                One team,
-                <span className="block font-[Georgia] font-normal italic text-[#8f7ff7]">
-                  one clear rhythm.
-                </span>
-              </h2>
-            </div>
-            <div>
-              <p className="max-w-lg text-base leading-7 text-[color:var(--text-secondary)] md:text-lg md:leading-8">
-                No relay race between departments. One senior team stays close
-                from the first sharp question through launch and the learning
-                that comes after it.
-              </p>
-            </div>
+              ))}
+            </dl>
           </Reveal>
-
-          <Reveal
-            variant="up"
-            className="mt-12 overflow-hidden rounded-[2rem] border border-black/10 bg-[color:var(--bg-primary)] dark:border-white/10 md:mt-16"
-          >
-            <div className="grid lg:grid-cols-[0.86fr_1.14fr]">
-              <div className="p-3 sm:p-4 lg:p-5">
-                <SpatialVisual
-                  variant="process"
-                  className="h-full min-h-[430px] border-0 md:min-h-[500px]"
-                />
-              </div>
-              <div className="border-t border-black/10 px-5 dark:border-white/10 sm:px-7 lg:border-l lg:border-t-0 lg:px-9">
-                {process.map(([number, title, copy], index) => (
-                  <div
-                    key={title}
-                    className="group grid gap-3 border-b border-black/10 py-7 last:border-b-0 dark:border-white/10 sm:grid-cols-[3rem_0.65fr_1fr] sm:items-center sm:gap-5 md:py-8"
-                  >
-                    <span className="text-[10px] font-semibold text-[#7c6cf6]">
-                      {number}
-                    </span>
-                    <h3 className="text-2xl font-medium tracking-[-0.035em] transition-colors group-hover:text-[#7c6cf6]">
-                      {title}
-                    </h3>
-                    <p className="max-w-sm text-sm leading-6 text-[color:var(--text-secondary)]">
-                      {copy}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <Reveal className="flex justify-center lg:justify-end" delay={100}>
+            <Nameplate />
           </Reveal>
         </div>
       </section>
 
-      <section
-        id="journal"
-        className="relative overflow-hidden bg-[color:var(--bg-primary)] py-20 md:py-28"
-      >
-        <div className="ambient-glow pointer-events-none absolute -top-32 right-[8%] h-96 w-96 rounded-full bg-[#7c6cf6]/[0.12] blur-[120px] [animation-delay:-6s]" />
-        <div className="container-wide">
-          <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="label-sm mb-5">From the journal</p>
-              <h2 className="text-4xl font-medium tracking-[-0.045em] md:text-6xl">
-                Thinking in public.
-              </h2>
-            </div>
-            <Link href="/journal" className="btn-secondary shrink-0">
-              Browse all notes
-            </Link>
+      {/* 4. How we build */}
+      <section aria-labelledby="process-title" className="py-24 md:py-32">
+        <div className={container}>
+          <Reveal>
+            <SectionHeader
+              id="process-title"
+              eyebrow="How we build"
+              title="Four steps. No shortcuts."
+              body="The same loop for an app or a device. Small steps, real users, then ship."
+            />
+          </Reveal>
+          <Reveal className="mt-12 md:mt-16">
+            <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {steps.map((step) => (
+                <Step key={step.number} {...step} />
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Work */}
+      <section id="work" aria-labelledby="work-title" className="scroll-mt-24 pb-24 md:pb-32">
+        <div className={container}>
+          <Reveal>
+            <SectionHeader
+              id="work-title"
+              eyebrow="Work"
+              title="Things we have made."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
+            {work.map((item, index) => (
+              <Reveal key={item.name} className="h-full" delay={index * 60}>
+                <WorkCard {...item} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Journal */}
+      <section aria-labelledby="journal-title" className="pb-24 md:pb-32">
+        <div className={container}>
+          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader id="journal-title" eyebrow="Journal" title="Notes from the studio." />
+            <ButtonLink href="/journal" variant="secondary" className="self-start md:self-auto">
+              All notes
+            </ButtonLink>
           </Reveal>
 
           {latestPosts.length > 0 ? (
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
               {latestPosts.map((post, index) => (
-                <Reveal
-                  key={post.slug}
-                  delay={index * 70}
-                  variant="up"
-                  className="flex h-full"
-                >
+                <Reveal key={post.slug} delay={index * 60} className="flex h-full">
                   <BlogCard
                     title={post.title}
                     slug={post.slug}
                     excerpt={post.excerpt}
-                    tags={post.tags}
+                    tags={post.tags?.slice(0, 1)}
                     readingTime={post.readingTime}
                     createdAt={post.createdAt}
                     index={index}
@@ -640,15 +354,49 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <Reveal>
-              <div className="flex flex-col gap-5 border-y border-black/10 py-8 text-[color:var(--text-secondary)] dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
-                <p>New studio notes are being prepared.</p>
-                <Link href="/journal" className="text-sm font-semibold text-[color:var(--text-primary)]">
-                  Visit the journal →
-                </Link>
-              </div>
-            </Reveal>
+            <p className="mt-10 border-t border-border pt-6 text-body text-muted">
+              New notes are on the way.{" "}
+              <Link href="/journal" className="text-fg underline underline-offset-4">
+                Visit the journal
+              </Link>
+            </p>
           )}
+        </div>
+      </section>
+
+      {/* 6. CTA */}
+      <section aria-labelledby="cta-title" className="pb-24 md:pb-32">
+        <div className={container}>
+          <Reveal>
+            <div className="relative overflow-hidden rounded-card bg-ember px-6 py-14 text-forge md:px-16 md:py-20">
+              <div className="max-w-2xl">
+                <h2 id="cta-title" className="text-balance font-display text-h2-sm font-semibold md:text-display-lg">
+                  Have a product in mind?
+                </h2>
+                <p className="mt-5 text-body md:text-body-lg">
+                  Tell us what it should do. We will tell you how we would build it, and what it
+                  takes.
+                </p>
+              </div>
+              <ButtonLink href="/contact" variant="inverse" size="lg" className="mt-10">
+                Start a project
+                <ArrowIcon />
+              </ButtonLink>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 120"
+                className="pointer-events-none absolute -bottom-10 -right-6 hidden h-72 w-72 text-forge opacity-10 md:block"
+              >
+                <g fill="none" stroke="currentColor" strokeWidth="18">
+                  <path d="M30 104V24" />
+                  <path d="M30 76H44L56 64H90" />
+                  <path d="M90 104V36" />
+                </g>
+                <circle cx="30" cy="18" r="12" fill="currentColor" />
+                <circle cx="90" cy="25" r="10.5" fill="none" stroke="currentColor" strokeWidth="9" />
+              </svg>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -34,7 +34,7 @@ export default function BlogCard({
     <Link
       href={`/journal/${slug}`}
       className={clsx(
-        "group flex h-full flex-col gap-5 overflow-hidden rounded-[1.6rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-5 transition duration-500 hover:-translate-y-1 hover:border-[#7c6cf6]/50 sm:p-6",
+        "group flex h-full flex-col gap-5 overflow-hidden rounded-card border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-fg/30 sm:p-7",
         variant === "featured" && "min-h-[340px] justify-end md:p-10"
       )}
       aria-label={`Read: ${title}`}
@@ -43,7 +43,7 @@ export default function BlogCard({
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="rounded-full border border-[color:var(--border-primary)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:var(--text-tertiary)]">
+            <span key={tag} className="rounded-full border border-border px-2.5 py-1 font-mono text-[11px] uppercase leading-none tracking-label text-muted">
               {tag}
             </span>
           ))}
@@ -53,21 +53,20 @@ export default function BlogCard({
       {/* Title */}
       <h3
         className={clsx(
-          "font-medium tracking-[-0.035em] text-[color:var(--text-primary)] transition-colors duration-200 group-hover:text-[#7c6cf6]",
-          "leading-[1.05]",
-          variant === "featured" ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"
+          "font-display font-semibold tracking-display text-fg",
+          variant === "featured" ? "text-h2-sm md:text-h2" : "text-[22px] leading-[28px] md:text-h3"
         )}
       >
         {title}
       </h3>
 
       {/* Excerpt */}
-      <p className="line-clamp-3 flex-1 text-sm leading-7 text-[color:var(--text-secondary)]">
+      <p className="line-clamp-3 flex-1 text-body-sm text-muted md:text-body">
         {excerpt}
       </p>
 
       {/* Meta */}
-      <div className="flex items-center gap-3 border-t border-[color:var(--border-primary)] pt-4 text-[10px] font-semibold uppercase tracking-[0.1em] text-[color:var(--text-tertiary)]">
+      <div className="flex items-center gap-3 border-t border-border pt-4 font-mono text-label uppercase text-muted">
         <time dateTime={new Date(createdAt).toISOString()}>
           {formatDate(createdAt)}
         </time>
@@ -78,7 +77,7 @@ export default function BlogCard({
           </>
         )}
         <span
-          className="ml-auto flex items-center gap-1 text-[#7c6cf6] transition-all duration-200 group-hover:translate-x-1"
+          className="ml-auto flex items-center gap-1 text-fg transition-transform duration-200 group-hover:translate-x-1"
         >
           Read
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
