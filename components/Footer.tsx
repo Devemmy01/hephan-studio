@@ -1,24 +1,29 @@
-"use client";
-
 import Link from "next/link";
-import LumynLogo from "./LumynLogo";
+import { HephanLogo } from "./Logo";
 
 const footerLinks = [
   {
-    title: "Explore",
+    title: "Studio",
     links: [
-      { label: "Studio", href: "/about" },
-      { label: "Journal", href: "/journal" },
-      { label: "Free Tools", href: "/tools" },
-      { label: "Field Guides", href: "/guides" },
+      { label: "About", href: "/about" },
+      { label: "How we work", href: "/philosophy" },
+      { label: "Start a project", href: "/contact" },
     ],
   },
   {
-    title: "Products",
+    title: "Made here",
     links: [
-      { label: "Lumyn Academy", href: "/academy" },
+      { label: "Products", href: "/products" },
+      { label: "Academy", href: "/academy" },
       { label: "MindFuel", href: "/mindfuel" },
-      { label: "All products", href: "/products" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "Journal", href: "/journal" },
+      { label: "Guides", href: "/guides" },
+      { label: "Labs", href: "/tools" },
     ],
   },
 ];
@@ -27,74 +32,57 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-black/10 bg-[color:var(--bg-primary)] text-[color:var(--text-primary)] dark:border-white/10">
-      <div className="container-wide py-8 md:py-12">
-        <div className="dark-visual lumyn-noise relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#09090b] px-6 py-10 text-white md:px-10 md:py-14 lg:px-14 lg:py-16">
-          <div className="lumyn-grid absolute inset-0 opacity-20" />
-          <div className="absolute -right-24 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#7c6cf6]/25 blur-[100px]" />
-          <div className="relative grid gap-9 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
-                Your next product can be clearer
-              </p>
-              <h2 className="max-w-4xl text-balance text-[clamp(2.5rem,5vw,5.4rem)] font-medium leading-[0.94] tracking-[-0.055em] text-white">
-                Bring us the complicated part.
-                <span className="block font-[Georgia] font-normal italic text-[#a99ef9]">
-                  We&apos;ll find the simple way through.
-                </span>
-              </h2>
-            </div>
+    <footer className="border-t border-border bg-bg text-fg">
+      <div className="mx-auto max-w-[1280px] px-4 py-14 md:px-8 md:py-20">
+        <div className="grid gap-12 md:grid-cols-[1.2fr_2fr]">
+          <div className="max-w-xs">
             <Link
-              href="/contact"
-              className="inline-flex min-h-14 w-full items-center justify-between gap-8 rounded-full bg-white px-6 text-sm font-semibold text-[#111] transition hover:bg-[#7c6cf6] hover:text-white sm:w-auto"
+              href="/"
+              aria-label="Hephan home"
+              className="inline-block rounded-chip focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
             >
-              Start a conversation
-              <span aria-hidden="true">↗</span>
+              <HephanLogo height={36} title="" />
             </Link>
-          </div>
-        </div>
-
-        <div className="grid gap-12 py-12 md:grid-cols-[1fr_1.25fr] md:py-16">
-          <div className="max-w-sm">
-            <Link href="/" className="inline-block" aria-label="Lumyn home">
-              <LumynLogo />
-            </Link>
-            <p className="mt-6 text-sm leading-6 text-[color:var(--text-secondary)]">
-              Independent product studio. Strategy, design, engineering and
-              applied AI, working as one clear system.
+            <p className="mt-5 text-body-sm text-muted">
+              A product studio. We build software first, then the hardware that runs it.
             </p>
+            <p className="eyebrow mt-6">Say it: HEF-an</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {footerLinks.map((group) => (
-              <div key={group.title}>
-                <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--text-tertiary)]">
-                  {group.title}
-                </h4>
+              <nav key={group.title} aria-label={group.title}>
+                <h2 className="eyebrow mb-4">{group.title}</h2>
                 <ul className="space-y-3">
                   {group.links.map((link) => (
-                    <li key={link.label}>
+                    <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm font-medium text-[color:var(--text-secondary)] transition-colors hover:text-[#7c6cf6]"
+                        className="text-body-sm text-fg transition-colors duration-200 hover:text-accent-text"
                       >
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-black/10 pt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--text-tertiary)] dark:border-white/10 sm:flex-row sm:items-center sm:justify-between text-center mx-auto whitespace-nowrap">
-          <p>&copy; {year} Lumyn Studio</p>
-          <div className="flex gap-5 w-full mx-auto items-center justify-center md:justify-end">
-            <Link href="/terms" className="hover:text-[#7c6cf6]">Terms</Link>
-            <Link href="/refund-policy" className="hover:text-[#7c6cf6]">Refunds</Link>
-            <Link href="/privacy" className="hover:text-[#7c6cf6]">Privacy</Link>
-          </div>
+        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-body-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {year} Hephan</p>
+          <ul className="flex gap-5">
+            <li>
+              <Link href="/terms" className="transition-colors duration-200 hover:text-fg">Terms</Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className="transition-colors duration-200 hover:text-fg">Refunds</Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="transition-colors duration-200 hover:text-fg">Privacy</Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

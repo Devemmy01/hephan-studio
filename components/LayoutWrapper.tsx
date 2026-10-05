@@ -23,9 +23,15 @@ export default function LayoutWrapper({
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only z-[70] rounded-full bg-fg px-4 py-2 text-body-sm text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <Navbar />
-      <main className="flex-1 pt-24 md:pt-28" id="main-content">
+      <main className="flex-1 pt-16 md:pt-[72px]" id="main-content">
         {children}
       </main>
       <Footer />
