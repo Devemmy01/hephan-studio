@@ -4,6 +4,7 @@ import BlogCard from "@/components/BlogCard";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import HeroStage from "@/components/home/HeroStage";
+import { HephanLogo } from "@/components/Logo";
 import Nameplate from "@/components/home/Nameplate";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Card";
@@ -108,10 +109,10 @@ const subBrands = [
 ];
 
 const specs: [string, string][] = [
-  ["Model", "HPN-H-001"],
-  ["Class", "Connected device"],
-  ["Software", "Written in-house"],
-  ["Status", "In design"],
+  ["Software", "Live today"],
+  ["Hardware", "Later"],
+  ["Team", "One"],
+  ["Standard", "One"],
 ];
 
 const steps: { number: string; title: string; lines: [string, string] }[] = [
@@ -121,26 +122,31 @@ const steps: { number: string; title: string; lines: [string, string] }[] = [
   { number: "04", title: "Ship", lines: ["Release it and keep it running.", "Updates don't stop at launch."] },
 ];
 
-// TODO(confirm): StoryForge and ScrollHouse Radio copy and links are placeholders.
 const work = [
   {
-    name: "StoryForge",
+    name: "Chapread",
     kind: "Web app",
-    description: "A writing tool for shaping stories from first idea to finished draft.",
-    note: "Case study soon",
+    description: "A home for people who write stories and people who read them, chapter by chapter.",
+    logo: { src: "/chapread-lockup-transparent-for-dark.svg", alt: "Chapread", width: 1018, height: 400 },
   },
   {
-    name: "ScrollHouse Radio",
-    kind: "Audio",
-    description: "An online radio station with live shows, schedules and a listening app.",
-    note: "Case study soon",
+    name: "Hephan Academy",
+    kind: "Web app",
+    description: "Learn to code on a clear path, from first line to shipped project. Every lesson is free.",
+    href: "/academy",
+    visual: (
+      <span className="flex items-center gap-2 text-ash">
+        <HephanLogo height={44} title="" />
+        <span className="font-display text-[20px] font-bold leading-none tracking-[-0.01em]">academy</span>
+      </span>
+    ),
   },
   {
     name: "MindFuel",
-    kind: "Mobile app",
+    kind: "PWA",
     description: "A personal growth network. People write down what life is teaching them and grow together.",
     href: "/mindfuel",
-    image: { src: "/mindfuel2.png", alt: "MindFuel app screens on a phone" },
+    logo: { src: "/logofuel.webp", alt: "MindFuel", width: 200, height: 46 },
   },
 ];
 
@@ -227,16 +233,16 @@ export default async function HomePage() {
             <Reveal className="h-full" delay={80}>
               <FeatureCard
                 title="Hardware"
-                body="Devices that run on our own software. We are designing the first one now."
+                body="Devices that run on our own software. That comes later, once the software is right."
                 meta={
                   <>
-                    <Tag>Coming</Tag>
+                    <Tag>Later</Tag>
                     <Tag>HPN-H</Tag>
                   </>
                 }
               >
                 <ul className="grid gap-2 font-mono text-label uppercase text-muted">
-                  {["Industrial design", "Electronics and firmware", "Field tested before it ships"].map((item) => (
+                  {["Same team, same standard", "Built on software we already run", "Tested in the field before it ships"].map((item) => (
                     <li key={item} className="flex items-center gap-3 border-t border-border pt-2">
                       <span className="h-1 w-1 rounded-full bg-fg" aria-hidden="true" />
                       {item}
@@ -261,7 +267,7 @@ export default async function HomePage() {
       <section aria-labelledby="showpiece-title" className="bg-band py-24 text-ash md:py-32">
         <div className={`${container} grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20`}>
           <Reveal>
-            <p className="eyebrow !text-steel">The first device</p>
+            <p className="eyebrow !text-steel">What comes next</p>
             <h2
               id="showpiece-title"
               className="mt-4 text-balance font-display text-h2-sm font-semibold text-ash md:text-display-lg"
@@ -269,8 +275,9 @@ export default async function HomePage() {
               Software is the fire. Hardware is the metal.
             </h2>
             <p className="mt-6 max-w-xl text-body text-steel md:text-body-lg">
-              Our first device is on the bench. It runs software we wrote, on hardware we
-              designed, so nothing gets lost between the two.
+              We are a software studio today. Hardware comes next, and when it does it will
+              run software we wrote, on hardware we designed, so nothing gets lost between
+              the two.
             </p>
             <dl className="mt-10 max-w-md font-mono text-label uppercase">
               {specs.map(([term, value]) => (
@@ -295,7 +302,7 @@ export default async function HomePage() {
               id="process-title"
               eyebrow="How we build"
               title="Four steps. No shortcuts."
-              body="The same loop for an app or a device. Small steps, real users, then ship."
+              body="The same loop we use on every product. Small steps, real users, then ship."
             />
           </Reveal>
           <Reveal className="mt-12 md:mt-16">

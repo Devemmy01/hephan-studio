@@ -9,16 +9,13 @@ function Phone() {
         <div className="mx-auto h-5 w-20 rounded-full bg-forge" />
         <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-label text-steel">
           <span>Devices</span>
-          <span>1 online</span>
+          <span>Concept</span>
         </div>
 
         <div className="mt-3 rounded-2xl bg-graphite p-4">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-label text-steel">HPN-H-001</span>
-            <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-signal">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-              Live
-            </span>
+            <span className="font-mono text-[10px] uppercase tracking-label text-steel">Preview</span>
           </div>
           <p className="mt-4 font-display text-[44px] font-semibold leading-none tracking-display text-ash">
             21.4<span className="text-[18px] text-steel">°C</span>
@@ -91,7 +88,7 @@ function CodePanel() {
       <p className="text-steel">
         <span className="text-molten">await</span> <span className="text-ash">unit</span>.sync();
       </p>
-      <p className="text-steel/70">{"// firmware 0.4 · all checks pass"}</p>
+      <p className="text-steel/70">{"// hardware: coming later"}</p>
     </div>
   );
 }
@@ -100,7 +97,7 @@ export default function HeroStage() {
   return (
     <div
       role="img"
-      aria-label="A Hephan app on a phone, controlling a Hephan device beside it, with the code that connects them."
+      aria-label="Illustration: an app on a phone beside a concept device, with the code that connects them."
       className="relative isolate overflow-hidden rounded-[24px] bg-forge ring-1 ring-inset ring-transparent dark:bg-coal dark:ring-white/[0.06] md:rounded-stage"
     >
       <div

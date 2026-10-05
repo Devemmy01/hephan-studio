@@ -1,5 +1,5 @@
-// Machined nameplate for the first Hephan hardware unit. Decorative; the
-// surrounding spec list carries the same information as text.
+// Machined nameplate, a placeholder for Hephan's future hardware line.
+// Decorative; the copy around it says hardware comes later.
 
 function Screw({ className }: { className: string }) {
   return (
@@ -28,7 +28,7 @@ export default function Nameplate() {
           <span>Hephan</span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_rgba(255,75,31,0.8)]" />
-            Unit 001
+            Reserved
           </span>
         </div>
         <p className="relative mt-8 font-mono text-[40px] font-medium leading-none tracking-[0.02em] text-ash md:text-[52px]">
@@ -36,7 +36,7 @@ export default function Nameplate() {
         </p>
         <div className="relative mt-8 h-px bg-white/10" />
         <p className="relative mt-4 font-mono text-[11px] uppercase tracking-label text-steel">
-          Designed and built by Hephan
+          Reserved for our first device
         </p>
       </div>
     </div>

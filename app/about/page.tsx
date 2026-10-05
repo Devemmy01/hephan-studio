@@ -77,8 +77,8 @@ export default function AboutPage() {
           </p>
           <p>
             We kept asking one question: what would this look like if it were built for the
-            person using it? More and more, the answer reached past the screen. So we are
-            building the hardware too.
+            person using it? More and more, the answer reaches past the screen. So hardware
+            is where we go next.
           </p>
           <p>
             That is Hephan. Software first, then the hardware that runs it.

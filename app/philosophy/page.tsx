@@ -8,12 +8,12 @@ import { buildMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "How We Work",
   description:
-    "How Hephan builds software and hardware: spec it, prototype it, test it where it will live, then ship it and keep it running.",
+    "How Hephan builds products: spec it, prototype it, test it where it will live, then ship it and keep it running.",
   path: "/philosophy",
   keywords: [
     "product studio method",
     "product development process",
-    "software and hardware development",
+    "software product development",
     "prototyping",
     "field testing",
   ],
@@ -24,7 +24,7 @@ const jsonLd = buildWebPageJsonLd({
   name: "How Hephan works",
   description:
     "The Hephan method for building focused products that do one job well, respect people's time, and keep working long after launch.",
-  keywords: ["product development method", "product strategy", "software and hardware"],
+  keywords: ["product development method", "product strategy", "software development"],
 });
 
 const principles = [
@@ -46,7 +46,7 @@ const principles = [
   {
     number: "04",
     title: "We build things that last.",
-    body: "Software should be fast and reliable. Hardware should survive the real world. We test both where they will actually be used, not just on our desks.",
+    body: "Software should be fast, reliable and still working years from now. We test it where it will actually be used, not just on our desks.",
   },
   {
     number: "05",
@@ -150,7 +150,7 @@ export default function PhilosophyPage() {
           </p>
           <p>
             Products that fit the way people already work. Software that is useful without being
-            complicated. Devices that do their job and stay out of the way.
+            complicated. Tools that do their job and stay out of the way.
           </p>
           <p>
             Getting the details right, on the screen and in the hand, is the work. That is where we

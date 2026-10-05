@@ -41,7 +41,6 @@ export const SITE_KEYWORDS = [
   "custom software development company",
   "product design studio",
   "MVP development studio",
-  "connected hardware",
   "hire a software development studio",
   "Hephan Academy",
   "learn Python for free",

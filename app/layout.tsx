@@ -137,8 +137,6 @@ const jsonLd = {
       knowsAbout: [
         "Product strategy",
         "Product design",
-        "Connected hardware",
-        "Embedded software",
         "Software engineering",
         "Web application development",
         "Applied AI",

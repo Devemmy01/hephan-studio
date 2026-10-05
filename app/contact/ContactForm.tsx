@@ -154,7 +154,7 @@ export default function ContactForm() {
                   "Back ends and APIs",
                   "Internal tools for your team",
                   "AI features that earn their place",
-                  "Connected devices (coming)",
+                  "Product strategy and design",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg" aria-hidden="true" />

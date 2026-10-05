@@ -11,7 +11,7 @@ import { SITE_URL, buildMetadata, buildProductJsonLd, buildWebPageJsonLd, serial
 export const metadata: Metadata = buildMetadata({
   title: "Products",
   description:
-    "Products Hephan builds and runs: Hephan Academy, a free coding education platform, and MindFuel, a personal growth app. Hardware is next.",
+    "Products Hephan builds and runs: Hephan Academy, a free coding education platform, and MindFuel, a personal growth app.",
   path: "/products",
   keywords: ["Hephan products", "Hephan Academy", "MindFuel app", "AI learning platform", "digital products"],
 });
@@ -137,10 +137,10 @@ export default function ProductsPage() {
         eyebrow="Hephan products"
         title="Small portfolio."
         accent="Clear purpose."
-        description="Products we build and run ourselves. Software today, with our first hardware on the way."
+        description="Products we build and run ourselves. Software today. Hardware comes later."
         primaryAction={{ label: "Explore products", href: "#owned-products" }}
         secondaryAction={{ label: "Open Academy", href: "/academy" }}
-        signals={["Hephan Academy", "MindFuel", "HPN-H coming"]}
+        signals={["Hephan Academy", "MindFuel", "More in progress"]}
         note="Owned products"
       />
 
