@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { Tag } from "@/components/ui/Card";
 
 type HeroAction = {
   label: string;
@@ -17,19 +17,6 @@ interface InteriorHeroProps {
   note?: string;
 }
 
-function ArrowIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-      <path
-        d="M2.5 7.5h9M8.5 4.5l3 3-3 3"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function InteriorHero({
   eyebrow,
   title,
@@ -37,72 +24,49 @@ export default function InteriorHero({
   description,
   primaryAction,
   secondaryAction,
-  signals = ["Strategy", "Design", "Engineering"],
-  note = "Independent product studio",
+  signals = ["Software", "Hardware", "One team"],
+  note = "Product studio",
 }: InteriorHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)]">
-      <div className="pointer-events-none absolute left-1/2 top-[-18rem] h-[34rem] w-[56rem] -translate-x-1/2 rounded-full bg-[#7c6cf6]/12 blur-[150px]" />
-
-      <div className="container-wide relative py-16 sm:py-20 lg:py-24">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="label-sm mb-7 inline-flex items-center justify-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7c6cf6] shadow-[0_0_14px_rgba(124,108,246,0.7)]" />
-            {eyebrow}
-          </p>
-          <h1 className="text-balance text-[clamp(2.75rem,6.4vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.055em] text-[color:var(--text-primary)]">
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-14 md:px-8 md:pb-24 md:pt-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-6 text-balance font-display text-display-sm font-semibold text-fg md:text-display-lg">
             {title}
-            {accent ? (
-              <span className="mt-2 block font-[Georgia] font-normal italic tracking-[-0.045em] text-[#897af8]">
-                {accent}
-              </span>
-            ) : null}
+            {accent ? <span className="block text-muted">{accent}</span> : null}
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-[color:var(--text-secondary)] sm:text-xl sm:leading-9">
-            {description}
-          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-body text-muted md:text-body-lg">{description}</p>
 
           {primaryAction || secondaryAction ? (
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               {primaryAction ? (
-                <Link href={primaryAction.href} className="btn-primary gap-7">
+                <ButtonLink href={primaryAction.href} size="lg">
                   {primaryAction.label}
                   <ArrowIcon />
-                </Link>
+                </ButtonLink>
               ) : null}
               {secondaryAction ? (
-                <Link href={secondaryAction.href} className="btn-secondary">
+                <ButtonLink href={secondaryAction.href} variant="secondary" size="lg">
                   {secondaryAction.label}
-                </Link>
+                </ButtonLink>
               ) : null}
             </div>
           ) : null}
 
           {signals.length > 0 ? (
-            <div
-              className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-3 border-t pt-7"
-              style={{ borderColor: "var(--border-primary)" }}
-            >
-              <span
-                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-                style={{ color: "var(--text-tertiary)" }}
-              >
-                {note}
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mx-auto mt-12 flex max-w-xl flex-col items-center gap-4 border-t border-border pt-8">
+              <span className="eyebrow">{note}</span>
+              <ul className="flex flex-wrap items-center justify-center gap-2 text-muted">
                 {signals.map((signal) => (
-                  <span
-                    key={signal}
-                    className="rounded-full border px-3.5 py-1.5 text-xs font-medium"
-                    style={{ borderColor: "var(--border-primary)", color: "var(--text-secondary)" }}
-                  >
-                    {signal}
-                  </span>
+                  <li key={signal}>
+                    <Tag>{signal}</Tag>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ) : null}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

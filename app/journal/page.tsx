@@ -134,7 +134,7 @@ export default async function JournalPage({ searchParams }: PageProps) {
               <div className="py-12 border border-dashed  text-center" style={{ borderColor: "var(--border-primary)", color: "var(--text-secondary)" }}>
                 <p>No posts found matching your criteria.</p>
                 {query && (
-                  <Link href="/journal" className="text-sage font-medium mt-4 inline-block hover:underline">
+                  <Link href="/journal" className="text-accent-text font-medium mt-4 inline-block hover:underline">
                     Clear filters
                   </Link>
                 )}

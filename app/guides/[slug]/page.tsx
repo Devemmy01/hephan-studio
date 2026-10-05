@@ -55,7 +55,7 @@ export default async function GuideProductPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <SectionWrapper background="default" size="sm">
-        <Link href="/guides" className="text-sage mb-6 inline-block font-medium hover:underline">
+        <Link href="/guides" className="text-accent-text mb-6 inline-block font-medium hover:underline">
           ← All field guides
         </Link>
         <p className="label-sm mb-3">Field Guide</p>
@@ -102,7 +102,7 @@ export default async function GuideProductPage({ params }: PageProps) {
                         fill="none"
                         aria-hidden="true"
                         className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                        style={{ color: "#7c6cf6" }}
+                        style={{ color: "#FF4B1F" }}
                       >
                         <path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -119,7 +119,7 @@ export default async function GuideProductPage({ params }: PageProps) {
               <ul className="space-y-3">
                 {content.whatsInside.map((item) => (
                   <li key={item} className="flex gap-3 body-sm">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "#7c6cf6" }} />
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "#FF4B1F" }} />
                     {item}
                   </li>
                 ))}

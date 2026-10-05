@@ -96,7 +96,7 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
           {/* Posts column */}
           <div>
-            <Link href="/journal" className="text-sage font-medium mb-8 inline-block hover:underline">
+            <Link href="/journal" className="text-accent-text font-medium mb-8 inline-block hover:underline">
               ← All articles
             </Link>
 

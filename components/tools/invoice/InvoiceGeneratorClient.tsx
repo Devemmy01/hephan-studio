@@ -319,7 +319,7 @@ export default function InvoiceGeneratorClient() {
               onClick={() => setTemplate(option)}
               className="rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-colors"
               style={{
-                backgroundColor: template === option ? "#7c6cf6" : "transparent",
+                backgroundColor: template === option ? "#FF4B1F" : "transparent",
                 color: template === option ? "white" : "var(--text-secondary)",
               }}
             >

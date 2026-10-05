@@ -47,7 +47,7 @@ export default function SubscribeForm() {
           placeholder="your@email.com"
           required
           disabled={status === "loading"}
-          className="w-full px-3 py-2.5 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-sage/50 transition-colors duration-200 disabled:opacity-50"
+          className="w-full px-3 py-2.5 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-ember/50 transition-colors duration-200 disabled:opacity-50"
           style={{
             backgroundColor: "var(--bg-secondary)",
             borderColor: "var(--border-primary)",
@@ -57,7 +57,7 @@ export default function SubscribeForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full py-2.5 bg-sage hover:bg-sage-dark text-white text-sm font-medium rounded-2xl transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full py-2.5 bg-ember hover:bg-[#ff6a43] text-forge text-sm font-medium rounded-2xl transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {status === "loading" ? (
             <>
@@ -75,7 +75,7 @@ export default function SubscribeForm() {
 
       {message && (
         <p className={`text-xs animate-fade-in ${
-          status === "success" ? "text-sage" : "text-red-400"
+          status === "success" ? "text-accent-text" : "text-red-400"
         }`}>
           {message}
         </p>

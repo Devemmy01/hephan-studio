@@ -144,7 +144,7 @@ export default function MindFuelPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 70} variant="scale">
-              <div className="h-full rounded-3xl border border-[color:var(--border-primary)] bg-[color:var(--bg-primary)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#7c6cf6]/45">
+              <div className="h-full rounded-3xl border border-[color:var(--border-primary)] bg-[color:var(--bg-primary)] p-6 transition duration-300 hover:-translate-y-1 hover:border-ember/45">
                 <p className="mb-5 text-xs uppercase tracking-[0.18em] text-[color:var(--text-tertiary)]">
                   0{index + 1}
                 </p>

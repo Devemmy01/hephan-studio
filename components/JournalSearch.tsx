@@ -27,7 +27,7 @@ export default function JournalSearch() {
     <div className="relative">
       <input
         type="text"
-        className="w-full rounded-xl border px-4 py-3 text-sm transition-all focus:border-[#7c6cf6] focus:outline-none focus:ring-4 focus:ring-[#7c6cf6]/10"
+        className="w-full rounded-xl border px-4 py-3 text-sm transition-all focus:border-ember focus:outline-none focus:ring-4 focus:ring-ember/10"
         placeholder="Search articles..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}

@@ -81,7 +81,7 @@ export default function EmployerCostClient() {
             onClick={() => setPeriod(option)}
             className="rounded-full px-4 py-1.5 text-xs font-medium capitalize transition-colors"
             style={{
-              backgroundColor: period === option ? "#7c6cf6" : "transparent",
+              backgroundColor: period === option ? "#FF4B1F" : "transparent",
               color: period === option ? "white" : "var(--text-secondary)",
             }}
           >
@@ -172,12 +172,12 @@ export default function EmployerCostClient() {
 
   const resultPanel = (
     <div className="print-area space-y-6 rounded-2xl border p-6" style={{ borderColor: "var(--border-primary)" }}>
-      <div className="hidden items-center justify-between border-b-2 pb-4 print:flex" style={{ borderColor: "#7c6cf6" }}>
+      <div className="hidden items-center justify-between border-b-2 pb-4 print:flex" style={{ borderColor: "#FF4B1F" }}>
         <span className="text-lg font-bold" style={{ color: "#17131f" }}>
           Lumyn.
         </span>
         <div className="text-right">
-          <p className="text-sm font-bold" style={{ color: "#7c6cf6" }}>
+          <p className="text-sm font-bold" style={{ color: "#FF4B1F" }}>
             EMPLOYER COST BREAKDOWN
           </p>
           <p className="text-[10px]" style={{ color: "#6b7280" }}>
@@ -282,7 +282,7 @@ function Row({ label, value, strong, accent }: { label: string; value: string; s
   return (
     <div className="flex justify-between" style={{ color: strong ? "var(--text-primary)" : "var(--text-secondary)" }}>
       <span className={strong ? "font-semibold" : ""}>{label}</span>
-      <span className={strong ? "font-bold" : ""} style={accent ? { color: "#7c6cf6" } : undefined}>
+      <span className={strong ? "font-bold" : ""} style={accent ? { color: "#FF4B1F" } : undefined}>
         {value}
       </span>
     </div>

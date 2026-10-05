@@ -116,12 +116,12 @@ export default async function JournalPostPage({ params }: PageProps) {
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] py-16 md:py-24">
-        <div className="pointer-events-none absolute -right-40 -top-56 h-[32rem] w-[32rem] rounded-full bg-[#7c6cf6]/15 blur-[130px]" />
+        <div className="pointer-events-none absolute -right-40 -top-56 h-[32rem] w-[32rem] rounded-full bg-ember/15 blur-[130px]" />
         <div className="container-narrow relative">
           {/* Back */}
           <Link
             href="/journal"
-            className="group mb-10 inline-flex items-center gap-2 text-sm transition-colors duration-200 hover:text-[#7c6cf6]"
+            className="group mb-10 inline-flex items-center gap-2 text-sm transition-colors duration-200 hover:text-accent-text"
             style={{ color: "var(--text-secondary)" }}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
@@ -192,7 +192,7 @@ export default async function JournalPostPage({ params }: PageProps) {
           if (!split) {
             return (
               <article
-                className="prose prose-lumyn max-w-none prose-a:text-sage prose-a:no-underline hover:prose-a:underline prose-img:"
+                className="prose prose-lumyn max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
                 aria-label="Article content"
                 style={{ color: "var(--text-secondary)" }}
                 dangerouslySetInnerHTML={{ __html: post.content }}
@@ -201,7 +201,7 @@ export default async function JournalPostPage({ params }: PageProps) {
           }
           return (
             <article
-              className="prose prose-lumyn max-w-none prose-a:text-sage prose-a:no-underline hover:prose-a:underline prose-img:"
+              className="prose prose-lumyn max-w-none prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-img:"
               aria-label="Article content"
               style={{ color: "var(--text-secondary)" }}
             >
@@ -236,7 +236,7 @@ export default async function JournalPostPage({ params }: PageProps) {
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-              style={{ color: "#7c6cf6" }}
+              style={{ color: "#FF4B1F" }}
             >
               Try a free tool
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -256,7 +256,7 @@ export default async function JournalPostPage({ params }: PageProps) {
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-              style={{ color: "#7c6cf6" }}
+              style={{ color: "#FF4B1F" }}
             >
               Browse field guides
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">

@@ -72,7 +72,7 @@ export default function GuidesIndexPage() {
                     </span>
                     <span
                       className="flex items-center gap-1 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-                      style={{ color: "#7c6cf6" }}
+                      style={{ color: "#FF4B1F" }}
                     >
                       View guide
                       <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">

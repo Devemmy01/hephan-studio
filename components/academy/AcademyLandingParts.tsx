@@ -37,7 +37,7 @@ export function CourseStudioPreview() {
               {catalogPreview.map((language, index) => (
                 <div
                   key={language.id}
-                  className={`flex items-center justify-between rounded-xl px-3 py-3 text-xs ${index === 0 ? "bg-[#7c6cf6] font-semibold text-white" : "text-[var(--text-secondary)]"}`}
+                  className={`flex items-center justify-between rounded-xl px-3 py-3 text-xs ${index === 0 ? "bg-fg font-semibold text-bg" : "text-[var(--text-secondary)]"}`}
                 >
                   <span className="flex items-center gap-2">
                     <LanguageLogo
@@ -60,12 +60,12 @@ export function CourseStudioPreview() {
           <div className="p-5 md:p-6">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7c6cf6]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
                   Current module
                 </p>
                 <h3 className="mt-2 text-xl font-semibold">Making Decisions</h3>
               </div>
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border-[5px] border-[#7c6cf6] text-xs font-bold">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border-[5px] border-ember text-xs font-bold">
                 42%
               </div>
             </div>
@@ -89,8 +89,8 @@ export function CourseStudioPreview() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 rounded-xl bg-[#7c6cf6]/10 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <div className="mt-5 rounded-xl bg-surface-2 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                 {ACADEMY_TUTOR_NAME}
               </p>
               <p className="mt-2 text-xs leading-5 text-[var(--text-secondary)]">
@@ -134,9 +134,9 @@ export function FeatureCard({
   return (
     <Reveal variant="scale" className={className}>
       <article
-        className={`h-full rounded-[1.75rem] border p-7 md:p-8 ${accent ? "border-[#7c6cf6]/30 bg-[#7c6cf6]/[0.08]" : "border-[var(--border-primary)] bg-[var(--bg-primary)]"}`}
+        className={`h-full rounded-[1.75rem] border p-7 md:p-8 ${accent ? "border-fg/20 bg-surface" : "border-[var(--border-primary)] bg-[var(--bg-primary)]"}`}
       >
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
           {eyebrow}
         </p>
         <h3 className="mt-4 text-3xl font-medium tracking-[-0.035em]">
@@ -161,7 +161,7 @@ export function CheckIcon() {
     >
       <path
         d="m5 12.5 4.2 4L19 7"
-        stroke="#7c6cf6"
+        stroke="#FF4B1F"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"

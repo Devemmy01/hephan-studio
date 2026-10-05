@@ -63,13 +63,13 @@ export default function ToolsIndexPage() {
             >
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
-                style={{ backgroundColor: "#7c6cf6", color: "#ffffff", boxShadow: "0 6px 18px rgba(124,108,246,0.35)" }}
+                style={{ backgroundColor: "#FF4B1F", color: "#ffffff", boxShadow: "0 6px 18px rgba(255,75,31,0.35)" }}
               >
                 <ToolIcon slug={tool.slug} />
               </div>
 
               <div className="flex-1">
-                <h2 className="heading-sm mb-2 transition-colors group-hover:text-sage-dark">{tool.name}</h2>
+                <h2 className="heading-sm mb-2 transition-colors group-hover:text-accent-text">{tool.name}</h2>
                 <p className="body-sm">{tool.description}</p>
               </div>
 
@@ -87,7 +87,7 @@ export default function ToolsIndexPage() {
 
               <span
                 className="flex items-center gap-1.5 border-t pt-4 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
-                style={{ borderColor: "var(--border-primary)", color: "#7c6cf6" }}
+                style={{ borderColor: "var(--border-primary)", color: "#FF4B1F" }}
               >
                 Use tool
                 <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">

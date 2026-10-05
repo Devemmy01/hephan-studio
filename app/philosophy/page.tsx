@@ -92,7 +92,7 @@ export default function PhilosophyPage() {
           <p>
             That is what Lumyn is trying to deliver.
           </p>
-          <blockquote className="my-10 border-l-2 border-[#7c6cf6] pl-6 font-[Georgia] text-2xl italic leading-9 text-[color:var(--text-primary)]">
+          <blockquote className="my-10 border-l-2 border-ember pl-6 text-2xl italic leading-9 text-[color:var(--text-primary)]">
             We validate before we scale.<br />
             We optimize for impact.
           </blockquote>
@@ -123,12 +123,12 @@ export default function PhilosophyPage() {
               key={principle.number}
               className="group grid grid-cols-1 gap-4 border-t border-[color:var(--border-primary)] py-9 transition-colors duration-300 md:grid-cols-[100px_1fr] md:gap-10 md:px-5"
             >
-              <div className="text-4xl font-medium text-[color:var(--text-tertiary)] group-hover:text-[#7c6cf6]
+              <div className="text-4xl font-medium text-[color:var(--text-tertiary)] group-hover:text-accent-text
                               transition-colors duration-300 tabular-nums tracking-tight">
                 {principle.number}
               </div>
               <div>
-                <h3 className="heading-sm mb-3 group-hover:text-[#7c6cf6]
+                <h3 className="heading-sm mb-3 group-hover:text-accent-text
                                transition-colors duration-200">
                   {principle.title}
                 </h3>

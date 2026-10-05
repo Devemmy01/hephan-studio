@@ -111,7 +111,7 @@ export default function SendMoneyClient({
           key={provider.id}
           className="rounded-2xl border p-5"
           style={{
-            borderColor: index === 0 ? "#7c6cf6" : "var(--border-primary)",
+            borderColor: index === 0 ? "#FF4B1F" : "var(--border-primary)",
             backgroundColor: "var(--bg-secondary)",
           }}
         >
@@ -122,7 +122,7 @@ export default function SendMoneyClient({
                 {index === 0 && (
                   <span
                     className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"
-                    style={{ backgroundColor: "#7c6cf6" }}
+                    style={{ backgroundColor: "#FF4B1F" }}
                   >
                     Best value
                   </span>

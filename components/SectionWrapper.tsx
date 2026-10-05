@@ -36,26 +36,16 @@ export default function SectionWrapper({
       <section
         id={id}
         className={clsx(
-          "relative overflow-hidden transition-colors duration-300",
+          "relative overflow-hidden",
           size === "sm" && "py-14 md:py-20",
           size === "md" && "py-20 md:py-28 lg:py-36",
           size === "lg" && "py-28 md:py-36 lg:py-48",
           className
         )}
         style={{
-          backgroundColor:
-            background === "secondary" ? "var(--bg-secondary)" : "var(--bg-primary)",
+          backgroundColor: background === "secondary" ? "var(--surface-2)" : "var(--bg)",
         }}
       >
-        {/* Subtle radial gradient background */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124, 108, 246, 0.05) 0%, transparent 70%)",
-          }}
-          aria-hidden="true"
-        />
 
         <div
           className={clsx(

@@ -135,9 +135,9 @@ export default function AboutPage() {
             {teamValues.map((value, index) => (
               <article
                 key={value.title}
-                className="group grid gap-5 rounded-[1.5rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-5 transition duration-300 hover:border-[#7c6cf6]/45 sm:grid-cols-[72px_1fr]"
+                className="group grid gap-5 rounded-[1.5rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-5 transition duration-300 hover:border-ember/45 sm:grid-cols-[72px_1fr]"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[color:var(--border-primary)] bg-[color:var(--bg-primary)] text-sm font-semibold text-[color:var(--text-tertiary)] transition group-hover:text-[#7c6cf6]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[color:var(--border-primary)] bg-[color:var(--bg-primary)] text-sm font-semibold text-[color:var(--text-tertiary)] transition group-hover:text-accent-text">
                   0{index + 1}
                 </div>
                 <div>
@@ -184,7 +184,7 @@ export default function AboutPage() {
             },
           ].map(({ step, detail }, i) => (
             <div key={step} className="grid gap-4 border-t border-[color:var(--border-primary)] py-7 sm:grid-cols-[64px_1fr]">
-              <div className="text-xs font-semibold text-[#7c6cf6]">
+              <div className="text-xs font-semibold text-accent-text">
                 0{i + 1}
               </div>
               <div>

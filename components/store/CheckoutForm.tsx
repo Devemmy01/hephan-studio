@@ -68,7 +68,7 @@ export default function CheckoutForm({ productSlug }: { productSlug: string }) {
 
       <p className="text-xs" style={{ color: "var(--text-tertiary)" }}>
         You&apos;ll pay securely with Paystack. By continuing you agree to our{" "}
-        <Link href="/guides/payment-policy" className="underline" style={{ color: "#7c6cf6" }}>
+        <Link href="/guides/payment-policy" className="underline" style={{ color: "#FF4B1F" }}>
           payment policy
         </Link>
         .

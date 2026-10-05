@@ -6,7 +6,7 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
 
   return (
     <div className="bg-white p-8 text-[#17131f] sm:p-10" style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}>
-      <div className="flex items-start justify-between gap-6 border-b-2 pb-6" style={{ borderColor: "#7c6cf6" }}>
+      <div className="flex items-start justify-between gap-6 border-b-2 pb-6" style={{ borderColor: "#FF4B1F" }}>
         <div className="flex items-center gap-4">
           {invoice.logoDataUrl && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -18,7 +18,7 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
           </div>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold tracking-tight" style={{ color: "#7c6cf6" }}>
+          <p className="text-2xl font-bold tracking-tight" style={{ color: "#FF4B1F" }}>
             INVOICE
           </p>
           <p className="mt-1 text-xs text-neutral-500">{invoice.invoiceNumber}</p>
@@ -90,9 +90,9 @@ export default function ModernTemplate({ invoice }: { invoice: InvoiceData }) {
               <span>-{formatCurrency(totals.withholdingTaxAmount, invoice.currency)}</span>
             </div>
           )}
-          <div className="flex justify-between border-t pt-1.5 text-sm font-bold" style={{ borderColor: "#7c6cf6" }}>
+          <div className="flex justify-between border-t pt-1.5 text-sm font-bold" style={{ borderColor: "#FF4B1F" }}>
             <span>Total</span>
-            <span style={{ color: "#7c6cf6" }}>{formatCurrency(totals.total, invoice.currency)}</span>
+            <span style={{ color: "#FF4B1F" }}>{formatCurrency(totals.total, invoice.currency)}</span>
           </div>
         </div>
       </div>

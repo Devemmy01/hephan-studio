@@ -174,20 +174,20 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       />
 
       <section className="relative overflow-hidden border-b border-[var(--border-primary)] px-6 pb-24 pt-16 md:px-12 md:pb-32 md:pt-24">
-        <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(circle_at_24%_0%,rgba(124,108,246,0.2),transparent_52%)]" />
+        <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(circle_at_24%_0%,rgba(255,75,31,0.2),transparent_52%)]" />
         <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         <div className="ambient-glow pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-cyan-300/[0.07] blur-[110px] [animation-delay:-10s] [animation-direction:alternate-reverse]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <div>
             <Reveal>
-              <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#7c6cf6]/20 bg-[#7c6cf6]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#6a5adc] dark:text-[#bbb3ff]">
-                <span className="h-2 w-2 rounded-full bg-[#7c6cf6]" />
+              <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                <span className="h-2 w-2 rounded-full bg-ember" />
                 Lumyn Academy
               </div>
               <h1 className="max-w-[760px] text-balance text-[clamp(2.85rem,5vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.045em]">
                 Learn to build, one course
-                <span className="bg-gradient-to-r from-[#7665ed] via-[#9b74ee] to-[#479fdf] bg-clip-text text-transparent dark:from-[#c4bcff] dark:via-[#9588ff] dark:to-[#75c8ff]">
+                <span className="text-accent-text">
                   {" "}
                   at a time.
                 </span>
@@ -227,13 +227,13 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
           <Reveal delay={120} variant="scale">
             <div className="relative">
               <CourseStudioPreview />
-              <div className="pointer-events-none absolute -bottom-8 -right-5 hidden w-44 rounded-[1.7rem] border border-[#7c6cf6]/20 bg-white/85 p-3 shadow-[0_24px_70px_rgba(53,42,110,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111018]/88 sm:block lg:-bottom-10 lg:-right-8 lg:w-52">
+              <div className="pointer-events-none absolute -bottom-8 -right-5 hidden w-44 rounded-[1.7rem] border border-ember/20 bg-white/85 p-3 shadow-[0_24px_70px_rgba(53,42,110,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111018]/88 sm:block lg:-bottom-10 lg:-right-8 lg:w-52">
                 <div className="flex items-center gap-3">
-                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#7c6cf6]/10">
+                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-ember/10">
                     <AstraMascot expression="happy" className="h-20 w-20 translate-y-1" priority />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
                       Astra
                     </p>
                     <p className="mt-1 text-xs font-semibold leading-5 text-[var(--text-secondary)]">
@@ -257,7 +257,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-l border-[#7c6cf6]/35 pl-4 md:pl-6"
+              className="border-l border-ember/35 pl-4 md:pl-6"
             >
               <p className="text-lg font-semibold md:text-xl">{value}</p>
               <p className="mt-1 text-xs uppercase tracking-[0.15em] text-[var(--text-tertiary)]">
@@ -290,10 +290,10 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             {howAcademyWorks.map((step, index) => (
               <Reveal key={step} delay={index * 45} variant="scale">
                 <article
-                  className={`group relative h-full min-h-60 overflow-hidden rounded-[1.75rem] border p-6 transition duration-300 hover:-translate-y-1 md:p-7 ${index === 0 ? "border-[#7c6cf6]/35 bg-[#7c6cf6]/10" : "border-[var(--border-primary)] bg-[color-mix(in_srgb,var(--text-primary)_3%,transparent)]"}`}
+                  className={`group relative h-full min-h-60 overflow-hidden rounded-[1.75rem] border p-6 transition duration-300 hover:-translate-y-1 md:p-7 ${index === 0 ? "border-[var(--border-primary)] bg-surface" : "border-[var(--border-primary)] bg-[color-mix(in_srgb,var(--text-primary)_3%,transparent)]"}`}
                 >
                   <div className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#7c6cf6] text-sm font-bold text-white shadow-[0_12px_30px_rgba(124,108,246,0.28)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-2 font-mono text-sm font-medium text-fg">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-5xl font-medium text-[color-mix(in_srgb,var(--text-primary)_7%,transparent)]">
@@ -336,7 +336,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                     key={item}
                     className="flex items-center gap-3 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3 text-sm"
                   >
-                    <span className="text-xs font-bold text-[#7c6cf6]">
+                    <span className="text-xs font-bold text-accent-text">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{item}</span>
@@ -351,7 +351,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               body="Ask for another explanation, a compact example, or a useful hint without leaving the module you are working through."
             >
               <div className="mt-8 space-y-3">
-                <div className="ml-12 rounded-2xl bg-[#7c6cf6] p-4 text-sm leading-6 text-white">
+                <div className="ml-12 rounded-2xl bg-fg p-4 text-sm leading-6 text-bg">
                   Can you explain state using a real app example?
                 </div>
                 <div className="mr-8 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 text-sm leading-6 text-[var(--text-secondary)]">
@@ -411,7 +411,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   key={label}
                   className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-5 shadow-sm"
                 >
-                  <p className="text-4xl font-semibold tracking-[-0.03em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <p className="text-4xl font-semibold tracking-[-0.03em] text-fg">
                     {value}
                   </p>
                   <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
@@ -428,7 +428,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             <article className="relative overflow-hidden rounded-[2rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-6 shadow-[0_28px_90px_rgba(40,36,70,0.09)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.22)] md:p-8">
               <div className="relative grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:items-center">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-muted">
                     {academySubscriptionPlan.name}
                   </p>
                   <div className="mt-6 flex items-end gap-2">
@@ -465,7 +465,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
           </Reveal>
           <Reveal delay={100} variant="scale">
             <aside className="dark-visual h-full rounded-[2rem] border border-white/10 bg-[#111018] p-6 text-white shadow-[0_28px_90px_rgba(0,0,0,0.22)] md:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b9b1ff]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-ember">
                 Unlock a certificate
               </p>
               <div className="mt-6 grid gap-3">
@@ -482,7 +482,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                     className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-sm font-semibold text-white"
                   >
                     <span>{label}</span>
-                    <span className="text-[#b9b1ff]">{value}</span>
+                    <span className="text-ember">{value}</span>
                   </div>
                 ))}
               </div>
@@ -515,7 +515,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             {academyTestimonials.map((item, index) => (
               <Reveal key={item.name} delay={index * 60} variant="scale">
                 <figure className="h-full rounded-[1.75rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-7">
-                  <div className="text-3xl text-[#7c6cf6]">“</div>
+                  <div className="text-3xl text-accent-text">“</div>
                   <blockquote className="mt-5 text-lg leading-8">
                     {item.quote}
                   </blockquote>
@@ -561,9 +561,9 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       </section>
 
       <section className="px-6 pb-24 md:px-12 md:pb-32">
-        <Reveal className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-[#7c6cf6]/25 bg-[#7c6cf6]/10 px-7 py-16 text-center md:px-12 md:py-24">
+        <Reveal className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-border bg-surface px-7 py-16 text-center md:px-12 md:py-24">
           <div className="relative">
-            <p className="label-sm text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <p className="label-sm text-muted">
               Your next chapter
             </p>
             <h2 className="mx-auto mt-5 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] md:text-7xl">

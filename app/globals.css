@@ -114,6 +114,14 @@
     outline-offset: 2px;
   }
 
+  /* Public pages: headings use the display face. :where() keeps this at
+     element specificity so any utility class on the heading still wins. */
+  :where(#main-content) :is(h1, h2, h3) {
+    font-family: var(--font-sora), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
   body {
     @apply font-sans antialiased selection:bg-ember selection:text-forge;
     background-color: var(--bg-primary);
@@ -165,13 +173,14 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
 
   /* ─── Premium Fluid Typography ─── */
   .heading-display {
+    font-family: var(--font-sora), system-ui, sans-serif;
     font-size: clamp(1.5rem, 9vw, 7rem);
     line-height: 0.9;
     letter-spacing: 0;
     word-break: break-word;
     overflow-wrap: break-word;
     hyphens: auto;
-    @apply font-bold uppercase;
+    @apply font-semibold;
     color: var(--text-primary);
   }
 
@@ -184,6 +193,7 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .heading-lg {
+    font-family: var(--font-sora), system-ui, sans-serif;
     font-size: clamp(3rem, 7vw, 7rem);
     line-height: 0.9;
     letter-spacing: 0;
@@ -192,6 +202,7 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .heading-md {
+    font-family: var(--font-sora), system-ui, sans-serif;
     font-size: clamp(2rem, 4vw, 4rem);
     line-height: 1.05;
     letter-spacing: 0;
@@ -200,13 +211,15 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .heading-sm {
+    font-family: var(--font-sora), system-ui, sans-serif;
     @apply text-xl md:text-3xl font-medium;
     color: var(--text-primary);
   }
 
   .label-sm {
-    @apply text-xs font-semibold uppercase tracking-[0.16em];
-    color: color-mix(in srgb, var(--text-primary) 45%, transparent);
+    @apply font-mono text-label uppercase;
+    font-weight: 500;
+    color: var(--muted);
   }
 
   .body-lg {
@@ -1092,6 +1105,11 @@ html.light .academy-dashboard-shell .text-white {
   html.light .dark-visual .bg-\[\#080808\],
   html.light .dark-visual .bg-\[\#0f1117\] {
     background-color: #070707;
+  }
+
+  /* Always-dark surfaces keep bright ember for accent text in light mode. */
+  html.light .dark-visual {
+    --accent-text: var(--ember);
   }
 
   html.light .dark-visual.text-white {

@@ -56,8 +56,8 @@ export default function UpvoteButton({ postId, initialUpvotes }: UpvoteButtonPro
       className={clsx(
         "group flex items-center gap-2 px-4 py-2  border transition-all duration-300",
         hasUpvoted
-          ? "border-sage bg-sage/10 text-sage cursor-default"
-          : "hover:border-sage hover:bg-sage/5 cursor-pointer"
+          ? "border-ember bg-ember/10 text-accent-text cursor-default"
+          : "hover:border-ember hover:bg-ember/5 cursor-pointer"
       )}
       style={{
         borderColor: hasUpvoted ? "var(--accent)" : "var(--border-primary)",

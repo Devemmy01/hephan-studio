@@ -62,7 +62,7 @@ export default async function DownloadPage({ params }: PageProps) {
               <a
                 key={entitlement.id}
                 href={`/api/store/download/${entitlement.downloadToken}`}
-                className="flex items-center justify-between rounded-2xl border p-5 transition-colors hover:border-[#7c6cf6]"
+                className="flex items-center justify-between rounded-2xl border p-5 transition-colors hover:border-ember"
                 style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
               >
                 <div>
@@ -81,7 +81,7 @@ export default async function DownloadPage({ params }: PageProps) {
 
         <p className="mt-8 text-xs" style={{ color: "var(--text-tertiary)" }}>
           Lost this page? Use{" "}
-          <Link href="/guides/resend" className="underline" style={{ color: "#7c6cf6" }}>
+          <Link href="/guides/resend" className="underline" style={{ color: "#FF4B1F" }}>
             resend links
           </Link>{" "}
           with the email you paid with.

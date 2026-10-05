@@ -79,7 +79,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
               <a
                 key={entitlement.downloadToken}
                 href={`/api/store/download/${entitlement.downloadToken}`}
-                className="flex items-center justify-between rounded-2xl border p-5 transition-colors hover:border-[#7c6cf6]"
+                className="flex items-center justify-between rounded-2xl border p-5 transition-colors hover:border-ember"
                 style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
               >
                 <span className="font-medium" style={{ color: "var(--text-primary)" }}>
@@ -93,7 +93,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
 
         <p className="mt-8 text-xs" style={{ color: "var(--text-tertiary)" }}>
           Keep this page or the email — you can always come back to{" "}
-          <Link href={`/guides/download/${order.reference}`} className="underline" style={{ color: "#7c6cf6" }}>
+          <Link href={`/guides/download/${order.reference}`} className="underline" style={{ color: "#FF4B1F" }}>
             your download page
           </Link>{" "}
           later.

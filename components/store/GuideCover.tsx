@@ -36,18 +36,15 @@ export default function GuideCover({
     return (
       <div
         className={clsx(
-          "flex aspect-[3/4] w-full flex-col justify-between rounded-2xl p-6",
+          "flex aspect-[3/4] w-full flex-col justify-between rounded-2xl bg-forge p-6",
           className,
         )}
-        style={{
-          background: "linear-gradient(145deg, #7c6cf6 0%, #5e4ee0 100%)",
-        }}
         aria-hidden="true"
       >
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
-          Lumyn Field Guide
+        <span className="font-mono text-label uppercase text-steel">
+          Hephan Guides
         </span>
-        <span className="text-xl font-semibold leading-tight text-white">{title}</span>
+        <span className="font-display text-[24px] font-semibold leading-[30px] tracking-display text-ash">{title}</span>
       </div>
     );
   }

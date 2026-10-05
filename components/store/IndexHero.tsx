@@ -16,12 +16,12 @@ export default function IndexHero({ eyebrow, title, accent, description, stats }
       className="relative overflow-hidden border-b"
       style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
     >
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-[#7c6cf6]/12 blur-[150px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-ember/12 blur-[150px]" />
 
       <div className="container-wide relative py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <p className="label-sm mb-6 inline-flex items-center justify-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7c6cf6] shadow-[0_0_14px_rgba(124,108,246,0.7)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_14px_rgba(255,75,31,0.7)]" />
             {eyebrow}
           </p>
           <h1
@@ -30,7 +30,7 @@ export default function IndexHero({ eyebrow, title, accent, description, stats }
           >
             {title}{" "}
             {accent ? (
-              <span className="font-[Georgia] font-normal italic tracking-[-0.03em] text-[#897af8]">
+              <span className="tracking-[-0.03em] text-accent-text">
                 {accent}
               </span>
             ) : null}

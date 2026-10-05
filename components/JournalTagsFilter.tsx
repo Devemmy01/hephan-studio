@@ -26,7 +26,7 @@ export default function JournalTagsFilter({
       <h2 className="font-semibold text-sm mb-4 tracking-tight flex items-center justify-between" style={{ color: "var(--text-primary)" }}>
         Browse by Topic
         {currentTag && (
-          <Link href="/journal" className="text-xs text-sage font-medium hover:underline">
+          <Link href="/journal" className="text-xs text-accent-text font-medium hover:underline">
             Clear Tag
           </Link>
         )}
@@ -39,9 +39,9 @@ export default function JournalTagsFilter({
             <Link
               key={t}
               href={isActive ? "/journal" : `/journal/tag/${t}`}
-              className="rounded-full border border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-[#7c6cf6] hover:bg-[#7c6cf6] hover:text-white"
+              className="rounded-full border border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-ember hover:bg-ember hover:text-forge"
               style={{
-                backgroundColor: isActive ? "#7c6cf6" : "var(--bg-secondary)",
+                backgroundColor: isActive ? "#FF4B1F" : "var(--bg-secondary)",
                 color: isActive ? "white" : "var(--text-secondary)"
               }}
             >
@@ -53,7 +53,7 @@ export default function JournalTagsFilter({
           <button
             type="button"
             onClick={() => setShowAllTags((current) => !current)}
-            className="cursor-pointer rounded-full border border-dashed border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-[#7c6cf6] hover:text-[#7c6cf6]"
+            className="cursor-pointer rounded-full border border-dashed border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-ember hover:text-accent-text"
             style={{
               backgroundColor: "var(--bg-secondary)",
               color: "var(--text-secondary)",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
+import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import HeroStage from "@/components/home/HeroStage";
 import Nameplate from "@/components/home/Nameplate";
@@ -365,40 +366,13 @@ export default async function HomePage() {
       </section>
 
       {/* 6. CTA */}
-      <section aria-labelledby="cta-title" className="pb-24 md:pb-32">
-        <div className={container}>
-          <Reveal>
-            <div className="relative overflow-hidden rounded-card bg-ember px-6 py-14 text-forge md:px-16 md:py-20">
-              <div className="max-w-2xl">
-                <h2 id="cta-title" className="text-balance font-display text-h2-sm font-semibold md:text-display-lg">
-                  Have a product in mind?
-                </h2>
-                <p className="mt-5 text-body md:text-body-lg">
-                  Tell us what it should do. We will tell you how we would build it, and what it
-                  takes.
-                </p>
-              </div>
-              <ButtonLink href="/contact" variant="inverse" size="lg" className="mt-10">
-                Start a project
-                <ArrowIcon />
-              </ButtonLink>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 120 120"
-                className="pointer-events-none absolute -bottom-10 -right-6 hidden h-72 w-72 text-forge opacity-10 md:block"
-              >
-                <g fill="none" stroke="currentColor" strokeWidth="18">
-                  <path d="M30 104V24" />
-                  <path d="M30 76H44L56 64H90" />
-                  <path d="M90 104V36" />
-                </g>
-                <circle cx="30" cy="18" r="12" fill="currentColor" />
-                <circle cx="90" cy="25" r="10.5" fill="none" stroke="currentColor" strokeWidth="9" />
-              </svg>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <div className={`${container} pb-24 md:pb-32`}>
+        <CTA
+          headline="Have a product in mind?"
+          subtext="Tell us what it should do. We will tell you how we would build it, and what it takes."
+          primaryCTA={{ label: "Start a project", href: "/contact" }}
+        />
+      </div>
     </>
   );
 }

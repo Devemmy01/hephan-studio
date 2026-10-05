@@ -44,10 +44,10 @@ export default function ContactForm() {
             <h2 className="mb-8 text-3xl font-medium tracking-[-0.04em] text-[color:var(--text-primary)] md:text-5xl">Tell us what needs to move.</h2>
 
             {status === "success" ? (
-              <div className=" bg-sage/10 border border-sage/20 p-8 text-center rounded-2xl">
-                <div className="w-14 h-14 rounded-2xl bg-sage/15 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-ember/10 border border-ember/20 p-8 text-center rounded-2xl">
+                <div className="w-14 h-14 rounded-2xl bg-ember/15 flex items-center justify-center mx-auto mb-4">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12l5 5 9-9" stroke="#7C6CF6" strokeWidth="2"
+                    <path d="M5 12l5 5 9-9" stroke="#FF4B1F" strokeWidth="2"
                           strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
@@ -157,7 +157,7 @@ export default function ContactForm() {
                   "Modern engineering solutions",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c6cf6]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
