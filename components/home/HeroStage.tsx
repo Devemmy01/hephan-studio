@@ -101,7 +101,7 @@ export default function HeroStage() {
     <div
       role="img"
       aria-label="A Hephan app on a phone, controlling a Hephan device beside it, with the code that connects them."
-      className="relative isolate overflow-hidden rounded-[24px] bg-forge md:rounded-stage"
+      className="relative isolate overflow-hidden rounded-[24px] bg-forge ring-1 ring-inset ring-transparent dark:bg-coal dark:ring-white/[0.06] md:rounded-stage"
     >
       <div
         aria-hidden="true"

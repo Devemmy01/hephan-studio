@@ -784,6 +784,7 @@ html.light .academy-dashboard-shell .text-white {
     --text-secondary: #5f596a;
     --text-tertiary: #8b8495;
     --border-primary: rgba(23, 19, 31, 0.12);
+    --accent-text: #c0300b;
     color-scheme: light;
   }
 

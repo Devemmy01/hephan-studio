@@ -82,7 +82,7 @@ export default function EmployerCostClient() {
             className="rounded-full px-4 py-1.5 text-xs font-medium capitalize transition-colors"
             style={{
               backgroundColor: period === option ? "#FF4B1F" : "transparent",
-              color: period === option ? "white" : "var(--text-secondary)",
+              color: period === option ? "#100F0E" : "var(--text-secondary)",
             }}
           >
             {option}
@@ -95,6 +95,7 @@ export default function EmployerCostClient() {
           Gross salary ({period})
         </label>
         <input
+          aria-label={`Gross salary (${period})`}
           type="number"
           min={0}
           className="input-field"
@@ -145,6 +146,7 @@ export default function EmployerCostClient() {
           Annual rent paid (for rent relief — optional)
         </label>
         <input
+          aria-label="Annual rent paid (optional)"
           type="number"
           min={0}
           className="input-field"
@@ -282,7 +284,7 @@ function Row({ label, value, strong, accent }: { label: string; value: string; s
   return (
     <div className="flex justify-between" style={{ color: strong ? "var(--text-primary)" : "var(--text-secondary)" }}>
       <span className={strong ? "font-semibold" : ""}>{label}</span>
-      <span className={strong ? "font-bold" : ""} style={accent ? { color: "#C0300B" } : undefined}>
+      <span className={strong ? "font-bold" : ""} style={accent ? { color: "var(--accent-text)" } : undefined}>
         {value}
       </span>
     </div>
