@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {},
+  async redirects() {
+    return [
+      { source: "/products", destination: "/work", permanent: true },
+      // The guide store and the free tools (Labs) were retired in the rebrand.
+      { source: "/guides", destination: "/", permanent: true },
+      { source: "/guides/:path*", destination: "/", permanent: true },
+      { source: "/tools", destination: "/", permanent: true },
+      { source: "/tools/:path*", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     const adsOrigin = process.env.NEXT_PUBLIC_ADS_ORIGIN;
     // Both the apex and www origins, regardless of which one
@@ -90,10 +100,6 @@ const nextConfig: NextConfig = {
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },
       { source: "/academy/sign-in", headers: privateRouteHeaders },
       { source: "/academy/payment/:path*", headers: privateRouteHeaders },
-      { source: "/guides/checkout/:path*", headers: privateRouteHeaders },
-      { source: "/guides/success", headers: privateRouteHeaders },
-      { source: "/guides/download/:path*", headers: privateRouteHeaders },
-      { source: "/guides/resend", headers: privateRouteHeaders },
     ];
   },
 };

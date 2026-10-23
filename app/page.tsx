@@ -4,7 +4,6 @@ import BlogCard from "@/components/BlogCard";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import HeroStage from "@/components/home/HeroStage";
-import { HephanLogo } from "@/components/Logo";
 import Nameplate from "@/components/home/Nameplate";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Card";
@@ -12,6 +11,7 @@ import FeatureCard from "@/components/ui/FeatureCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Step from "@/components/ui/Step";
 import WorkCard from "@/components/ui/WorkCard";
+import { projects } from "@/components/work/projects";
 import dbConnect from "@/lib/mongodb";
 import { academyPositioning, mindFuelPositioning } from "@/lib/ecosystem";
 import {
@@ -92,14 +92,14 @@ const jsonLd = {
 
 const subBrands = [
   {
-    title: "Labs",
-    body: "Free tools we built for our own work. Use them for yours.",
-    href: "/tools",
+    title: "Work",
+    body: "What we have built so far, and what each one does.",
+    href: "/work",
   },
   {
-    title: "Guides",
-    body: "Short, practical field guides on building and selling online.",
-    href: "/guides",
+    title: "Journal",
+    body: "Notes on building products, written while we build them.",
+    href: "/journal",
   },
   {
     title: "Academy",
@@ -120,34 +120,6 @@ const steps: { number: string; title: string; lines: [string, string] }[] = [
   { number: "02", title: "Prototype", lines: ["Make a rough version fast.", "Put it in real hands."] },
   { number: "03", title: "Field test", lines: ["Use it where it will live.", "Fix what breaks."] },
   { number: "04", title: "Ship", lines: ["Release it and keep it running.", "Updates don't stop at launch."] },
-];
-
-const work = [
-  {
-    name: "Chapread",
-    kind: "Web app",
-    description: "A home for people who write stories and people who read them, chapter by chapter.",
-    logo: { src: "/chapread-lockup-transparent-for-dark.svg", alt: "Chapread", width: 1018, height: 400 },
-  },
-  {
-    name: "Hephan Academy",
-    kind: "Web app",
-    description: "Learn to code on a clear path, from first line to shipped project. Every lesson is free.",
-    href: "/academy",
-    visual: (
-      <span className="flex items-center gap-2 text-ash">
-        <HephanLogo height={44} title="" />
-        <span className="font-display text-[20px] font-bold leading-none tracking-[-0.01em]">academy</span>
-      </span>
-    ),
-  },
-  {
-    name: "MindFuel",
-    kind: "PWA",
-    description: "A personal growth network. People write down what life is teaching them and grow together.",
-    href: "/mindfuel",
-    logo: { src: "/logofuel.webp", alt: "MindFuel", width: 200, height: 46 },
-  },
 ];
 
 const container = "mx-auto max-w-[1280px] px-4 md:px-8";
@@ -321,7 +293,7 @@ export default async function HomePage() {
             />
           </Reveal>
           <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
-            {work.map((item, index) => (
+            {projects.map((item, index) => (
               <Reveal key={item.name} className="h-full" delay={index * 60}>
                 <WorkCard {...item} />
               </Reveal>

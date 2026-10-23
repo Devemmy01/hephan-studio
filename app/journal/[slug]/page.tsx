@@ -220,25 +220,25 @@ export default async function JournalPostPage({ params }: PageProps) {
         </div>
       </SectionWrapper>
 
-      {/* Free resources promo — every article funnels toward the free tools
-          and paid guides, since journal traffic converts best right after
-          someone's finished reading, not from the nav alone. */}
+      {/* Next-step promo — journal traffic converts best right after someone
+          has finished reading, so every article points at the studio and
+          the Academy. */}
       <SectionWrapper background="default" container="narrow" size="sm">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Link
-            href="/tools"
+            href="/contact"
             className="group flex flex-col gap-2 rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1"
             style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
           >
-            <p className="label-sm">Labs</p>
+            <p className="label-sm">Studio</p>
             <p className="font-medium" style={{ color: "var(--text-primary)" }}>
-              Invoicing, money transfer, and hiring-cost calculators
+              Have a product in mind? Tell us what it should do.
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
               style={{ color: "var(--accent-text)" }}
             >
-              Try a free tool
+              Start a project
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -246,19 +246,19 @@ export default async function JournalPostPage({ params }: PageProps) {
           </Link>
 
           <Link
-            href="/guides"
+            href="/academy"
             className="group flex flex-col gap-2 rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1"
             style={{ borderColor: "var(--border-primary)", backgroundColor: "var(--bg-secondary)" }}
           >
-            <p className="label-sm">Guides</p>
+            <p className="label-sm">Academy</p>
             <p className="font-medium" style={{ color: "var(--text-primary)" }}>
-              Practical guides on pricing, visibility, and getting paid
+              Learn Python, JavaScript or TypeScript, free
             </p>
             <span
               className="mt-1 flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group-hover:translate-x-1"
               style={{ color: "var(--accent-text)" }}
             >
-              Browse field guides
+              Start learning
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

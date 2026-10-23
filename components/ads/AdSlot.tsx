@@ -10,7 +10,7 @@ const ADS_ORIGIN = process.env.NEXT_PUBLIC_ADS_ORIGIN;
 /**
  * One slot, one placement. Renders nothing at all — not even reserved space
  * — when ads are globally killed, this placement is disabled, we're inside a
- * <NoAdsZone> (the whole /guides store), or NEXT_PUBLIC_ADS_ORIGIN isn't
+ * <NoAdsZone>, or NEXT_PUBLIC_ADS_ORIGIN isn't
  * configured yet. Otherwise it reserves its final width/height immediately
  * (no layout shift), lazy-loads via IntersectionObserver, and points a
  * sandboxed iframe at /ad-frame/[placement] served from a dedicated

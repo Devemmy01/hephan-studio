@@ -9,9 +9,9 @@ import { useTheme } from "./ThemeProvider";
 import { ButtonLink } from "./ui/Button";
 
 const navLinks = [
+  { href: "/work", label: "Work" },
   { href: "/about", label: "Studio" },
-  { href: "/tools", label: "Labs" },
-  { href: "/guides", label: "Guides" },
+  { href: "/journal", label: "Journal" },
   { href: "/academy", label: "Academy" },
 ];
 

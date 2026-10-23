@@ -41,8 +41,7 @@ next-env.d.ts
 .vscode/
 .idea/
 
-# Source PDFs for the guide store — uploaded to GridFS via
-# `npm run store:upload`, not served from the repo/build.
+# Local source PDFs (formerly the guide store). Never committed.
 /PDF/
 
 # Hephan brand kit source (assets are copied into /public/brand and /components)

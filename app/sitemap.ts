@@ -2,8 +2,6 @@ import type { MetadataRoute } from "next";
 import dbConnect from "@/lib/mongodb";
 import { SITE_URL } from "@/lib/seo";
 import Post from "@/models/Post";
-import { PRODUCT_SLUGS } from "@/lib/store/products";
-import { TOOLS } from "@/lib/tools/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +15,7 @@ const publicPages: Array<{
   lastModified?: Date;
 }> = [
   { path: "", changeFrequency: "weekly", priority: 1 },
-  { path: "/products", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/work", changeFrequency: "monthly", priority: 0.85 },
   { path: "/mindfuel", changeFrequency: "monthly", priority: 0.85 },
   { path: "/academy", changeFrequency: "weekly", priority: 0.9 },
   { path: "/journal", changeFrequency: "weekly", priority: 0.85 },
@@ -27,19 +25,6 @@ const publicPages: Array<{
   { path: "/terms", changeFrequency: "yearly", priority: 0.3, lastModified: LEGAL_UPDATED_AT },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3, lastModified: LEGAL_UPDATED_AT },
   { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3, lastModified: LEGAL_UPDATED_AT },
-  { path: "/guides", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/guides/payment-policy", changeFrequency: "yearly", priority: 0.3, lastModified: LEGAL_UPDATED_AT },
-  ...PRODUCT_SLUGS.map((slug) => ({
-    path: `/guides/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  })),
-  { path: "/tools", changeFrequency: "monthly", priority: 0.85 },
-  ...TOOLS.map((tool) => ({
-    path: `/tools/${tool.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  })),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

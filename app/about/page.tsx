@@ -58,7 +58,7 @@ export default function AboutPage() {
         accent="Serious intent."
         description="Hephan is an independent product studio. We build software first, then the hardware that runs it."
         primaryAction={{ label: "Work with us", href: "/contact" }}
-        secondaryAction={{ label: "See our products", href: "/products" }}
+        secondaryAction={{ label: "See our work", href: "/work" }}
         signals={["Independent", "Software first", "Hardware next"]}
         note="Studio profile"
       />

@@ -115,7 +115,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       legalName: SITE_LEGAL_NAME,
-      alternateName: ["Hephan Studio", "Hephan Labs", "Hephan Guides", "Hephan Academy"],
+      alternateName: ["Hephan Studio", "Hephan Academy"],
       slogan: SITE_TAGLINE,
       url: SITE_URL,
       logo: {

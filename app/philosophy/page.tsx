@@ -68,7 +68,7 @@ export default function PhilosophyPage() {
         title="Less noise."
         accent="Better products."
         description="We build focused products that do one job well, respect people’s time, and keep working long after launch."
-        primaryAction={{ label: "See what we build", href: "/products" }}
+        primaryAction={{ label: "See what we build", href: "/work" }}
         secondaryAction={{ label: "Read our thinking", href: "/journal" }}
         signals={["Spec", "Prototype", "Field test", "Ship"]}
         note="Product principles"
@@ -158,7 +158,7 @@ export default function PhilosophyPage() {
           </p>
         </div>
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
-          <Link href="/products" className="btn-primary">
+          <Link href="/work" className="btn-primary">
             See what we build
           </Link>
           <Link href="/journal" className="btn-secondary">

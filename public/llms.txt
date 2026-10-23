@@ -17,12 +17,12 @@ Hephan is available to hire for the following services. Contact via https://lumy
 
 - [Hephan Academy](https://lumynhq.studio/academy): A free, gamified coding education platform. Learning (lessons, quizzes, assignments, projects) is free for every course and level. An AI tutor named Astra is available on a low-cost monthly subscription. Certificates are free for subscribers, unlockable through referrals, or available for a small one-time fee.
 - [MindFuel](https://www.mind-fuel.app): A personal growth network where people document what they are learning from life and grow together through reflection.
-- [Hephan Labs](https://lumynhq.studio/tools): Free, no-signup tools for running a business in Nigeria.
-- [Hephan Guides](https://lumynhq.studio/guides): Short, practical field guides on running a business in Nigeria.
+- Chapread: A home for people who write stories and people who read them, chapter by chapter.
 
 ## Company
 
 - [About](https://lumynhq.studio/about): Who Hephan is and how the studio works.
+- [Work](https://lumynhq.studio/work): What Hephan has built.
 - [How we work](https://lumynhq.studio/philosophy): Hephan's product development method.
 - [Journal](https://lumynhq.studio/journal): Articles on product strategy, software engineering, and building focused products.
 - [Contact](https://lumynhq.studio/contact): Start a project or ask a question.

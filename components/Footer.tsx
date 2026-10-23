@@ -7,23 +7,16 @@ const footerLinks = [
     links: [
       { label: "About", href: "/about" },
       { label: "How we work", href: "/philosophy" },
+      { label: "Journal", href: "/journal" },
       { label: "Start a project", href: "/contact" },
     ],
   },
   {
     title: "Made here",
     links: [
-      { label: "Products", href: "/products" },
+      { label: "Work", href: "/work" },
       { label: "Academy", href: "/academy" },
       { label: "MindFuel", href: "/mindfuel" },
-    ],
-  },
-  {
-    title: "Learn",
-    links: [
-      { label: "Journal", href: "/journal" },
-      { label: "Guides", href: "/guides" },
-      { label: "Labs", href: "/tools" },
     ],
   },
 ];
@@ -49,7 +42,7 @@ export default function Footer() {
             <p className="eyebrow mt-6">Say it: HEF-an</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 md:justify-self-end md:gap-20">
             {footerLinks.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h2 className="eyebrow mb-4">{group.title}</h2>

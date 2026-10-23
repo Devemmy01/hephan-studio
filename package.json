@@ -28,7 +28,6 @@
     "seed": "ts-node --project tsconfig.seed.json scripts/seed.ts",
     "migrate:tags": "ts-node --project tsconfig.seed.json scripts/migrate-tags.ts",
     "test": "TS_NODE_PROJECT=tsconfig.test.json node -r ts-node/register -r tsconfig-paths/register --test --test-concurrency=1 tests/*.test.ts",
-    "store:upload": "ts-node --project tsconfig.seed.json scripts/store-upload.ts",
     "generate:catalog": "ts-node --project tsconfig.seed.json scripts/generate_academy_catalog.ts",
     "draft:seo": "ts-node --project tsconfig.seed.json scripts/generate_seo_drafts.ts",
     "publish:seo": "ts-node --project tsconfig.seed.json scripts/publish_seo_drafts.ts",

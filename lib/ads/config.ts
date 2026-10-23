@@ -62,36 +62,6 @@ export const AD_PLACEMENTS: Record<string, AdPlacementConfig> = {
     height: 90,
     enabled: process.env.NEXT_PUBLIC_AD_JOURNAL_INDEX_BOTTOM_ENABLED !== "false",
   },
-  "tool-below-result": {
-    network: "adsterra",
-    slotId: process.env.NEXT_PUBLIC_AD_TOOL_BELOW_RESULT_SLOT_ID ?? "",
-    // 300x250 ("medium rectangle") — one of Adsterra's fixed banner sizes;
-    // the original 336x280 pick isn't an offered size.
-    width: 300,
-    height: 250,
-    enabled: process.env.NEXT_PUBLIC_AD_TOOL_BELOW_RESULT_ENABLED !== "false",
-  },
-  "tool-below-result-2": {
-    network: "adsterra",
-    slotId: process.env.NEXT_PUBLIC_AD_TOOL_BELOW_RESULT_2_SLOT_ID ?? "",
-    width: 160,
-    height: 300,
-    enabled: process.env.NEXT_PUBLIC_AD_TOOL_BELOW_RESULT_2_ENABLED !== "false",
-  },
-  "tools-index": {
-    network: "adsterra",
-    slotId: process.env.NEXT_PUBLIC_AD_TOOLS_INDEX_SLOT_ID ?? "",
-    width: 728,
-    height: 90,
-    enabled: process.env.NEXT_PUBLIC_AD_TOOLS_INDEX_ENABLED !== "false",
-  },
-  "tools-index-top": {
-    network: "adsterra",
-    slotId: process.env.NEXT_PUBLIC_AD_TOOLS_INDEX_TOP_SLOT_ID ?? "",
-    width: 320,
-    height: 50,
-    enabled: process.env.NEXT_PUBLIC_AD_TOOLS_INDEX_TOP_ENABLED !== "false",
-  },
 };
 
 export type AdPlacement = keyof typeof AD_PLACEMENTS;
