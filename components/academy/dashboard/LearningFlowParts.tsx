@@ -26,7 +26,7 @@ export function ModulePathPicker({
   const activeModuleData = modules[activeModule];
 
   return (
-    <details id="modules" className="group rounded-[1.35rem] border border-black/[0.08] bg-white/70 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]">
+    <details id="modules" className="group rounded-[1.35rem] border border-black/[0.08] bg-white/70 shadow-sm dark:border-white/[0.08] dark:bg-coal">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 [&::-webkit-details-marker]:hidden sm:p-5">
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">Course map</p>
@@ -34,7 +34,7 @@ export function ModulePathPicker({
             {activeModuleData ? `Module ${activeModule + 1}: ${activeModuleData.title}` : "Choose a module"}
           </h2>
         </div>
-        <span className="flex shrink-0 items-center gap-2 rounded-full border border-black/[0.08] px-3 py-1.5 text-xs font-semibold text-neutral-500 transition group-open:border-[#7c6cf6]/35 group-open:text-[#6c5ce7] dark:border-white/10 dark:text-white/45 dark:group-open:text-[#b9b1ff]">
+        <span className="flex shrink-0 items-center gap-2 rounded-full border border-black/[0.08] px-3 py-1.5 text-xs font-semibold text-neutral-500 transition group-open:border-ember/35 group-open:text-accent-text dark:border-white/10 dark:text-white/45 dark:group-open:text-ember">
           {modules.length} modules
           <svg aria-hidden="true" className="size-3.5 transition group-open:rotate-180" fill="none" viewBox="0 0 24 24">
             <path d="m6 9 6 6 6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
@@ -52,26 +52,26 @@ export function ModulePathPicker({
               <div
                 className={`grid w-full grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-2xl border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${
                   current
-                    ? "border-[#7c6cf6]/55 bg-[#7c6cf6]/[0.08]"
-                    : "border-black/[0.08] bg-black/[0.015] hover:border-[#7c6cf6]/30 dark:border-white/[0.08] dark:bg-white/[0.025]"
+                    ? "border-ember/55 bg-ember/[0.08]"
+                    : "border-black/[0.08] bg-black/[0.015] hover:border-ember/30 dark:border-white/[0.08] dark:bg-white/[0.025]"
                 }`}
               >
                 <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-black shadow-sm ${
-                  complete ? "bg-emerald-500 text-white" : current ? "bg-[#7c6cf6] text-white" : "bg-white text-neutral-400 ring-1 ring-black/[0.08] dark:bg-white/[0.06] dark:ring-white/10"
+                  complete ? "bg-emerald-500 text-forge" : current ? "bg-ember text-forge" : "bg-white text-neutral-400 ring-1 ring-black/[0.08] dark:bg-white/[0.06] dark:ring-white/10"
                 }`}>
                   {complete ? <DashboardCheckMark /> : String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-400">{module.completionStatus.replace("_", " ")}</span>
-                    {current && <span className="rounded-full bg-[#7c6cf6]/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-[#6c5ce7] dark:text-[#b9b1ff]">Current</span>}
+                    {current && <span className="rounded-full bg-ember/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-accent-text">Current</span>}
                   </span>
                   <span className="mt-1 block truncate text-sm font-semibold leading-5">{module.title}</span>
                   <span className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => !locked && onSelect(index)} disabled={locked} className="rounded-full bg-[#7c6cf6] px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-[#6b5bdd] disabled:cursor-not-allowed disabled:opacity-45">
+                    <button type="button" onClick={() => !locked && onSelect(index)} disabled={locked} className="rounded-full bg-ember px-4 py-2 text-[10px] font-black uppercase tracking-widest text-forge transition hover:bg-[#ff6a43] disabled:cursor-not-allowed disabled:opacity-45">
                       Open module
                     </button>
-                    <a href={buildYouTubeLearningUrl(courseTitle, module.title)} target="_blank" rel="noreferrer" className="rounded-full border border-black/[0.08] px-4 py-2 text-center text-[10px] font-black uppercase tracking-widest text-neutral-500 transition hover:border-[#7c6cf6]/35 hover:text-[#6c5ce7] dark:border-white/10 dark:text-white/45 dark:hover:text-[#b9b1ff]">
+                    <a href={buildYouTubeLearningUrl(courseTitle, module.title)} target="_blank" rel="noreferrer" className="rounded-full border border-black/[0.08] px-4 py-2 text-center text-[10px] font-black uppercase tracking-widest text-neutral-500 transition hover:border-ember/35 hover:text-accent-text dark:border-white/10 dark:text-white/45 dark:hover:text-ember">
                       Find videos
                     </a>
                   </span>
@@ -110,13 +110,13 @@ export function LearningStepTabs({
             disabled={step.status === "locked"}
             className={`rounded-2xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${
               active
-                ? "border-[#7c6cf6]/45 bg-[#7c6cf6]/[0.08]"
-                : "border-black/[0.08] bg-white/68 hover:border-[#7c6cf6]/25 dark:border-white/[0.08] dark:bg-white/[0.035]"
+                ? "border-ember/45 bg-ember/[0.08]"
+                : "border-black/[0.08] bg-white/68 hover:border-ember/25 dark:border-white/[0.08] dark:bg-white/[0.035]"
             }`}
           >
             <span className="flex items-center justify-between gap-3">
               <span className={`flex h-8 w-8 items-center justify-center rounded-xl text-[10px] font-black ${
-                step.status === "done" ? "bg-emerald-500 text-white" : active ? "bg-[#7c6cf6] text-white" : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.07] dark:text-white/50"
+                step.status === "done" ? "bg-emerald-500 text-forge" : active ? "bg-ember text-forge" : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.07] dark:text-white/50"
               }`}>
                 {step.status === "done" ? "OK" : index + 1}
               </span>
@@ -143,9 +143,9 @@ export function LearningStepPanel({
   description: string;
 }) {
   return (
-    <section className="overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]">
+    <section className="overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 shadow-sm dark:border-white/[0.08] dark:bg-coal">
       <div className="border-b border-black/[0.07] bg-black/[0.018] p-5 dark:border-white/[0.07] dark:bg-white/[0.025] sm:p-7">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">{eyebrow}</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">{eyebrow}</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">{title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-500 dark:text-white/45">{description}</p>
       </div>

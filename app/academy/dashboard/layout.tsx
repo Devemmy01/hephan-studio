@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#101118",
+  themeColor: "#1A1816",
 };
 
 export default function AcademyDashboardLayout({

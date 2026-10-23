@@ -10,7 +10,7 @@ export default function AcademyLogo({ compact = false, className }: AcademyLogoP
   return (
     <span
       className={clsx(
-        "group inline-flex items-center gap-2.5 text-[#18131f] dark:text-white",
+        "group inline-flex items-center gap-2.5 text-forge dark:text-white",
         className,
       )}
     >

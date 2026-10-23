@@ -69,6 +69,12 @@ const config: Config = {
         display: ["var(--font-sora)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
+      // Every whole-number opacity step (e.g. bg-coal/96, text-white/58).
+      // Tailwind's default scale only has multiples of 5, so in-between
+      // modifiers used across the Academy app were silently dropped.
+      opacity: Object.fromEntries(
+        Array.from({ length: 101 }, (_, i) => [String(i), String(i / 100)]),
+      ),
       letterSpacing: {
         display: "-0.03em",
         label: "0.08em",

@@ -3,7 +3,7 @@ import MarketplacePaymentCallback from "@/components/academy/MarketplacePaymentC
 
 export default function MarketplacePaymentCallbackPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#050505]" />}>
+    <Suspense fallback={<main className="min-h-screen bg-forge" />}>
       <MarketplacePaymentCallback />
     </Suspense>
   );

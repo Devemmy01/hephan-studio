@@ -76,9 +76,9 @@ export function CatalogRoute({
 
   return (
     <div className="catalog-route w-full space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
-        <p className="relative text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
+        <p className="relative text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
           Course catalog
         </p>
         <h1 className="relative mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
@@ -97,7 +97,7 @@ export function CatalogRoute({
       )}
 
       {!entries && !error && (
-        <div className="flex items-center justify-center gap-3 rounded-[1.75rem] border border-black/[0.08] bg-white/70 p-10 text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-[#111219] dark:text-white/50">
+        <div className="flex items-center justify-center gap-3 rounded-[1.75rem] border border-black/[0.08] bg-white/70 p-10 text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-coal dark:text-white/50">
           <LoadingSpinner /> Loading catalog…
         </div>
       )}
@@ -105,7 +105,7 @@ export function CatalogRoute({
       {grouped.map((group) => (
         <section
           key={group.language}
-          className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7"
+          className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7"
         >
           <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-[-0.02em]">
             <LanguageLogo language={group.language} className="h-6 w-6 shrink-0" />
@@ -145,7 +145,7 @@ export function CatalogRoute({
                       <button
                         type="button"
                         onClick={() => onContinue(entry.slug)}
-                        className="mt-2 inline-flex h-10 items-center justify-center rounded-xl border border-[#7c6cf6]/35 bg-[#7c6cf6]/10 text-xs font-bold text-[#6c5ce7] transition hover:bg-[#7c6cf6]/15 dark:text-[#b9b1ff]"
+                        className="mt-2 inline-flex h-10 items-center justify-center rounded-xl border border-ember/35 bg-ember/10 text-xs font-bold text-accent-text transition hover:bg-ember/15 dark:text-ember"
                       >
                         Continue learning
                       </button>
@@ -154,7 +154,7 @@ export function CatalogRoute({
                         type="button"
                         disabled={pending}
                         onClick={() => onEnroll(entry.slug)}
-                        className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] text-xs font-bold text-white transition hover:bg-[#6b5bdd] disabled:opacity-60"
+                        className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-ember text-xs font-bold text-forge transition hover:bg-[#ff6a43] disabled:opacity-60"
                       >
                         {pending && <LoadingSpinner />}
                         {pending ? "Enrolling…" : "Enroll for free"}

@@ -118,11 +118,11 @@ export function CreatorCoursesRoute() {
 
   return (
     <div className="min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
               Creator studio
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Your courses</h1>
@@ -133,14 +133,14 @@ export function CreatorCoursesRoute() {
           <div className="flex shrink-0 gap-2">
             <Link
               href="/academy/dashboard/creator-earnings"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] px-5 py-3 text-sm font-semibold text-neutral-600 transition hover:border-[#7c6cf6]/40 dark:border-white/10 dark:text-white/65"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] px-5 py-3 text-sm font-semibold text-neutral-600 transition hover:border-ember/40 dark:border-white/10 dark:text-white/65"
             >
               View earnings
             </Link>
             <button
               type="button"
               onClick={() => setCreating(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-black text-white transition hover:bg-[#6b5bdd]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-black text-forge transition hover:bg-[#ff6a43]"
             >
               New course
             </button>
@@ -150,7 +150,7 @@ export function CreatorCoursesRoute() {
 
       {pricing && (
         <section className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
+          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-coal">
             <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">One-time listing fee</p>
             <p className="mt-1.5 text-xl font-semibold">
               {pricing.listingFeeCents > 0
@@ -161,12 +161,12 @@ export function CreatorCoursesRoute() {
               {profile?.listingFee.status === "paid" ? "Paid — unlimited courses unlocked." : "Paid once, ever."}
             </p>
           </div>
-          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
+          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-coal">
             <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Hephan&apos;s cut per sale</p>
             <p className="mt-1.5 text-xl font-semibold">{pricing.platformSharePercent}%</p>
             <p className="mt-1 text-xs text-neutral-500">You keep {100 - pricing.platformSharePercent}% of every purchase.</p>
           </div>
-          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
+          <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-coal">
             <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Payout status</p>
             <p className="mt-1.5 text-xl font-semibold capitalize">
               {profile?.payoutStatus === "active"
@@ -210,7 +210,7 @@ export function CreatorCoursesRoute() {
         />
       )}
 
-      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-[#111219]">
+      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-coal">
         {courses === null ? (
           <div className="flex items-center gap-3 p-8 text-sm text-neutral-500">
             <LoadingSpinner /> Loading your courses…
@@ -295,7 +295,7 @@ function CreateCourseCard({
   }
 
   return (
-    <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
+    <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
       <h2 className="text-xl font-semibold">New course</h2>
       {error && <p className="mt-3 text-sm text-red-500 dark:text-red-300">{error}</p>}
       <div className="mt-5 space-y-4">
@@ -331,7 +331,7 @@ function CreateCourseCard({
             type="button"
             disabled={submitting || !title.trim() || !description.trim() || !priceCents}
             onClick={() => void submit()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-black text-white transition hover:bg-[#6b5bdd] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-black text-forge transition hover:bg-[#ff6a43] disabled:opacity-50"
           >
             {submitting && <LoadingSpinner />}
             Create draft
@@ -476,13 +476,13 @@ function CourseEditor({
 
   return (
     <div className="min-w-0 space-y-6">
-      <button type="button" onClick={onBack} className="text-sm font-semibold text-[#6c5ce7] dark:text-[#b9b1ff]">
+      <button type="button" onClick={onBack} className="text-sm font-semibold text-accent-text">
         ← Back to your courses
       </button>
 
-      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
+      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">Course details</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">Course details</p>
           <span className={`rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest ${statusStyles[course.status]}`}>
             {course.status.replace("_", " ")}
           </span>
@@ -573,7 +573,7 @@ function CourseEditor({
 
       <section className="space-y-4">
         {modules.map((module, moduleIndex) => (
-          <div key={moduleIndex} className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-[#111219]">
+          <div key={moduleIndex} className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-coal">
             <input
               value={module.title}
               disabled={!editable}
@@ -611,7 +611,7 @@ function CourseEditor({
                         <button
                           type="button"
                           onClick={() => setPreviewKey(previewKey === key ? null : key)}
-                          className="text-xs font-semibold text-[#6c5ce7] dark:text-[#b9b1ff]"
+                          className="text-xs font-semibold text-accent-text"
                         >
                           {previewKey === key ? "Hide preview" : "Preview"}
                         </button>
@@ -624,7 +624,7 @@ function CourseEditor({
                 );
               })}
               {editable && (
-                <button type="button" onClick={() => addLesson(moduleIndex)} className="text-xs font-semibold text-[#6c5ce7] dark:text-[#b9b1ff]">
+                <button type="button" onClick={() => addLesson(moduleIndex)} className="text-xs font-semibold text-accent-text">
                   + Add lesson
                 </button>
               )}
@@ -635,7 +635,7 @@ function CourseEditor({
           <button
             type="button"
             onClick={addModule}
-            className="w-full rounded-[1.5rem] border border-dashed border-black/[0.15] p-5 text-sm font-semibold text-neutral-500 transition hover:border-[#7c6cf6]/40 hover:text-[#6c5ce7] dark:border-white/15"
+            className="w-full rounded-[1.5rem] border border-dashed border-black/[0.15] p-5 text-sm font-semibold text-neutral-500 transition hover:border-ember/40 hover:text-accent-text dark:border-white/15"
           >
             + Add module
           </button>
@@ -657,7 +657,7 @@ function CourseEditor({
             type="button"
             disabled={submitting}
             onClick={() => void submitForReview()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-black text-white transition hover:bg-[#6b5bdd] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-black text-forge transition hover:bg-[#ff6a43] disabled:opacity-50"
           >
             {submitting && <LoadingSpinner />}
             Submit for review

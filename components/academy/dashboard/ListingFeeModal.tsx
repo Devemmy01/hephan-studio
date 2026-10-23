@@ -87,10 +87,10 @@ export function ListingFeeModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[1.75rem] border border-black/[0.08] bg-white p-6 shadow-2xl dark:border-white/[0.08] dark:bg-[#151621]"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[1.75rem] border border-black/[0.08] bg-white p-6 shadow-2xl dark:border-white/[0.08] dark:bg-[#100F0E]"
         onClick={(event) => event.stopPropagation()}
       >
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
           One-time creator fee
         </p>
         <h2 className="mt-2 text-xl font-semibold">Set up payouts</h2>
@@ -119,14 +119,14 @@ export function ListingFeeModal({
           <select
             value={bankCode}
             onChange={(event) => setBankCode(event.target.value)}
-            className="input-field bg-[#14151f]"
+            className="input-field bg-coal"
             style={{ colorScheme: "dark" }}
           >
-            <option value="" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               {banks === null ? "Loading banks…" : "Select your bank"}
             </option>
             {banks?.map((bank) => (
-              <option key={bank.code} value={bank.code} style={{ backgroundColor: "#14151f", color: "#fff" }}>
+              <option key={bank.code} value={bank.code} style={{ backgroundColor: "#1A1816", color: "#fff" }}>
                 {bank.name}
               </option>
             ))}
@@ -147,7 +147,7 @@ export function ListingFeeModal({
         </div>
 
         <div className="mt-6 space-y-3">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
             Identity verification
           </p>
           <p className="text-xs leading-5 text-neutral-500">
@@ -163,25 +163,25 @@ export function ListingFeeModal({
           <select
             value={idType}
             onChange={(event) => setIdType(event.target.value)}
-            className="input-field bg-[#14151f]"
+            className="input-field bg-coal"
             style={{ colorScheme: "dark" }}
           >
-            <option value="" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               ID type
             </option>
-            <option value="nin" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="nin" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               National ID (NIN)
             </option>
-            <option value="bvn" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="bvn" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               Bank Verification Number (BVN)
             </option>
-            <option value="passport" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="passport" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               International Passport
             </option>
-            <option value="drivers_license" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="drivers_license" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               Driver&apos;s License
             </option>
-            <option value="voters_card" style={{ backgroundColor: "#14151f", color: "#fff" }}>
+            <option value="voters_card" style={{ backgroundColor: "#1A1816", color: "#fff" }}>
               Voter&apos;s Card
             </option>
           </select>
@@ -194,7 +194,7 @@ export function ListingFeeModal({
         </div>
 
         <div className="mt-6 rounded-xl border border-black/[0.08] bg-black/[0.02] p-4 dark:border-white/[0.08] dark:bg-white/[0.03]">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
             Content guidelines
           </p>
           <ul className="mt-2 space-y-1.5 text-xs leading-5 text-neutral-500">
@@ -207,7 +207,7 @@ export function ListingFeeModal({
               type="checkbox"
               checked={acceptedGuidelines}
               onChange={(event) => setAcceptedGuidelines(event.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#7c6cf6] dark:border-white/20"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-ember dark:border-white/20"
             />
             <span>I confirm this is original content I have the rights to, contains no copyrighted material I don&apos;t own, and meets Hephan&apos;s quality guidelines above.</span>
           </label>
@@ -227,7 +227,7 @@ export function ListingFeeModal({
               !acceptedGuidelines
             }
             onClick={() => void submit()}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-black text-white transition hover:bg-[#6b5bdd] disabled:opacity-50"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-black text-forge transition hover:bg-[#ff6a43] disabled:opacity-50"
           >
             {submitting && <LoadingSpinner />}
             Pay & continue

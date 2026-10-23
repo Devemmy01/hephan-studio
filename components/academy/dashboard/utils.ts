@@ -63,44 +63,44 @@ export async function openCertificate(studentName: string, record: CertificateRe
 
   certificateWindow.document.write(`<!doctype html><html><head><title>${escape(record.certificate.certificateId)}</title><style>
     *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    html{background:#0a0712}
-    body{margin:0;background:#0a0712;font-family:"Trebuchet MS",Verdana,sans-serif;color:#f7f4ff;padding:18px}
+    html{background:#100F0E}
+    body{margin:0;background:#100F0E;font-family:"Trebuchet MS",Verdana,sans-serif;color:#F2EDE5;padding:18px}
     .toolbar{display:flex;justify-content:center;margin-bottom:14px}
-    .toolbar button{border:1px solid rgba(255,255,255,.14);border-radius:999px;background:#7c6cf6;color:white;padding:12px 22px;font-weight:800;box-shadow:0 16px 40px rgba(124,108,246,.28);cursor:pointer}
-    .certificate{position:relative;width:min(1120px,calc(100vw - 36px));aspect-ratio:1120/680;margin:auto;overflow:hidden;background:#08070d;box-shadow:0 30px 100px rgba(0,0,0,.5)}
-    .certificate:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 17% 13%,rgba(124,108,246,.22),transparent 28%),radial-gradient(circle at 82% 18%,rgba(31,184,255,.12),transparent 24%),linear-gradient(135deg,#090712 0%,#121329 47%,#062237 100%)}
+    .toolbar button{border:1px solid rgba(255,255,255,.14);border-radius:999px;background:#FF4B1F;color:white;padding:12px 22px;font-weight:800;box-shadow:0 16px 40px rgba(255,75,31,.28);cursor:pointer}
+    .certificate{position:relative;width:min(1120px,calc(100vw - 36px));aspect-ratio:1120/680;margin:auto;overflow:hidden;background:#100F0E;box-shadow:0 30px 100px rgba(0,0,0,.5)}
+    .certificate:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 17% 13%,rgba(255,75,31,.22),transparent 28%),radial-gradient(circle at 82% 18%,rgba(255,176,59,.12),transparent 24%),linear-gradient(135deg,#100F0E 0%,#100F0E 47%,#1A1816 100%)}
     .certificate:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.2);clip-path:polygon(0 0,92% 0,100% 12%,100% 100%,8% 100%,0 88%)}
-    .corner{position:absolute;z-index:2;background:#7c4dff}
+    .corner{position:absolute;z-index:2;background:#FF4B1F}
     .corner.tl{left:0;top:0;width:190px;height:78px;clip-path:polygon(0 0,100% 0,70% 100%,0 100%)}
-    .corner.br{right:0;bottom:0;width:250px;height:88px;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%);background:linear-gradient(90deg,#5f7cff,#7c6cf6)}
+    .corner.br{right:0;bottom:0;width:250px;height:88px;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%);background:linear-gradient(90deg,#FF4B1F,#FF4B1F)}
     .content{position:relative;z-index:3;display:grid;height:100%;grid-template-columns:minmax(0,1fr) 210px;gap:42px;padding:56px 66px 46px}
     .logoRow{display:flex;align-items:center;gap:14px}
     .wordmark{height:auto;width:168px;display:block}
     .brandCopy{display:flex;flex-direction:column;justify-content:center}
-    .brandSub{margin-top:4px;color:#b9b1ff;font-size:10px;font-weight:900;letter-spacing:.3em;text-transform:uppercase}
+    .brandSub{margin-top:4px;color:#FF8A66;font-size:10px;font-weight:900;letter-spacing:.3em;text-transform:uppercase}
     .title{max-width:700px;margin:22px 0 0;font-size:44px;line-height:1.02;font-weight:900;letter-spacing:-.025em;white-space:nowrap}
-    .presented{margin-top:28px;color:#c8c2df;font-size:14px;letter-spacing:.06em}
-    .name{display:inline-block;max-width:100%;margin-top:10px;padding:0 12px 10px 0;border-bottom:2px solid #16d7a8;color:#18d7a4;font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-.04em;text-shadow:none}
-    .copy{margin-top:24px;max-width:720px;color:#d8d2eb;font-size:14px;line-height:1.65}
-    .course{margin-top:8px;color:#b9b1ff;font-size:22px;font-weight:900;line-height:1.2}
+    .presented{margin-top:28px;color:#B9B4AB;font-size:14px;letter-spacing:.06em}
+    .name{display:inline-block;max-width:100%;margin-top:10px;padding:0 12px 10px 0;border-bottom:2px solid #4FD8C4;color:#4FD8C4;font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-.04em;text-shadow:none}
+    .copy{margin-top:24px;max-width:720px;color:#E4DDD1;font-size:14px;line-height:1.65}
+    .course{margin-top:8px;color:#FF8A66;font-size:22px;font-weight:900;line-height:1.2}
     .metaGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;max-width:610px}
     .meta{padding-top:0}
     .signatureWrap{display:flex;align-items:flex-end;min-height:58px;border-bottom:1px solid rgba(255,255,255,.26);padding:0 0 7px}
     .signatureImg{display:block;width:174px;max-height:48px;object-fit:contain;object-position:left bottom;filter:invert(1) brightness(2.25) contrast(1.05);opacity:.96}
     .astraSignature{width:182px}
     .emmanuelSignature{width:168px}
-    .role{margin-top:6px;color:#ede9ff;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-    .role span{display:block;margin-top:4px;color:#9d96b5;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:none}
+    .role{margin-top:6px;color:#F2EDE5;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .role span{display:block;margin-top:4px;color:#8B8F96;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:none}
     .side{position:relative;padding-left:28px}
     .chevrons{position:absolute;inset:38px -90px auto auto;width:270px;height:270px;opacity:.75}
-    .chevrons:before,.chevrons:after{content:"";position:absolute;inset:0;border:13px solid #5f7cff;border-left:0;border-bottom:0;transform:rotate(45deg)}
-    .chevrons:after{inset:46px;border-color:#7c6cf6;opacity:.75}
-    .date{position:absolute;right:66px;bottom:44px;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(8,10,19,.46);backdrop-filter:blur(6px);text-align:right;color:#f7f4ff;font-size:13px;font-weight:900}
-    .date span{display:block;margin-top:5px;color:#b9b1ff;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .chevrons:before,.chevrons:after{content:"";position:absolute;inset:0;border:13px solid #FF4B1F;border-left:0;border-bottom:0;transform:rotate(45deg)}
+    .chevrons:after{inset:46px;border-color:#FF4B1F;opacity:.75}
+    .date{position:absolute;right:66px;bottom:44px;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(16,15,14,.46);backdrop-filter:blur(6px);text-align:right;color:#F2EDE5;font-size:13px;font-weight:900}
+    .date span{display:block;margin-top:5px;color:#FF8A66;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
     .gridFloor{position:absolute;left:80px;right:410px;bottom:46px;height:95px;opacity:.16;background:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px);background-size:42px 22px;transform:perspective(320px) rotateX(58deg);transform-origin:bottom}
     @page{size:A4 landscape;margin:0}
     @media print{
-      html,body{padding:0;background:#0a0712}
+      html,body{padding:0;background:#100F0E}
       .toolbar{display:none}
       .certificate{width:297mm;height:210mm;max-width:none;min-height:0;box-shadow:none}
       .content{min-height:210mm;padding:16mm 18mm;grid-template-columns:minmax(0,1fr) 60mm;gap:10mm}

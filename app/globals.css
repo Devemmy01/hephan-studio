@@ -404,7 +404,7 @@ html.light .btn-primary:hover {
 }
 
 .academy-scrollbar {
-  scrollbar-color: rgba(124, 108, 246, 0.42) transparent;
+  scrollbar-color: rgba(139, 143, 150, 0.45) transparent;
   scrollbar-width: thin;
 }
 
@@ -418,14 +418,14 @@ html.light .btn-primary:hover {
 }
 
 .academy-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(124, 108, 246, 0.42);
+  background-color: rgba(139, 143, 150, 0.45);
   background-clip: content-box;
   border: 2px solid transparent;
   border-radius: 999px;
 }
 
 .academy-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(124, 108, 246, 0.62);
+  background-color: rgba(255, 75, 31, 0.6);
 }
 
 /* Apply the thin, purple-tinted scrollbar to every scrollable element inside
@@ -434,13 +434,13 @@ html.light .btn-primary:hover {
    class added by hand. */
 .academy-dashboard-shell,
 .academy-auth-shell {
-  scrollbar-color: rgba(124, 108, 246, 0.42) transparent;
+  scrollbar-color: rgba(139, 143, 150, 0.45) transparent;
   scrollbar-width: thin;
 }
 
 .academy-dashboard-shell *,
 .academy-auth-shell * {
-  scrollbar-color: rgba(124, 108, 246, 0.42) transparent;
+  scrollbar-color: rgba(139, 143, 150, 0.45) transparent;
   scrollbar-width: thin;
 }
 
@@ -463,7 +463,7 @@ html.light .btn-primary:hover {
 .academy-auth-shell::-webkit-scrollbar-thumb,
 .academy-dashboard-shell *::-webkit-scrollbar-thumb,
 .academy-auth-shell *::-webkit-scrollbar-thumb {
-  background-color: rgba(124, 108, 246, 0.42);
+  background-color: rgba(139, 143, 150, 0.45);
   background-clip: content-box;
   border: 2px solid transparent;
   border-radius: 999px;
@@ -473,7 +473,7 @@ html.light .btn-primary:hover {
 .academy-auth-shell::-webkit-scrollbar-thumb:hover,
 .academy-dashboard-shell *::-webkit-scrollbar-thumb:hover,
 .academy-auth-shell *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(124, 108, 246, 0.62);
+  background-color: rgba(255, 75, 31, 0.6);
 }
 
 .input-field,
@@ -516,35 +516,35 @@ select.input-field option {
 
 .academy-auth-input::placeholder { color: rgba(255, 255, 255, 0.22); }
 .academy-auth-input:focus {
-  border-color: #8273f7;
+  border-color: var(--ember);
   background: rgba(0, 0, 0, 0.28);
-  box-shadow: 0 0 0 4px rgba(124, 108, 246, 0.11);
+  box-shadow: 0 0 0 4px rgba(255, 75, 31, 0.14);
 }
 
 .academy-auth-input:-webkit-autofill,
 .academy-auth-input:-webkit-autofill:hover,
 .academy-auth-input:-webkit-autofill:focus {
   -webkit-text-fill-color: #ffffff;
-  -webkit-box-shadow: 0 0 0 1000px #17171f inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--coal) inset;
   caret-color: #ffffff;
   transition: background-color 9999s ease-out;
 }
 
 html.light .academy-auth-shell {
-  background: #f4f0e9;
+  background: var(--paper);
   color: var(--text-primary);
 }
 
 html.light .academy-auth-card {
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 34px 110px rgba(50, 38, 76, 0.14);
+  box-shadow: 0 34px 110px rgba(16, 15, 14, 0.1);
 }
 
-html.light .academy-auth-segment { background: rgba(23, 19, 31, 0.055); }
+html.light .academy-auth-segment { background: rgba(16, 15, 14, 0.055); }
 html.light .academy-auth-tab-active {
-  color: #ffffff !important;
+  color: var(--ash) !important;
 }
-html.light .academy-auth-submit { color: #ffffff; }
+html.light .academy-auth-submit { color: var(--forge); }
 html.light .academy-auth-shell .text-white\/75,
 html.light .academy-auth-shell .text-white\/52,
 html.light .academy-auth-shell .text-white\/45,
@@ -570,21 +570,21 @@ html.light .academy-auth-shell .dark-visual .text-white\/25 {
   color: rgba(255, 255, 255, 0.55);
 }
 html.light .academy-auth-input {
-  border-color: rgba(23, 19, 31, 0.12);
-  background: rgba(23, 19, 31, 0.035);
-  color: #17131f;
+  border-color: var(--border);
+  background: #ffffff;
+  color: var(--forge);
 }
-html.light .academy-auth-input::placeholder { color: rgba(23, 19, 31, 0.35); }
+html.light .academy-auth-input::placeholder { color: rgba(16, 15, 14, 0.4); }
 html.light .academy-auth-input:focus {
-  border-color: #7565e8;
-  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--ember);
+  background: #ffffff;
 }
 html.light .academy-auth-input:-webkit-autofill,
 html.light .academy-auth-input:-webkit-autofill:hover,
 html.light .academy-auth-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #17131f;
-  -webkit-box-shadow: 0 0 0 1000px #f4f1ed inset;
-  caret-color: #17131f;
+  -webkit-text-fill-color: var(--forge);
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  caret-color: var(--forge);
 }
 
 html.light .dark-visual .btn-primary {
@@ -653,7 +653,7 @@ html.light .dark-visual .btn-primary:hover {
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 999px;
-  background: #7c6cf6;
+  background: var(--ember);
   animation: academy-typing-bounce 1.05s ease-in-out infinite;
 }
 
@@ -695,7 +695,7 @@ html.light .academy-dashboard-shell .text-white {
 }
 
 .academy-app-font {
-  font-family: "Manrope", "Aptos", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-instrument), system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -703,7 +703,8 @@ html.light .academy-dashboard-shell .text-white {
 .academy-app-font h2,
 .academy-app-font h3,
 .academy-app-font .font-black {
-  letter-spacing: 0;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 @keyframes academy-progress-sheen {

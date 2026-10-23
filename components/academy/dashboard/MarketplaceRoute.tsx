@@ -76,10 +76,10 @@ export function MarketplaceRoute() {
 
   return (
     <div className="min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
         <div className="relative">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">Marketplace</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">Marketplace</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Courses from creators</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-white/50">
             Pay once, keep access for life.
@@ -104,13 +104,13 @@ export function MarketplaceRoute() {
           <LoadingSpinner /> Loading the marketplace…
         </div>
       ) : courses.length === 0 ? (
-        <p className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-10 text-center text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-[#111219]">
+        <p className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-10 text-center text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-coal">
           No courses are published yet — check back soon.
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {courses.map((course) => (
-            <div key={course.slug} className="flex flex-col rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-[#111219]">
+            <div key={course.slug} className="flex flex-col rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-coal">
               <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">{course.level}</p>
               <h2 className="mt-1.5 font-semibold">{course.title}</h2>
               <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-neutral-500">{course.description}</p>
@@ -124,7 +124,7 @@ export function MarketplaceRoute() {
                 type="button"
                 disabled={buyingId === course._id}
                 onClick={() => void buyCourse(course._id)}
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-4 py-2.5 text-sm font-black text-white transition hover:bg-[#6b5bdd] disabled:opacity-50"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-ember px-4 py-2.5 text-sm font-black text-forge transition hover:bg-[#ff6a43] disabled:opacity-50"
               >
                 {buyingId === course._id && <LoadingSpinner />}
                 Buy now

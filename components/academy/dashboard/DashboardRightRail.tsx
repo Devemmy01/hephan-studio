@@ -30,7 +30,7 @@ export function DashboardRightRail({
     <aside
       className={`${routeClassName}-route-aside space-y-4 2xl:sticky 2xl:top-[100px] 2xl:self-start`}
     >
-      <section className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]">
+      <section className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -38,7 +38,7 @@ export function DashboardRightRail({
             </p>
             <h2 className="mt-1 font-semibold">{streak} {streak === 1 ? "day" : "days"} streak</h2>
           </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7c6cf6]/10 text-[#6c5ce7] dark:text-[#b9b1ff]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ember/10 text-accent-text">
             <ActivityIcon />
           </span>
         </div>
@@ -48,7 +48,7 @@ export function DashboardRightRail({
             return (
               <div key={day.key} className="text-center">
                 <div
-                  className={`h-11 rounded-lg transition ${active ? "bg-[#7c6cf6]" : "bg-black/[0.04] dark:bg-white/[0.05]"}`}
+                  className={`h-11 rounded-lg transition ${active ? "bg-ember" : "bg-black/[0.04] dark:bg-white/[0.05]"}`}
                 />
                 <p className="mt-1.5 text-[9px] font-semibold text-neutral-400">
                   {day.label}
@@ -69,7 +69,7 @@ export function DashboardRightRail({
       {showOverviewCards && (
         <section
           id="billing"
-          className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]"
+          className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal"
         >
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -91,25 +91,25 @@ export function DashboardRightRail({
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Link
               href="/academy/dashboard/rewards"
-              className="rounded-xl border border-black/[0.08] px-3 py-2.5 text-center text-xs font-bold text-neutral-600 transition hover:border-[#7c6cf6]/35 hover:text-[#6c5ce7] dark:border-white/10 dark:text-white/60 dark:hover:text-[#b9b1ff]"
+              className="rounded-xl border border-black/[0.08] px-3 py-2.5 text-center text-xs font-bold text-neutral-600 transition hover:border-ember/35 hover:text-accent-text dark:border-white/10 dark:text-white/60 dark:hover:text-ember"
             >
               Rewards
             </Link>
             <Link
               href="/academy/dashboard/billing"
-              className="rounded-xl bg-[#7c6cf6] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#6b5bdd]"
+              className="rounded-xl bg-ember px-3 py-2.5 text-center text-xs font-bold text-forge transition hover:bg-[#ff6a43]"
             >
               {isSubscribed ? "Manage plan" : "Subscribe"}
             </Link>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 border-t border-black/[0.07] pt-4 text-[10px] font-semibold text-neutral-400 dark:border-white/[0.07]">
-            <Link href="/terms" className="hover:text-[#6c5ce7]">
+            <Link href="/terms" className="hover:text-accent-text">
               Terms
             </Link>
-            <Link href="/privacy" className="hover:text-[#6c5ce7]">
+            <Link href="/privacy" className="hover:text-accent-text">
               Privacy
             </Link>
-            <Link href="/refund-policy" className="hover:text-[#6c5ce7]">
+            <Link href="/refund-policy" className="hover:text-accent-text">
               Refund policy
             </Link>
             <span>Payments by Flutterwave</span>

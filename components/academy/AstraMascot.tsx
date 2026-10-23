@@ -28,7 +28,7 @@ export default function AstraMascot({
       role="img"
       aria-label={label}
       className={clsx(
-        "relative block overflow-visible drop-shadow-[0_16px_34px_rgba(91,57,194,0.28)]",
+        "relative block overflow-visible drop-shadow-[0_16px_34px_rgba(255,75,31,0.28)]",
         className,
       )}
     >

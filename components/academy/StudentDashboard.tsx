@@ -1735,9 +1735,9 @@ export default function StudentDashboard() {
     : [];
 
   return (
-    <div className="academy-app-font academy-dashboard-shell min-h-screen bg-[#f2f1ed] text-[#18181b] dark:bg-[#08090c] dark:text-white">
+    <div className="academy-app-font academy-dashboard-shell min-h-screen bg-ash text-forge dark:bg-forge dark:text-white">
       <AstraCelebrationToast event={celebration} onDismiss={() => setCelebration(null)} />
-      <header className="z-40 border-b border-transparent bg-[#f2f1ed] dark:bg-[#08090c] lg:sticky lg:top-0 lg:border-black/[0.08] lg:bg-[#f8f7f4]/90 lg:backdrop-blur-2xl lg:dark:border-white/[0.08] lg:dark:bg-[#0b0c10]/90">
+      <header className="z-40 border-b border-transparent bg-ash dark:bg-forge lg:sticky lg:top-0 lg:border-black/[0.08] lg:bg-paper/90 lg:backdrop-blur-2xl lg:dark:border-white/[0.08] lg:dark:bg-forge/90">
         <div className="mx-auto hidden h-[72px] max-w-[1720px] items-center justify-between gap-4 px-4 sm:px-6 lg:flex lg:px-8">
           <div className="flex items-center gap-4">
             <AcademyHomeLink label="Open Hephan Academy in browser">
@@ -1775,7 +1775,7 @@ export default function StudentDashboard() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white/60 text-neutral-500 transition hover:border-[#7c6cf6]/40 hover:text-[#6c5ce7] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60 lg:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white/60 text-neutral-500 transition hover:border-ember/40 hover:text-accent-text dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60 lg:flex"
               aria-label="Toggle theme"
             >
               {isDark ? <SunIcon /> : <MoonIcon />}
@@ -1783,7 +1783,7 @@ export default function StudentDashboard() {
             <details className="group relative">
               <summary
                 aria-label="Open account menu"
-                className="relative z-[80] flex h-10 w-10 cursor-pointer list-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#9589ff] to-[#6757e4] text-xs font-bold text-white shadow-[0_8px_24px_rgba(124,108,246,0.3)] ring-2 ring-transparent transition hover:ring-[#7c6cf6]/25 [&::-webkit-details-marker]:hidden"
+                className="relative z-[80] flex h-10 w-10 cursor-pointer list-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-ember to-ember text-xs font-bold text-white shadow-[0_8px_24px_rgba(255,75,31,0.3)] ring-2 ring-transparent transition hover:ring-ember/25 [&::-webkit-details-marker]:hidden"
               >
                 {avatarUrl ? (
                   <Image
@@ -1797,9 +1797,9 @@ export default function StudentDashboard() {
                   initials || "ST"
                 )}
               </summary>
-              <div className="fixed right-4 top-20 z-[100] w-72 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white p-2 text-[#18181b] shadow-[0_24px_70px_rgba(23,19,31,0.22)] dark:border-white/10 dark:bg-[#111219] dark:text-white sm:right-6 lg:right-8">
+              <div className="fixed right-4 top-20 z-[100] w-72 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white p-2 text-forge shadow-[0_24px_70px_rgba(16,15,14,0.22)] dark:border-white/10 dark:bg-coal dark:text-white sm:right-6 lg:right-8">
                 <div className="flex items-center gap-3 border-b border-black/[0.06] p-3 dark:border-white/[0.08]">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#7c6cf6] text-xs font-bold text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ember text-xs font-bold text-forge">
                     {avatarUrl ? (
                       <Image
                         src={avatarUrl}
@@ -1881,7 +1881,7 @@ export default function StudentDashboard() {
               <details className="group relative">
                 <summary
                   aria-label="Open account menu"
-                  className="relative z-[80] flex size-14 cursor-pointer list-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#9589ff] to-[#6757e4] text-sm font-bold text-white shadow-[0_12px_30px_rgba(124,108,246,0.28)] ring-2 ring-[#21e0aa]/60 transition hover:ring-[#7c6cf6]/40 [&::-webkit-details-marker]:hidden"
+                  className="relative z-[80] flex size-14 cursor-pointer list-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-ember to-ember text-sm font-bold text-white shadow-[0_12px_30px_rgba(255,75,31,0.28)] ring-2 ring-signal/60 transition hover:ring-ember/40 [&::-webkit-details-marker]:hidden"
                 >
                   {avatarUrl ? (
                     <Image
@@ -1895,9 +1895,9 @@ export default function StudentDashboard() {
                     initials || "ST"
                   )}
                 </summary>
-                <div className="fixed right-4 top-24 z-[100] w-72 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white p-2 text-[#18181b] shadow-[0_24px_70px_rgba(23,19,31,0.22)] dark:border-white/10 dark:bg-[#111219] dark:text-white">
+                <div className="fixed right-4 top-24 z-[100] w-72 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white p-2 text-forge shadow-[0_24px_70px_rgba(16,15,14,0.22)] dark:border-white/10 dark:bg-coal dark:text-white">
                   <div className="flex items-center gap-3 border-b border-black/[0.06] p-3 dark:border-white/[0.08]">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#7c6cf6] text-xs font-bold text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ember text-xs font-bold text-forge">
                       {avatarUrl ? (
                         <Image
                           src={avatarUrl}
@@ -2048,7 +2048,7 @@ export default function StudentDashboard() {
                 <Link
                   key={label}
                   href={href}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${dashboardView === view ? "bg-[#7c6cf6]/10 text-[#6555db] dark:text-[#b9b1ff]" : "text-neutral-500 hover:bg-black/[0.04] hover:text-black dark:text-white/45 dark:hover:bg-white/[0.04] dark:hover:text-white"}`}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${dashboardView === view ? "bg-ember/10 text-accent-text" : "text-neutral-500 hover:bg-black/[0.04] hover:text-black dark:text-white/45 dark:hover:bg-white/[0.04] dark:hover:text-white"}`}
                 >
                   <DashboardIcon type={icon} />
                   {label}
@@ -2082,7 +2082,7 @@ export default function StudentDashboard() {
                       </p>
                       <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
                         <div
-                          className="h-full rounded-full bg-[#7c6cf6]"
+                          className="h-full rounded-full bg-ember"
                           style={{ width: `${enrollment.progressPercent}%` }}
                         />
                       </div>
@@ -2092,8 +2092,8 @@ export default function StudentDashboard() {
               </div>
             ) : null}
 
-            <div className="mt-8 rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/[0.07] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <div className="mt-8 rounded-2xl border border-ember/20 bg-ember/[0.07] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-text">
                 Diamonds
               </p>
               <p className="mt-2 text-sm font-semibold">
@@ -2138,14 +2138,14 @@ export default function StudentDashboard() {
           )}
 
           {showOverview && enrollments.length > 1 && (
-            <section className="mt-6 rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-6">
+            <section className="mt-6 rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-6">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
                   Your enrollments
                 </p>
                 <Link
                   href="/academy/dashboard/catalog"
-                  className="text-xs font-bold text-[#6c5ce7] hover:underline dark:text-[#b9b1ff]"
+                  className="text-xs font-bold text-accent-text hover:underline dark:text-ember"
                 >
                   Browse more
                 </Link>
@@ -2159,12 +2159,12 @@ export default function StudentDashboard() {
                       void selectCourse(enrollment.id);
                       router.push("/academy/dashboard/learning");
                     }}
-                    className={`rounded-2xl border p-4 text-left transition ${selected?.id === enrollment.id ? "border-[#7c6cf6]/45 bg-[#7c6cf6]/[0.08]" : "border-black/[0.07] bg-black/[0.015] hover:border-[#7c6cf6]/25 dark:border-white/[0.08] dark:bg-white/[0.025]"}`}
+                    className={`rounded-2xl border p-4 text-left transition ${selected?.id === enrollment.id ? "border-ember/45 bg-ember/[0.08]" : "border-black/[0.07] bg-black/[0.015] hover:border-ember/25 dark:border-white/[0.08] dark:bg-white/[0.025]"}`}
                   >
                     <p className="truncate text-sm font-bold">{enrollment.courseTitle}</p>
                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
                       <div
-                        className="h-full rounded-full bg-[#7c6cf6]"
+                        className="h-full rounded-full bg-ember"
                         style={{ width: `${enrollment.progressPercent}%` }}
                       />
                     </div>
@@ -2197,11 +2197,11 @@ export default function StudentDashboard() {
                 {(showLearning || showAssignments) && (
                   <section
                     id="learning"
-                    className="relative overflow-hidden rounded-[1.55rem] border border-black/[0.08] bg-white/75 p-4 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:rounded-[1.75rem] sm:p-7 -mt-10 md:-mt-3"
+                    className="relative overflow-hidden rounded-[1.55rem] border border-black/[0.08] bg-white/75 p-4 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:rounded-[1.75rem] sm:p-7 -mt-10 md:-mt-3"
                   >
                     <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">
                           Active learning path
                         </p>
                         <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">
@@ -2225,7 +2225,7 @@ export default function StudentDashboard() {
                             onClick={() =>
                               setCourseDescriptionExpanded((current) => !current)
                             }
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg py-1 text-xs font-bold text-[#6c5ce7] transition hover:text-[#5747d2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7c6cf6]/40 dark:text-[#b9b1ff] dark:hover:text-[#d3ceff]"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg py-1 text-xs font-bold text-accent-text transition hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/40 dark:text-ember dark:hover:text-ember"
                             aria-expanded={courseDescriptionExpanded}
                             aria-controls="active-course-description"
                           >
@@ -2249,7 +2249,7 @@ export default function StudentDashboard() {
                         {!selected && (
                           <Link
                             href="/academy/dashboard/catalog"
-                            className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(124,108,246,0.22)] transition hover:-translate-y-0.5 hover:bg-[#6b5bdd]"
+                            className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ember px-5 text-sm font-bold text-forge shadow-[0_12px_28px_rgba(255,75,31,0.22)] transition hover:-translate-y-0.5 hover:bg-[#ff6a43]"
                           >
                             Browse the catalog
                             <span aria-hidden="true">→</span>
@@ -2258,9 +2258,9 @@ export default function StudentDashboard() {
                       </div>
                       {enrollments.length ? (
                         <details className="group w-full lg:max-w-sm">
-                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[1.35rem] border border-black/[0.08] bg-black/[0.025] p-3 transition hover:border-[#7c6cf6]/35 hover:bg-[#7c6cf6]/[0.045] dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] [&::-webkit-details-marker]:hidden">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[1.35rem] border border-black/[0.08] bg-black/[0.025] p-3 transition hover:border-ember/35 hover:bg-ember/[0.045] dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] [&::-webkit-details-marker]:hidden">
                             <span className="min-w-0">
-                              <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                              <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-accent-text">
                                 Current path
                               </span>
                               <span className="mt-1 block truncate text-sm font-bold">
@@ -2289,7 +2289,7 @@ export default function StudentDashboard() {
                               </svg>
                             </span>
                           </summary>
-                          <div className="mt-2 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white/95 p-2 shadow-xl shadow-black/5 backdrop-blur dark:border-white/10 dark:bg-[#171821]/95 dark:shadow-black/20">
+                          <div className="mt-2 overflow-hidden rounded-[1.35rem] border border-black/[0.08] bg-white/95 p-2 shadow-xl shadow-black/5 backdrop-blur dark:border-white/10 dark:bg-coal/95 dark:shadow-black/20">
                             <div className="max-h-72 space-y-1 overflow-y-auto pr-1">
                               {enrollments.map((enrollment) => {
                                 const isActive = enrollment.id === selected?.id;
@@ -2305,7 +2305,7 @@ export default function StudentDashboard() {
                                     }}
                                     className={`w-full rounded-2xl border p-3 text-left transition ${
                                       isActive
-                                        ? "border-[#7c6cf6]/40 bg-[#7c6cf6]/[0.1]"
+                                        ? "border-ember/40 bg-ember/[0.1]"
                                         : "border-transparent hover:border-black/[0.08] hover:bg-black/[0.035] dark:hover:border-white/10 dark:hover:bg-white/[0.05]"
                                     }`}
                                   >
@@ -2320,13 +2320,13 @@ export default function StudentDashboard() {
                                             : `${enrollment.status}`}
                                         </span>
                                       </span>
-                                      <span className="shrink-0 rounded-full border border-black/[0.08] px-2 py-1 text-[10px] font-black text-[#6c5ce7] dark:border-white/10 dark:text-[#b9b1ff]">
+                                      <span className="shrink-0 rounded-full border border-black/[0.08] px-2 py-1 text-[10px] font-black text-accent-text dark:border-white/10 dark:text-ember">
                                         {enrollment.progressPercent}%
                                       </span>
                                     </span>
                                     <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
                                       <span
-                                        className="block h-full rounded-full bg-[#7c6cf6]"
+                                        className="block h-full rounded-full bg-ember"
                                         style={{
                                           width: `${enrollment.progressPercent}%`,
                                         }}
@@ -2363,13 +2363,13 @@ export default function StudentDashboard() {
                           <span className="text-neutral-500 dark:text-white/40">
                             Overall completion
                           </span>
-                          <span className="font-bold text-[#6c5ce7] dark:text-[#b9b1ff]">
+                          <span className="font-bold text-accent-text">
                             {selected.progressPercent}%
                           </span>
                         </div>
                         <div className="h-2.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
                           <div
-                            className="h-full rounded-full bg-[#7c6cf6] transition-all duration-500"
+                            className="h-full rounded-full bg-ember transition-all duration-500"
                             style={{ width: `${selected.progressPercent}%` }}
                           />
                         </div>
@@ -2601,7 +2601,7 @@ export default function StudentDashboard() {
           }}
         >
           <div
-            className="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-red-500/20 bg-[#111218] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[1.75rem] sm:p-6"
+            className="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-red-500/20 bg-coal p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[1.75rem] sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center gap-3">
@@ -2674,7 +2674,7 @@ export default function StudentDashboard() {
           aria-live="polite"
           aria-label="Deleting course"
         >
-          <div className="w-full max-w-xs overflow-hidden rounded-t-[1.75rem] border border-white/10 bg-[#111218] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[1.5rem] sm:p-6">
+          <div className="w-full max-w-xs overflow-hidden rounded-t-[1.75rem] border border-white/10 bg-coal p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[1.5rem] sm:p-6">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10 text-red-200">
               <LoadingSpinner />
             </div>

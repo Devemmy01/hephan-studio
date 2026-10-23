@@ -120,8 +120,8 @@ export function LearningRoute({
         id="active-module-work"
         className="scroll-mt-24 space-y-5 sm:scroll-mt-28"
       >
-        <div className="rounded-[1.75rem] border border-black/[0.08] bg-white/72 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+        <div className="rounded-[1.75rem] border border-black/[0.08] bg-white/72 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">
             Module {activeModule + 1}
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">
@@ -187,7 +187,7 @@ export function LearningRoute({
                     {latestAttempt.score}% · {latestAttempt.passed ? "Passed" : "Review ready"}
                   </span>
                   {quizResult && !quizResult.passed && (
-                    <button type="button" onClick={() => { onRestartQuiz(); setQuizQuestionIndex(0); }} className="rounded-full border border-[#7c6cf6]/25 px-3 py-1.5 text-xs font-bold text-[#6c5ce7] transition hover:bg-[#7c6cf6]/10 dark:text-[#b9b1ff]">Start fresh attempt</button>
+                    <button type="button" onClick={() => { onRestartQuiz(); setQuizQuestionIndex(0); }} className="rounded-full border border-ember/25 px-3 py-1.5 text-xs font-bold text-accent-text transition hover:bg-ember/10 dark:text-ember">Start fresh attempt</button>
                   )}
                 </div>
               )}
@@ -208,7 +208,7 @@ export function LearningRoute({
                       <span>{answeredQuestionCount} answered</span>
                     </div>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
-                      <span className="block h-full rounded-full bg-gradient-to-r from-[#7c6cf6] to-[#38bdf8] transition-all" style={{ width: `${(answeredQuestionCount / quizQuestions.length) * 100}%` }} />
+                      <span className="block h-full rounded-full bg-gradient-to-r from-ember to-molten transition-all" style={{ width: `${(answeredQuestionCount / quizQuestions.length) * 100}%` }} />
                     </div>
                   </div>
                   {typeof currentQuizQuestion !== "string" && currentQuizQuestion ? (
@@ -222,9 +222,9 @@ export function LearningRoute({
                           const isCorrect = Boolean(quizResult) && optionIndex === currentQuizQuestion.correctAnswerIndex;
                           const isWrongSelection = Boolean(quizResult) && isSelected && !isCorrect;
                           return (
-                            <label key={optionIndex} className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-medium leading-6 transition ${isCorrect ? "border-emerald-500/40 bg-emerald-500/10" : isWrongSelection ? "border-red-500/40 bg-red-500/10" : isSelected ? "border-[#7c6cf6]/50 bg-[#7c6cf6]/10" : "border-black/[0.08] bg-white/60 hover:border-[#7c6cf6]/25 dark:border-white/10 dark:bg-white/[0.025]"}`}>
-                              <input type="radio" className="accent-[#7c6cf6]" name={`q-${activeModule}-${quizQuestionIndex}`} checked={isSelected} onChange={() => onQuizAnswerChange(quizQuestionIndex, optionIndex)} />
-                              <span><strong className="mr-2 text-[#7c6cf6]">{String.fromCharCode(65 + optionIndex)}.</strong>{option}</span>
+                            <label key={optionIndex} className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-medium leading-6 transition ${isCorrect ? "border-emerald-500/40 bg-emerald-500/10" : isWrongSelection ? "border-red-500/40 bg-red-500/10" : isSelected ? "border-ember/50 bg-ember/10" : "border-black/[0.08] bg-white/60 hover:border-ember/25 dark:border-white/10 dark:bg-white/[0.025]"}`}>
+                              <input type="radio" className="accent-ember" name={`q-${activeModule}-${quizQuestionIndex}`} checked={isSelected} onChange={() => onQuizAnswerChange(quizQuestionIndex, optionIndex)} />
+                              <span><strong className="mr-2 text-accent-text">{String.fromCharCode(65 + optionIndex)}.</strong>{option}</span>
                               {isCorrect && <span className="ml-auto text-emerald-600">✓</span>}
                             </label>
                           );
@@ -238,9 +238,9 @@ export function LearningRoute({
                   <div className="flex items-center justify-between gap-3 border-t border-black/[0.07] p-4 dark:border-white/[0.07] sm:px-6">
                     <button type="button" onClick={() => setQuizQuestionIndex((index) => Math.max(0, index - 1))} disabled={quizQuestionIndex === 0} className="rounded-xl border border-black/[0.08] px-4 py-2.5 text-xs font-bold disabled:opacity-35 dark:border-white/10">Back</button>
                     {quizQuestionIndex < quizQuestions.length - 1 ? (
-                      <button type="button" onClick={() => setQuizQuestionIndex((index) => Math.min(quizQuestions.length - 1, index + 1))} disabled={quizAnswers[quizQuestionIndex] === undefined} className="rounded-xl bg-[#7c6cf6] px-5 py-2.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
+                      <button type="button" onClick={() => setQuizQuestionIndex((index) => Math.min(quizQuestions.length - 1, index + 1))} disabled={quizAnswers[quizQuestionIndex] === undefined} className="rounded-xl bg-ember px-5 py-2.5 text-xs font-bold text-forge disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
                     ) : (
-                      <button type="submit" disabled={pendingAction === `quiz-${activeModule}` || latestAttempt?.passed || Boolean(quizResult && !quizResult.passed) || answeredQuestionCount !== quizQuestions.length} className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white ${latestAttempt?.passed ? "bg-emerald-500" : "bg-[#7c6cf6] disabled:opacity-40"}`}>
+                      <button type="submit" disabled={pendingAction === `quiz-${activeModule}` || latestAttempt?.passed || Boolean(quizResult && !quizResult.passed) || answeredQuestionCount !== quizQuestions.length} className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-forge ${latestAttempt?.passed ? "bg-emerald-500" : "bg-ember disabled:opacity-40"}`}>
                         {pendingAction === `quiz-${activeModule}` && <LoadingSpinner />}
                         {latestAttempt?.passed ? "Completed" : pendingAction === `quiz-${activeModule}` ? "Grading…" : "Submit quiz"}
                       </button>
@@ -259,8 +259,8 @@ export function LearningRoute({
             description="Complete the assignment and mini project entirely in the Academy workspace. Submit its files, notes, and built-in preview or terminal evidence."
           >
             <form onSubmit={onSubmitAssignment} id="assignments">
-              <section className="mb-4 rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/[0.07] p-4">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6c5ce7] dark:text-[#b9b1ff]">
+              <section className="mb-4 rounded-2xl border border-ember/20 bg-ember/[0.07] p-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-accent-text">
                   Project brief
                 </p>
                 <div className="mt-3 flex flex-col gap-4">
@@ -338,7 +338,7 @@ export function LearningRoute({
                       onAssignmentDraftChange(event.target.value)
                     }
                     placeholder="Optional notes for the grader: what you built, key decisions, and anything to look for in the preview."
-                    className="mt-5 min-h-28 w-full rounded-2xl border border-black/[0.08] bg-transparent p-4 text-sm leading-6 outline-none focus:border-[#7c6cf6] dark:border-white/10"
+                    className="mt-5 min-h-28 w-full rounded-2xl border border-black/[0.08] bg-transparent p-4 text-sm leading-6 outline-none focus:border-ember dark:border-white/10"
                   />
                   <p className="mt-2 text-xs text-neutral-500 dark:text-white/40">
                     The code workspace is included in your submission
@@ -348,7 +348,7 @@ export function LearningRoute({
                   <button
                     type="submit"
                     disabled={pendingAction === `assignment-${activeModule}`}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-bold text-white disabled:opacity-60 sm:w-auto"
+                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-bold text-forge disabled:opacity-60 sm:w-auto"
                   >
                     {pendingAction === `assignment-${activeModule}` && (
                       <LoadingSpinner />
@@ -398,7 +398,7 @@ function FinalProjectSection({
   return (
     <section
       id="final-project"
-      className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7"
+      className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7"
     >
       <div className="flex items-center gap-4">
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600">
@@ -505,13 +505,13 @@ function FinalProjectSection({
           <textarea
             value={finalDraft}
             onChange={(event) => onFinalDraftChange(event.target.value)}
-            className="mt-5 min-h-36 w-full rounded-2xl border border-black/[0.08] bg-transparent p-4 text-sm leading-6 outline-none focus:border-[#7c6cf6] dark:border-white/10"
+            className="mt-5 min-h-36 w-full rounded-2xl border border-black/[0.08] bg-transparent p-4 text-sm leading-6 outline-none focus:border-ember dark:border-white/10"
             placeholder="Implementation notes: what you built, key decisions, completed requirements, and how to test it in the preview."
           />
           <button
             type="submit"
             disabled={pendingAction === "final-project"}
-            className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#7c6cf6] px-5 py-3 text-sm font-bold text-white disabled:opacity-60"
+            className="mt-3 inline-flex items-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-bold text-forge disabled:opacity-60"
           >
             {pendingAction === "final-project" && <LoadingSpinner />}
             {pendingAction === "final-project"
@@ -553,7 +553,7 @@ function RequirementPanel({
         <ul className="mt-2 space-y-2 text-sm leading-6 text-neutral-600 dark:text-white/55">
           {items.map((item, index) => (
             <li key={`${title}-${index}`} className="flex gap-2">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c6cf6]" />
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
               <span>{item}</span>
             </li>
           ))}
