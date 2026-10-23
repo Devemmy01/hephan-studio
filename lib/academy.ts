@@ -676,24 +676,43 @@ export const mentorshipAudience = [
   "Career switchers preparing for interviews and internships",
 ];
 
-export const academyTestimonials = [
+// What each track covers, level by level, and the final project learners
+// build at the end of it. Mirrors the course content in scripts/content.
+export const academyTracks: Array<{
+  language: AcademyLanguageId;
+  name: string;
+  summary: string;
+  levels: Array<{ level: string; project: string }>;
+}> = [
   {
-    name: "Ada M.",
-    role: "Frontend student",
-    quote:
-      "The path felt personal. I stopped jumping between tutorials and finally had weekly proof that I was improving.",
+    language: "python",
+    name: "Python",
+    summary: "Start from your first variable and finish building real programs with classes, files and decorators.",
+    levels: [
+      { level: "Fundamentals", project: "Personal expense tracker" },
+      { level: "Intermediate", project: "Contact book manager" },
+      { level: "Advanced", project: "Task scheduler" },
+    ],
   },
   {
-    name: "Daniel O.",
-    role: "Fullstack learner",
-    quote:
-      "The assignments and reviews made the difference. I built a project I could actually explain in interviews.",
+    language: "javascript",
+    name: "JavaScript",
+    summary: "From the basics of the language to classes, async code and the event loop.",
+    levels: [
+      { level: "Fundamentals", project: "Contact list manager" },
+      { level: "Intermediate", project: "Library inventory manager" },
+      { level: "Advanced", project: "Task scheduler and event emitter" },
+    ],
   },
   {
-    name: "Kemi A.",
-    role: "Academy student",
-    quote:
-      "The generated path gave me structure, feedback, and confidence. It felt practical from the first week.",
+    language: "typescript",
+    name: "TypeScript",
+    summary: "For people who know some JavaScript: types, generics and safe handling of real-world data.",
+    levels: [
+      { level: "Fundamentals", project: "Typed library catalog" },
+      { level: "Intermediate", project: "Order management system" },
+      { level: "Advanced", project: "Typed plugin and event system" },
+    ],
   },
 ];
 

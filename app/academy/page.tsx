@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import { LanguageLogo } from "@/components/academy/LanguageLogo";
 import AstraMascot from "@/components/academy/AstraMascot";
 import {
   ArrowIcon,
@@ -12,7 +13,7 @@ import {
   ACADEMY_TUTOR_NAME,
   academyFaqs,
   academySubscriptionPlan,
-  academyTestimonials,
+  academyTracks,
   DIAMONDS_TO_UNLOCK_CERTIFICATE,
   howAcademyWorks,
   learningPathModules,
@@ -501,31 +502,40 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
         <div className="mx-auto max-w-[1400px]">
           <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="label-sm">Student perspective</p>
+              <p className="label-sm">Pick a track</p>
               <h2 className="mt-4 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
-                What momentum feels like.
+                Three languages. Three levels each.
               </h2>
             </div>
             <p className="max-w-md text-[var(--text-secondary)]">
-              Less guessing. More building, feedback, and visible proof that you
-              are getting better.
+              Every level ends with a project you build yourself, inside the
+              Academy workspace. C++ and Java are on the way.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {academyTestimonials.map((item, index) => (
-              <Reveal key={item.name} delay={index * 60} variant="scale">
-                <figure className="h-full rounded-[1.75rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-7">
-                  <div className="text-3xl text-accent-text">“</div>
-                  <blockquote className="mt-5 text-lg leading-8">
-                    {item.quote}
-                  </blockquote>
-                  <figcaption className="mt-8 border-t border-[var(--border-primary)] pt-5">
-                    <p className="font-semibold">{item.name}</p>
-                    <p className="mt-1 text-sm text-[var(--text-tertiary)]">
-                      {item.role}
-                    </p>
-                  </figcaption>
-                </figure>
+            {academyTracks.map((track, index) => (
+              <Reveal key={track.language} delay={index * 60} variant="scale">
+                <article className="flex h-full flex-col rounded-[1.75rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-7">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-2">
+                      <LanguageLogo language={track.language} className="h-6 w-6" />
+                    </span>
+                    <h3 className="text-2xl font-semibold">{track.name}</h3>
+                  </div>
+                  <p className="mt-5 leading-7 text-[var(--text-secondary)]">{track.summary}</p>
+                  <ol className="mt-7 flex-1 border-t border-[var(--border-primary)]">
+                    {track.levels.map((item) => (
+                      <li
+                        key={item.level}
+                        className="flex items-baseline justify-between gap-4 border-b border-[var(--border-primary)] py-3.5"
+                      >
+                        <span className="font-mono text-label uppercase text-[var(--text-tertiary)]">{item.level}</span>
+                        <span className="text-right text-sm font-medium">{item.project}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-5 text-xs text-[var(--text-tertiary)]">Final project at each level</p>
+                </article>
               </Reveal>
             ))}
           </div>
