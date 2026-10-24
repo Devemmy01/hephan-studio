@@ -50,10 +50,17 @@ const nextConfig: NextConfig = {
         return [raw];
       }
     })();
+    // Firebase Auth's signInWithPopup (Academy "Continue with Google") hands
+    // the result back through a hidden iframe served from the auth domain,
+    // e.g. https://<project>.firebaseapp.com/__/auth/iframe. Blocking it lets
+    // the Google popup open but sign-in never completes.
+    const firebaseAuthOrigin = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+      ? `https://${process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`
+      : undefined;
     // frame-src: what THIS site's pages are allowed to embed as an iframe.
-    // Only 'self' plus the dedicated ads subdomain, if configured — nothing
-    // else on the site ever needs to frame third-party content.
-    const frameSrc = ["'self'", adsOrigin].filter(Boolean).join(" ");
+    // Only 'self', the dedicated ads subdomain (if configured) and the
+    // Firebase auth domain — nothing else on the site frames third-party content.
+    const frameSrc = ["'self'", adsOrigin, firebaseAuthOrigin].filter(Boolean).join(" ");
 
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
