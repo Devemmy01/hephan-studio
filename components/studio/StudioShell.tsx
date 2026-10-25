@@ -22,6 +22,8 @@ export default function StudioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
+  // Courses and Earnings only mean something once the creator is approved.
+  const [approved, setApproved] = useState(false);
 
   useEffect(
     () =>
@@ -32,13 +34,34 @@ export default function StudioShell({ children }: { children: ReactNode }) {
     [auth],
   );
 
+  useEffect(() => {
+    if (!user) {
+      setApproved(false);
+      return;
+    }
+    let active = true;
+    void (async () => {
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch("/api/marketplace/creator/profile", { headers: { Authorization: `Bearer ${token}` } });
+        const payload = await response.json();
+        if (active) setApproved(response.ok && payload.creatorProfile?.status === "approved");
+      } catch {
+        if (active) setApproved(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
   async function handleSignOut() {
     await fetch("/api/academy/session", { method: "DELETE" }).catch(() => undefined);
     await signOut(auth);
   }
 
   return (
-    <div className="min-h-[100dvh] bg-bg text-fg">
+    <div className="flex min-h-[100dvh] flex-col bg-bg text-fg">
       <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 md:px-8">
           <div className="flex items-center gap-3">
@@ -48,7 +71,7 @@ export default function StudioShell({ children }: { children: ReactNode }) {
             <span className="eyebrow border-l border-border pl-3">Creator Studio</span>
           </div>
           <div className="flex items-center gap-2">
-            {user && (
+            {approved && (
               <nav aria-label="Studio" className="hidden items-center gap-1 sm:flex">
                 {navItems.map((item) => {
                   const active = pathname === item.href;
@@ -71,7 +94,7 @@ export default function StudioShell({ children }: { children: ReactNode }) {
             <AcademyThemeToggle />
           </div>
         </div>
-        {user && (
+        {approved && (
           <nav aria-label="Studio" className="flex gap-1 border-t border-border px-4 py-2 sm:hidden">
             {navItems.map((item) => (
               <Link
@@ -90,7 +113,7 @@ export default function StudioShell({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-8 md:px-8 md:py-12">
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 md:px-8 md:py-12">
         {!ready ? (
           <div className="flex items-center gap-3 py-24 text-body-sm text-muted">
             <LoadingSpinner /> Opening your studio…
@@ -103,18 +126,21 @@ export default function StudioShell({ children }: { children: ReactNode }) {
       </main>
 
       {user && (
-        <footer className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-6 text-body-sm text-muted md:px-8">
-          <span>
-            Signed in as <span className="text-fg">{user.email}</span>
-          </span>
-          <span className="flex gap-4">
-            <Link href="/academy/dashboard" className="hover:text-fg">
-              Back to learning
-            </Link>
-            <button type="button" onClick={handleSignOut} className="hover:text-fg">
-              Sign out
-            </button>
-          </span>
+        <footer className="mx-auto w-full max-w-[1200px] px-4 text-body-sm text-muted md:px-8">
+          {/* The rule sits inside the padding so it lines up with the content above. */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-6">
+            <span className="min-w-0 truncate">
+              Signed in as <span className="text-fg">{user.email}</span>
+            </span>
+            <span className="flex gap-4">
+              <Link href="/academy/dashboard" className="hover:text-fg">
+                Back to learning
+              </Link>
+              <button type="button" onClick={handleSignOut} className="hover:text-fg">
+                Sign out
+              </button>
+            </span>
+          </div>
         </footer>
       )}
     </div>
