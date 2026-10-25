@@ -301,23 +301,21 @@ export default async function JournalPostPage({ params }: PageProps) {
 
       {/* Related */}
       {finalRelated.length > 0 && (
-        <SectionWrapper background="default" size="sm">
-          <div className="container-mid">
-            <h2 className="label-sm mb-6">Continue reading</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {finalRelated.map((related: IPost, i: number) => (
-                <BlogCard
-                  key={related._id.toString()}
-                  title={related.title}
-                  slug={related.slug}
-                  excerpt={related.excerpt}
-                  tags={related.tags}
-                  readingTime={related.readingTime}
-                  createdAt={related.createdAt || Date.now()}
-                  index={i}
-                />
-              ))}
-            </div>
+        <SectionWrapper background="default" size="sm" container="mid">
+          <h2 className="label-sm mb-6">Continue reading</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {finalRelated.map((related: IPost, i: number) => (
+              <BlogCard
+                key={related._id.toString()}
+                title={related.title}
+                slug={related.slug}
+                excerpt={related.excerpt}
+                tags={related.tags}
+                readingTime={related.readingTime}
+                createdAt={related.createdAt || Date.now()}
+                index={i}
+              />
+            ))}
           </div>
         </SectionWrapper>
       )}

@@ -160,15 +160,15 @@ html.light body [class~="hover:bg-[#897af8]"]:hover {
   }
 
   .container-narrow {
-    @apply max-w-4xl mx-auto px-6 md:px-12 lg:px-20;
+    @apply max-w-4xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20;
   }
 
   .container-wide {
-    @apply max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20;
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20;
   }
 
   .container-mid {
-    @apply max-w-6xl mx-auto px-6 md:px-12 lg:px-20;
+    @apply max-w-6xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20;
   }
 
   /* ─── Premium Fluid Typography ─── */

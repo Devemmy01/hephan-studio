@@ -16,7 +16,7 @@ interface BlogCardProps {
 function formatDate(date: string | Date): string {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
-    month: "long",
+    month: "short",
     day: "numeric",
   });
 }
@@ -34,15 +34,22 @@ export default function BlogCard({
     <Link
       href={`/journal/${slug}`}
       className={clsx(
-        "group flex h-full flex-col gap-5 overflow-hidden rounded-card border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-fg/30 sm:p-7",
-        variant === "featured" && "min-h-[340px] justify-end md:p-10"
+        "group flex h-full flex-col gap-4 overflow-hidden rounded-card border border-border bg-surface p-5 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-fg/30 sm:gap-5 sm:p-7",
+        variant === "featured" && "min-h-[300px] justify-end sm:min-h-[340px] md:p-10"
       )}
     >
       {/* Tags */}
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="rounded-full border border-border px-2.5 py-1 font-mono text-[11px] uppercase leading-none tracking-label text-muted">
+          {/* Two tags on phones, three from sm up; a long tag truncates instead of wrapping. */}
+          {tags.slice(0, 3).map((tag, i) => (
+            <span
+              key={tag}
+              className={clsx(
+                "max-w-full truncate rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-label text-muted sm:text-[11px]",
+                i === 2 && "hidden sm:inline-block"
+              )}
+            >
               {tag}
             </span>
           ))}
@@ -65,7 +72,7 @@ export default function BlogCard({
       </p>
 
       {/* Meta */}
-      <div className="flex items-center gap-3 border-t border-border pt-4 font-mono text-label uppercase text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 whitespace-nowrap border-t border-border pt-4 font-mono text-label uppercase text-muted">
         <time dateTime={new Date(createdAt).toISOString()}>
           {formatDate(createdAt)}
         </time>
