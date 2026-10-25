@@ -109,6 +109,15 @@
     background-color: var(--scrollbar-thumb-hover);
   }
 
+  /* Scroll areas inside dialogs: still scroll, but without a bar on the rounded edge. */
+  .scroll-quiet {
+    scrollbar-width: none;
+  }
+
+  .scroll-quiet::-webkit-scrollbar {
+    display: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
