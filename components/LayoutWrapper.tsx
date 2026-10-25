@@ -15,7 +15,8 @@ export default function LayoutWrapper({
   const isAcademyStandalone =
     pathname?.startsWith("/academy/dashboard") ||
     pathname?.startsWith("/academy/sign-in") ||
-    pathname?.startsWith("/academy/payment");
+    pathname?.startsWith("/academy/payment") ||
+    pathname?.startsWith("/studio");
 
   if (isAdmin || isAcademyStandalone) {
     return <>{children}</>;

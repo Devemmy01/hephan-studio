@@ -105,6 +105,8 @@ const nextConfig: NextConfig = {
       { source: "/ad-frame/:path*", headers: adFrameHeaders },
       { source: "/admin/:path*", headers: privateRouteHeaders },
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },
+      { source: "/studio/:path*", headers: privateRouteHeaders },
+      { source: "/studio", headers: privateRouteHeaders },
       { source: "/academy/sign-in", headers: privateRouteHeaders },
       { source: "/academy/payment/:path*", headers: privateRouteHeaders },
     ];

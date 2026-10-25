@@ -132,7 +132,7 @@ export function CreatorCoursesRoute() {
           </div>
           <div className="flex shrink-0 gap-2">
             <Link
-              href="/academy/dashboard/creator-earnings"
+              href="/studio/earnings"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] px-5 py-3 text-sm font-semibold text-neutral-600 transition hover:border-ember/40 dark:border-white/10 dark:text-white/65"
             >
               View earnings
@@ -178,7 +178,7 @@ export function CreatorCoursesRoute() {
             <p className="mt-1 text-xs text-neutral-500">
               {profile?.payoutStatus === "active"
                 ? "Earnings settle to your bank on Paystack's normal schedule."
-                : "Set up after your first course is approved."}
+                : "Set up when your creator account is approved."}
             </p>
           </div>
         </section>

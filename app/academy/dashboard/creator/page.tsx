@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import StudentDashboard from "@/components/academy/StudentDashboard";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Creator Studio | Hephan Academy" };
-export const dynamic = "force-dynamic";
-
-export default function AcademyCreatorPage() {
-  return <StudentDashboard />;
+// Creator tools moved to Creator Studio.
+export default function MovedToStudio() {
+  redirect("/studio");
 }

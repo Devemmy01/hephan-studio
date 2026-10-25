@@ -30,7 +30,10 @@ function getAuthErrorMessage(error: unknown) {
   return messages[error.code] ?? "Authentication failed. Please try again.";
 }
 
-export default function AcademyAuthForm() {
+export default function AcademyAuthForm({
+  redirectTo = "/academy/dashboard",
+  context = "academy",
+}: { redirectTo?: string; context?: "academy" | "studio" } = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const referralCode = searchParams.get("ref") ?? "";
@@ -67,7 +70,7 @@ export default function AcademyAuthForm() {
 
   async function finishAuth(idToken: string) {
     await createSession(idToken);
-    router.push("/academy/dashboard");
+    router.push(redirectTo);
   }
 
   async function handleGoogleSignIn() {
@@ -151,7 +154,7 @@ export default function AcademyAuthForm() {
           {message && <p className="rounded-2xl border border-red-500/20 bg-red-500/[0.08] px-4 py-3 text-sm leading-5 text-red-700 dark:text-red-200">{message}</p>}
 
           <button type="submit" disabled={status === "loading"} className="academy-auth-submit group relative mt-2 flex w-full items-center justify-center overflow-hidden rounded-2xl bg-ember px-6 py-4 text-sm font-bold text-forge shadow-[0_16px_36px_rgba(255,75,31,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_44px_rgba(255,75,31,0.38)] disabled:cursor-not-allowed disabled:opacity-60">
-            <span className="relative z-10">{status === "loading" ? "Preparing your workspace…" : mode === "signup" ? "Create student account" : "Open my dashboard"}</span>
+            <span className="relative z-10">{status === "loading" ? "Preparing your workspace…" : mode === "signup" ? (context === "studio" ? "Create account" : "Create student account") : context === "studio" ? "Open Creator Studio" : "Open my dashboard"}</span>
             {status !== "loading" && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="relative z-10 ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
           </button>
         </form>

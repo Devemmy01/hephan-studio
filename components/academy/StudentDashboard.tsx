@@ -36,8 +36,6 @@ import {
   CatalogRoute,
   CelebrationModal,
   CertificateRoute,
-  CreatorCoursesRoute,
-  CreatorEarningsRoute,
   DashboardAuthScreen,
   DashboardIcon,
   DashboardLoading,
@@ -400,8 +398,6 @@ export default function StudentDashboard() {
   const showBilling = dashboardView === "billing";
   const showMarketplace = dashboardView === "marketplace";
   const showPurchases = dashboardView === "purchases";
-  const showCreator = dashboardView === "creator";
-  const showCreatorEarnings = dashboardView === "creator-earnings";
   const notificationStorageKey =
     user?.uid || dashboard?.student.email
       ? `lumyn_academy_notifications_read_${user?.uid ?? dashboard?.student.email}`
@@ -1643,9 +1639,7 @@ export default function StudentDashboard() {
     !showCatalog &&
     !showRewards &&
     !showMarketplace &&
-    !showPurchases &&
-    !showCreator &&
-    !showCreatorEarnings;
+    !showPurchases;
   const latestAttempt = selected?.quizAttempts
     .filter((attempt) => attempt.moduleIndex === activeModule)
     .at(-1);
@@ -2042,8 +2036,6 @@ export default function StudentDashboard() {
                 ["Billing", "/academy/dashboard/billing", "card", "billing"],
                 ["Marketplace", "/academy/dashboard/marketplace", "store", "marketplace"],
                 ["My purchases", "/academy/dashboard/purchases", "book", "purchases"],
-                ["Creator studio", "/academy/dashboard/creator", "briefcase", "creator"],
-                ["Earnings", "/academy/dashboard/creator-earnings", "wallet", "creator-earnings"],
               ].map(([label, href, icon, view]) => (
                 <Link
                   key={label}
@@ -2055,6 +2047,15 @@ export default function StudentDashboard() {
                 </Link>
               ))}
             </nav>
+
+            <Link
+              href="/studio"
+              className="mt-3 flex items-center gap-3 rounded-xl border border-dashed border-black/[0.12] px-3 py-3 text-sm font-medium text-neutral-500 transition hover:border-ember/40 hover:text-black dark:border-white/[0.12] dark:text-white/45 dark:hover:text-white"
+            >
+              <DashboardIcon type="briefcase" />
+              Teach on Hephan
+              <span aria-hidden="true" className="ml-auto text-xs">↗</span>
+            </Link>
 
             {enrollments.length ? (
               <div className="mt-8 border-t border-black/[0.08] pt-6 dark:border-white/[0.08]">
@@ -2521,9 +2522,6 @@ export default function StudentDashboard() {
 
             {showPurchases && <MyPurchasesRoute />}
 
-            {showCreator && <CreatorCoursesRoute />}
-
-            {showCreatorEarnings && <CreatorEarningsRoute />}
 
             {showRouteAside && (
               <DashboardRightRail

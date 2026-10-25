@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { getFirebaseAuth } from "@/lib/firebase/client";
+import { CREATOR_APPROVAL_MESSAGE } from "@/lib/creator";
 
 type CallbackState = {
   detail: string;
@@ -16,6 +17,7 @@ export default function MarketplacePaymentCallback() {
   const auth = useMemo(() => getFirebaseAuth(), []);
   const params = useSearchParams();
   const router = useRouter();
+  const [listingFee, setListingFee] = useState(false);
   const [state, setState] = useState<CallbackState>({
     detail: "Please keep this page open for a moment.",
     message: "Confirming your payment",
@@ -52,20 +54,26 @@ export default function MarketplacePaymentCallback() {
         if (!isMounted) return;
 
         const isListingFee = payload.kind === "listing_fee";
-        const successText = isListingFee
-          ? "Your creator listing fee is paid — submit your course for review whenever it's ready."
-          : "This course is now yours to keep.";
-        const redirectTo = isListingFee ? "/academy/dashboard/creator" : "/academy/dashboard/purchases";
+        if (isListingFee) {
+          // Creators read the approval message here, so don't redirect them away from it.
+          setListingFee(true);
+          setState({
+            detail: CREATOR_APPROVAL_MESSAGE,
+            message: "Thank you for your payment",
+            status: "success",
+          });
+          return;
+        }
 
         setState({
           detail: payload.alreadyProcessed
             ? "This payment had already been processed. Redirecting you back."
-            : `${successText} Redirecting you back.`,
+            : "This course is now yours to keep. Redirecting you back.",
           message: "Payment confirmed",
           status: "success",
         });
         redirectTimer = window.setTimeout(() => {
-          router.replace(redirectTo);
+          router.replace("/academy/dashboard/purchases");
         }, 1600);
       } catch (reason) {
         if (!isMounted) return;
@@ -104,7 +112,12 @@ export default function MarketplacePaymentCallback() {
             <Link href="/academy/dashboard/marketplace" className="btn-primary flex-1">Browse marketplace</Link>
           </div>
         )}
-        {isSuccess && <Link href="/academy/dashboard" className="btn-primary mt-7">Go to dashboard</Link>}
+        {isSuccess &&
+          (listingFee ? (
+            <Link href="/studio" className="btn-primary mt-7">Go to Creator Studio</Link>
+          ) : (
+            <Link href="/academy/dashboard" className="btn-primary mt-7">Go to dashboard</Link>
+          ))}
       </div>
     </main>
   );
