@@ -502,7 +502,9 @@ async function requestSubmissionEvaluation(input: {
   return complete(
     {
       temperature: 0.1,
-      max_tokens: 650,
+      // Gemini counts thinking against this limit, and grading thinks for
+      // ~600 tokens before writing the ~150-token JSON verdict.
+      max_tokens: 2400,
       response_format: { type: "json_schema", json_schema: submissionEvaluationSchema },
       messages: [
         {
@@ -517,6 +519,10 @@ async function requestSubmissionEvaluation(input: {
       ],
     },
     {
+      thinkingLevel: "low",
+      // A learner is waiting on this one-off grade, so ride out Gemini's
+      // short high-demand spikes a little longer than other requests.
+      transientRetries: Math.max(transientRetryLimit(), 4),
       lengthErrorMessage:
         "The assessment response was too large to finish. Please submit a shorter explanation or fewer code details and try again.",
     },
