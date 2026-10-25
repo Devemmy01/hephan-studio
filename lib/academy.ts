@@ -718,6 +718,11 @@ export const academyTracks: Array<{
 
 export const academyFaqs = [
   {
+    question: "Can I sell my own course on Hephan Academy?",
+    answer:
+      "Yes. Apply in Creator Studio with your ID and payout details and pay a one-time listing fee, which is refunded if we can't approve you. Once approved, usually within 24 hours, you can upload video courses. We review each course before it goes on the marketplace, and you earn from every sale.",
+  },
+  {
     question: "Is Hephan Academy beginner-friendly?",
     answer:
       "Yes. Every course has a beginner, intermediate, and advanced track, so you can start from fundamentals or move faster if you already have experience.",

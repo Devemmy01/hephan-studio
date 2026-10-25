@@ -20,6 +20,7 @@ import {
   REFERRALS_PER_DIAMOND,
 } from "@/lib/academy";
 import { certificatePriceCents } from "@/lib/flutterwave";
+import { listingFeeCents, marketplaceCurrency, platformSharePercent } from "@/lib/paystack";
 import {
   buildMetadata,
   buildProductJsonLd,
@@ -155,6 +156,14 @@ function buildAcademyStartHref(referralCode?: string) {
   return `/academy/dashboard?${params.toString()}`;
 }
 
+function formatCurrency(cents: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en-GB", { style: "currency", currency, maximumFractionDigits: 0 }).format(cents / 100);
+  } catch {
+    return `${currency} ${(cents / 100).toFixed(0)}`;
+  }
+}
+
 export default async function AcademyPage({ searchParams }: AcademyPageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : {};
   const referralCode =
@@ -162,6 +171,9 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       ? resolvedSearchParams.ref.trim()
       : "";
   const academyStartHref = buildAcademyStartHref(referralCode);
+  const creatorSharePercent = platformSharePercent();
+  const listingFee = listingFeeCents();
+  const creatorListingFee = listingFee > 0 ? formatCurrency(listingFee, marketplaceCurrency()) : null;
 
   return (
     <div className="academy-app-font -mt-24 overflow-hidden bg-[var(--bg-primary)] pt-24 text-[var(--text-primary)] md:-mt-28 md:pt-28">
@@ -195,7 +207,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--text-secondary)] md:text-xl">
                 Structured, gamified courses across languages and levels.
-                Every lesson, project, and quiz is free, with {ACADEMY_TUTOR_NAME}
+                Every lesson, project, and quiz is free, with {ACADEMY_TUTOR_NAME}{" "}
                 support and visible progress along the way.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -222,6 +234,12 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   </span>
                 ))}
               </div>
+              <p className="mt-6 text-sm text-[var(--text-secondary)]">
+                Want to teach instead?{" "}
+                <Link href="#teach" className="font-medium text-accent-text underline underline-offset-4">
+                  Sell your course on Hephan
+                </Link>
+              </p>
             </Reveal>
           </div>
 
@@ -539,6 +557,55 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="teach" aria-labelledby="teach-title" className="px-6 py-24 md:px-12 md:py-32">
+        <div className="mx-auto max-w-[1200px]">
+          <Reveal>
+            <div className="grid gap-10 rounded-[2rem] border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-7 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <div>
+                <p className="label-sm">Creator Studio</p>
+                <h2 id="teach-title" className="mt-4 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
+                  Teach on Hephan.
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--text-secondary)]">
+                  Know something worth teaching? Build a video course in Creator Studio and sell it on the
+                  Academy marketplace. You keep {100 - creatorSharePercent}% of every sale, paid straight to
+                  your bank.
+                </p>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/studio" className="btn-primary gap-2">
+                    Open Creator Studio
+                    <ArrowIcon />
+                  </Link>
+                </div>
+                <p className="mt-5 text-sm text-[var(--text-tertiary)]">
+                  Use your existing Hephan account, or create one in a minute.
+                </p>
+              </div>
+              <ol className="space-y-5 border-t border-[var(--border-primary)] pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+                {[
+                  ["01", "Apply", "Your legal name, a government ID and the bank account for payouts."],
+                  [
+                    "02",
+                    "Pay the listing fee",
+                    `${creatorListingFee ? `${creatorListingFee}, once.` : "A small one-time fee."} Refunded in full if we can't approve you.`,
+                  ],
+                  ["03", "Get approved", "We review every creator by hand, within 24 hours."],
+                  ["04", "Publish and earn", "Each course is reviewed before it goes on the marketplace. Then you earn from every sale."],
+                ].map(([number, title, body]) => (
+                  <li key={number} className="flex gap-5">
+                    <span className="pt-1 font-mono text-label text-accent-text">{number}</span>
+                    <span>
+                      <span className="block text-lg font-semibold">{title}</span>
+                      <span className="mt-1 block leading-7 text-[var(--text-secondary)]">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
         </div>
       </section>
 

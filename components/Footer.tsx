@@ -16,6 +16,7 @@ const footerLinks = [
     links: [
       { label: "Work", href: "/work" },
       { label: "Academy", href: "/academy" },
+      { label: "Creator Studio", href: "/studio" },
       { label: "MindFuel", href: "/mindfuel" },
     ],
   },
