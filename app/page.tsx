@@ -157,7 +157,7 @@ export default async function HomePage() {
               standard, from the first line of code to the last screw.
             </p>
             <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/contact" size="lg">
+              <ButtonLink href="/contact" size="lg" data-forge-pulse>
                 Start a project
                 <ArrowIcon />
               </ButtonLink>

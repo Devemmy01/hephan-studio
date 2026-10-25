@@ -100,8 +100,20 @@ const nextConfig: NextConfig = {
       },
     ];
 
+    // The homepage's Forge Core can be steered by hand through the camera
+    // (opt-in, processed on-device), so only "/" lets this site ask for it.
+    const homeHeaders = [
+      {
+        key: "Permissions-Policy",
+        value:
+          "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
+      },
+    ];
+
     return [
       { source: "/((?!ad-frame).*)", headers: securityHeaders },
+      // Listed after the site-wide headers so its Permissions-Policy wins on "/".
+      { source: "/", headers: homeHeaders },
       { source: "/ad-frame/:path*", headers: adFrameHeaders },
       { source: "/admin/:path*", headers: privateRouteHeaders },
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },
