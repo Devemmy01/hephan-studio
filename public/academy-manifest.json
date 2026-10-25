@@ -1,6 +1,6 @@
 {
   "name": "Hephan Academy",
-  "short_name": "Academy",
+  "short_name": "Hephan Academy",
   "id": "/academy/dashboard",
   "lang": "en",
   "dir": "ltr",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait-primary",
-  "background_color": "#f4f7f2",
-  "theme_color": "#23352a",
+  "background_color": "#1A1816",
+  "theme_color": "#1A1816",
   "categories": ["education", "productivity"],
   "icons": [
     {

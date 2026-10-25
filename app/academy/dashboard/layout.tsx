@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Student Dashboard",
+  // Page titles below already end in "| Hephan Academy"; don't add the site's "| Hephan" too.
+  title: { default: "Hephan Academy", template: "%s" },
+  applicationName: "Hephan Academy",
   manifest: "/academy-manifest.json",
   icons: {
     icon: [

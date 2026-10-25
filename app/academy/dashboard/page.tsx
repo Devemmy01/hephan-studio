@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import StudentDashboard from "@/components/academy/StudentDashboard";
 
 export const metadata: Metadata = {
-  title: "Student Dashboard",
+  title: { absolute: "Dashboard | Hephan Academy" },
   description:
     "Hephan Academy student dashboard for enrolled courses, assignments, quizzes, progress, certificates, XP, and diamonds.",
 };
