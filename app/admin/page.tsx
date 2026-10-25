@@ -1,223 +1,242 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DailyBars, RevenueBars, formatMoney } from "@/components/admin/AdminCharts";
+import { getActivityFeed, getAdminAnalytics, type AdminAnalytics } from "@/lib/admin-analytics";
 import dbConnect from "@/lib/mongodb";
-import AcademyEnrollment from "@/models/AcademyEnrollment";
-import AcademyStudent from "@/models/AcademyStudent";
 import Contact from "@/models/Contact";
 import Post from "@/models/Post";
-import Subscriber from "@/models/Subscriber";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Admin",
+  title: "Overview | Admin",
 };
 
-type RecentInquiry = {
-  _id: { toString(): string };
-  name?: string;
-  email?: string;
-  message?: string;
-  createdAt?: Date;
-};
+type RecentInquiry = { _id: { toString(): string }; name?: string; email?: string; message?: string; createdAt?: Date };
+type RecentPost = { _id: { toString(): string }; title?: string; published?: boolean; createdAt?: Date };
 
-type RecentPost = {
-  _id: { toString(): string };
-  title?: string;
-  published?: boolean;
-  createdAt?: Date;
-};
-
-async function getDashboardSnapshot() {
-  const fallback = {
-    postsCount: 0,
-    publishedCount: 0,
-    subscribersCount: 0,
-    inquiriesCount: 0,
-    academyStudentsCount: 0,
-    academyEnrollmentsCount: 0,
-    recentInquiries: [] as RecentInquiry[],
-    recentPosts: [] as RecentPost[],
-    healthy: false,
+async function loadOverview() {
+  const [analytics, feed, recent] = await Promise.allSettled([
+    getAdminAnalytics(30),
+    getActivityFeed({}, 10),
+    (async () => {
+      await dbConnect();
+      return Promise.all([
+        Contact.find().sort({ createdAt: -1 }).limit(5).lean() as Promise<RecentInquiry[]>,
+        Post.find().select("title published createdAt").sort({ createdAt: -1 }).limit(5).lean() as Promise<RecentPost[]>,
+      ]);
+    })(),
+  ]);
+  if (analytics.status === "rejected") console.error("[admin overview] analytics", analytics.reason);
+  return {
+    analytics: analytics.status === "fulfilled" ? analytics.value : null,
+    feed: feed.status === "fulfilled" ? feed.value.events : [],
+    inquiries: recent.status === "fulfilled" ? recent.value[0] : [],
+    posts: recent.status === "fulfilled" ? recent.value[1] : [],
+    healthy: [analytics, feed, recent].every((result) => result.status === "fulfilled"),
   };
-
-  try {
-    await dbConnect();
-    const results = await Promise.allSettled([
-      Post.countDocuments(),
-      Post.countDocuments({ published: true }),
-      Subscriber.countDocuments(),
-      Contact.countDocuments(),
-      AcademyStudent.countDocuments(),
-      AcademyEnrollment.countDocuments(),
-      Contact.find().sort({ createdAt: -1 }).limit(5).lean(),
-      Post.find().select("title published createdAt").sort({ createdAt: -1 }).limit(5).lean(),
-    ]);
-
-    const value = <T,>(index: number, defaultValue: T): T =>
-      results[index].status === "fulfilled"
-        ? (results[index] as PromiseFulfilledResult<T>).value
-        : defaultValue;
-
-    return {
-      postsCount: value(0, 0),
-      publishedCount: value(1, 0),
-      subscribersCount: value(2, 0),
-      inquiriesCount: value(3, 0),
-      academyStudentsCount: value(4, 0),
-      academyEnrollmentsCount: value(5, 0),
-      recentInquiries: value<RecentInquiry[]>(6, []),
-      recentPosts: value<RecentPost[]>(7, []),
-      healthy: results.every((result) => result.status === "fulfilled"),
-    };
-  } catch (error) {
-    console.error("[admin dashboard] Unable to load dashboard snapshot", error);
-    return fallback;
-  }
 }
 
 export default async function AdminDashboard() {
-  const data = await getDashboardSnapshot();
-  const today = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  }).format(new Date());
-
-  const stats = [
-    { label: "Journal posts", value: data.postsCount, detail: `${data.publishedCount} published`, href: "/admin/posts", accent: "violet" },
-    { label: "Subscribers", value: data.subscribersCount, detail: "newsletter audience", href: "/admin/subscribers", accent: "cyan" },
-    { label: "Inquiries", value: data.inquiriesCount, detail: "project conversations", href: "/admin/inquiries", accent: "amber" },
-    { label: "Academy students", value: data.academyStudentsCount, detail: `${data.academyEnrollmentsCount} active enrollments`, href: "/admin/academy", accent: "emerald" },
-  ];
+  const data = await loadOverview();
+  const today = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const a = data.analytics;
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-gradient-to-br from-[#12101c] via-[#0c0b10] to-[#09090c] p-6 sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#7c6cf6]/20 blur-[100px]" />
-        <div className="relative flex flex-col justify-between gap-7 md:flex-row md:items-end">
-          <div>
-            <div className="mb-5 flex items-center gap-2 text-[11px] font-semibold text-white/55">
-              <span className={data.healthy ? "h-2 w-2 rounded-full bg-emerald-400" : "h-2 w-2 rounded-full bg-amber-400"} />
-              {data.healthy ? "Systems connected" : "Some data is unavailable"}
-              <span className="text-white/30">•</span>
-              {today}
-            </div>
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-              Your studio, at a glance.
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55 sm:text-base">
-              Publish ideas, manage incoming conversations, and keep Academy operations moving from one workspace.
-            </p>
-          </div>
-          <Link href="/admin/posts/new" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white shadow-[0_16px_40px_rgba(124,108,246,0.25)] transition hover:bg-[#6e5ee7]">
-            <span className="text-lg leading-none">+</span>
-            New journal post
-          </Link>
+      <section className="flex flex-col justify-between gap-6 border-b border-white/[0.07] pb-8 md:flex-row md:items-end">
+        <div>
+          <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">
+            <span className={data.healthy ? "h-2 w-2 rounded-full bg-signal" : "h-2 w-2 rounded-full bg-molten"} aria-hidden="true" />
+            {data.healthy ? "All systems connected" : "Some data is unavailable"} · {today}
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">Overview</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">
+            Learners, creators, payments and the site, for the last 30 days.
+          </p>
         </div>
+        <Link
+          href="/admin/posts/new"
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ember px-5 text-sm font-semibold text-forge transition hover:bg-[#ff6a43]"
+        >
+          New journal post
+        </Link>
       </section>
 
-      {!data.healthy && (
-        <div className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.07] px-5 py-4 text-sm text-amber-100/80" role="status">
-          The dashboard loaded with partial data. Refresh in a moment; individual tools remain available from the sidebar.
+      {a && <AttentionRow analytics={a} />}
+
+      {a ? (
+        <>
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Key numbers">
+            <Stat label="Learners" value={a.learners.total} detail={`+${a.learners.newInRange} in 30 days`} href="/admin/academy" />
+            <Stat label="Active learners" value={a.learners.activeLast7} detail="completed a lesson in the last 7 days" />
+            <Stat label="Lessons completed" value={a.lessonCompletionsInRange} detail="last 30 days" />
+            <Stat label="Enrollments" value={a.enrollments.total} detail={`+${a.enrollments.newInRange} in 30 days`} href="/admin/academy" />
+            <Stat label="Marketplace" value={a.marketplace.publishedCourses} detail={`published courses · ${a.marketplace.salesInRange} sales in 30 days`} href="/admin/marketplace" />
+            <Stat label="Subscribers" value={a.site.subscribers} detail={`${a.site.inquiriesInRange} project inquiries in 30 days`} href="/admin/subscribers" />
+          </section>
+
+          <section className="grid gap-4 xl:grid-cols-2">
+            <DailyBars title="New learners" unit="sign-ups" unitSingular="sign-up" points={a.signupsByDay} />
+            <DailyBars title="Lessons completed" unit="lessons" unitSingular="lesson" points={a.completionsByDay} />
+          </section>
+
+          <section className="grid gap-4 xl:grid-cols-[1fr_1.2fr]">
+            <RevenueBars revenue={a.revenue} rangeDays={a.rangeDays} />
+            <Panel title="Recent activity" action={{ label: "Full activity log", href: "/admin/activity" }}>
+              {data.feed.length ? (
+                <ul className="divide-y divide-white/[0.06]">
+                  {data.feed.map((event) => (
+                    <li key={event.id} className="flex items-start justify-between gap-4 px-5 py-3 sm:px-6">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm text-white">{event.summary}</p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/45">{event.type.replace(".", " · ").replace("_", " ")}</p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        {event.amountCents !== null && event.currency && (
+                          <p className="text-xs tabular-nums text-white">{formatMoney(event.amountCents, event.currency)}</p>
+                        )}
+                        <time className="text-[11px] text-white/45" dateTime={event.createdAt}>
+                          {timeAgo(event.createdAt)}
+                        </time>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <EmptyState message="Activity appears here as people sign up, learn, pay and publish." />
+              )}
+            </Panel>
+          </section>
+        </>
+      ) : (
+        <div role="status" className="rounded-2xl border border-molten/25 bg-molten/[0.06] px-5 py-4 text-sm text-white/75">
+          Analytics couldn&apos;t load right now. Refresh in a moment; every tool is still available from the sidebar.
         </div>
       )}
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Workspace metrics">
-        {stats.map((stat) => (
-          <Link key={stat.label} href={stat.href} className="group rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-white/[0.14] hover:bg-white/[0.04]">
-            <div className="flex items-start justify-between">
-              <span className={`h-2.5 w-2.5 rounded-full ${accentColor(stat.accent)}`} />
-              <span className="text-sm text-white/35 transition group-hover:translate-x-0.5 group-hover:text-white/70">→</span>
-            </div>
-            <p className="mt-7 text-4xl font-semibold tracking-[-0.05em] text-white">{stat.value}</p>
-            <p className="mt-2 text-sm font-semibold text-white/85">{stat.label}</p>
-            <p className="mt-1 text-xs text-white/45">{stat.detail}</p>
-          </Link>
-        ))}
-      </section>
-
-      <section className="grid gap-5 xl:grid-cols-2">
-        <DashboardPanel title="Recent inquiries" action={{ label: "View all", href: "/admin/inquiries" }}>
-          {data.recentInquiries.length ? (
-            <div className="divide-y divide-white/[0.06]">
-              {data.recentInquiries.map((inquiry) => (
-                <div key={inquiry._id.toString()} className="group px-5 py-4 transition hover:bg-white/[0.018] sm:px-6">
+      <section className="grid gap-4 xl:grid-cols-2">
+        <Panel title="Recent inquiries" action={{ label: "View all", href: "/admin/inquiries" }}>
+          {data.inquiries.length ? (
+            <ul className="divide-y divide-white/[0.06]">
+              {data.inquiries.map((inquiry) => (
+                <li key={inquiry._id.toString()} className="px-5 py-4 sm:px-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-white">{inquiry.name || "Unknown sender"}</p>
-                      <p className="mt-1 truncate text-xs text-[#9d92ff]">{inquiry.email || "No email"}</p>
+                      <p className="mt-1 truncate text-xs text-ember">{inquiry.email || "No email"}</p>
                     </div>
-                    <time className="shrink-0 text-[11px] text-white/40">
-                      {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "No date"}
+                    <time className="shrink-0 text-[11px] text-white/45">
+                      {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}
                     </time>
                   </div>
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-white/50">{inquiry.message || "No message"}</p>
-                </div>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/60">{inquiry.message || "No message"}</p>
+                </li>
               ))}
-            </div>
-          ) : <EmptyState message="No inquiries yet." />}
-        </DashboardPanel>
+            </ul>
+          ) : (
+            <EmptyState message="No inquiries yet." />
+          )}
+        </Panel>
 
-        <DashboardPanel title="Latest posts" action={{ label: "Manage posts", href: "/admin/posts" }}>
-          {data.recentPosts.length ? (
-            <div className="divide-y divide-white/[0.06]">
-              {data.recentPosts.map((post) => (
-                <Link key={post._id.toString()} href={`/admin/posts/${post._id}`} className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/[0.018] sm:px-6">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-white">{post.title || "Untitled post"}</p>
-                    <p className="mt-1 text-xs text-white/40">{post.createdAt ? new Date(post.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "No date"}</p>
-                  </div>
-                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider ${post.published ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300" : "border-white/10 bg-white/[0.04] text-white/35"}`}>
-                    {post.published ? "Published" : "Draft"}
-                  </span>
-                </Link>
+        <Panel title="Latest journal posts" action={{ label: "Manage posts", href: "/admin/posts" }}>
+          {data.posts.length ? (
+            <ul className="divide-y divide-white/[0.06]">
+              {data.posts.map((post) => (
+                <li key={post._id.toString()}>
+                  <Link href={`/admin/posts/${post._id}`} className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/[0.02] sm:px-6">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-white">{post.title || "Untitled post"}</p>
+                      <p className="mt-1 text-xs text-white/45">
+                        {post.createdAt ? new Date(post.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""}
+                      </p>
+                    </div>
+                    <span className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${post.published ? "border-signal/25 text-signal" : "border-white/10 text-white/50"}`}>
+                      {post.published ? "Published" : "Draft"}
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
-          ) : <EmptyState message="No posts yet." />}
-        </DashboardPanel>
-      </section>
-
-      <section>
-        <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Quick actions</p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            { title: "Manage Academy", description: "Students, catalog, and enrollments", href: "/admin/academy" },
-            { title: "Review subscribers", description: "Search and clean the audience list", href: "/admin/subscribers" },
-            { title: "Open email inbox", description: "Review incoming agent mail", href: "/admin/inbox" },
-          ].map((action) => (
-            <Link key={action.href} href={action.href} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition hover:border-[#7c6cf6]/30 hover:bg-[#7c6cf6]/[0.05]">
-              <p className="text-sm font-semibold text-white">{action.title}</p>
-              <p className="mt-1.5 text-xs text-white/45">{action.description}</p>
-            </Link>
-          ))}
-        </div>
+            </ul>
+          ) : (
+            <EmptyState message="No posts yet." />
+          )}
+        </Panel>
       </section>
     </div>
   );
 }
 
-function accentColor(accent: string) {
-  return {
-    violet: "bg-[#8d7fff] shadow-[0_0_16px_rgba(141,127,255,0.55)]",
-    cyan: "bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.45)]",
-    amber: "bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.45)]",
-    emerald: "bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.45)]",
-  }[accent] ?? "bg-white";
+function AttentionRow({ analytics }: { analytics: AdminAnalytics }) {
+  const items = [
+    { label: "Creator applications", value: analytics.queues.pendingCreators, href: "/admin/creators", hint: "promised within 24 hours" },
+    { label: "Refunds due", value: analytics.queues.refundsDue, href: "/admin/creators?view=refunds", hint: "rejected creators to refund" },
+    { label: "Courses in review", value: analytics.queues.coursesInReview, href: "/admin/marketplace", hint: "waiting to go live" },
+  ];
+  return (
+    <section aria-label="Needs your attention" className="grid gap-3 md:grid-cols-3">
+      {items.map((item) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          className={`group flex items-center justify-between gap-4 rounded-2xl border p-5 transition ${
+            item.value > 0 ? "border-ember/35 bg-ember/[0.07] hover:bg-ember/[0.11]" : "border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.04]"
+          }`}
+        >
+          <div>
+            <p className="text-sm font-semibold text-white">{item.label}</p>
+            <p className="mt-1 text-xs text-white/55">{item.value > 0 ? item.hint : "Nothing waiting"}</p>
+          </div>
+          <span className={`font-display text-3xl font-semibold tabular-nums ${item.value > 0 ? "text-ember" : "text-white/40"}`}>{item.value}</span>
+        </Link>
+      ))}
+    </section>
+  );
 }
 
-function DashboardPanel({ title, action, children }: { title: string; action: { label: string; href: string }; children: React.ReactNode }) {
+function Stat({ label, value, detail, href }: { label: string; value: number; detail: string; href?: string }) {
+  const body = (
+    <>
+      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">{label}</p>
+      <p className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] text-white tabular-nums">{value.toLocaleString()}</p>
+      <p className="mt-1.5 text-xs text-white/55">{detail}</p>
+    </>
+  );
+  const className = "block rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition";
+  return href ? (
+    <Link href={href} className={`${className} hover:border-white/[0.14] hover:bg-white/[0.04]`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={className}>{body}</div>
+  );
+}
+
+function Panel({ title, action, children }: { title: string; action: { label: string; href: string }; children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
-      <div className="flex h-16 items-center justify-between border-b border-white/[0.07] px-5 sm:px-6">
+    <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+      <div className="flex h-14 items-center justify-between border-b border-white/[0.07] px-5 sm:px-6">
         <h2 className="text-sm font-semibold text-white">{title}</h2>
-        <Link href={action.href} className="text-xs font-semibold text-[#9e93ff] transition hover:text-white">{action.label} →</Link>
+        <Link href={action.href} className="text-xs font-semibold text-ember transition hover:text-white">
+          {action.label} →
+        </Link>
       </div>
       {children}
-    </div>
+    </section>
   );
 }
 
 function EmptyState({ message }: { message: string }) {
-  return <p className="px-6 py-12 text-center text-sm text-white/40">{message}</p>;
+  return <p className="px-6 py-12 text-center text-sm text-white/50">{message}</p>;
+}
+
+function timeAgo(iso: string) {
+  const seconds = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  if (seconds < 60) return "just now";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.round(hours / 24);
+  return days < 30 ? `${days}d ago` : new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }

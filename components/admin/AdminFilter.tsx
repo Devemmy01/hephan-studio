@@ -46,7 +46,7 @@ export default function AdminFilter({
       <select
         value={selectedValue}
         onChange={handleChange}
-        className="block w-full pl-4 pr-10 py-2.5 border border-[#222] bg-[#050505] text-white rounded-xl focus:border-[#7c6cf6] focus:outline-none focus:ring-1 focus:ring-[#7c6cf6] sm:text-sm appearance-none cursor-pointer transition-colors"
+        className="block w-full pl-4 pr-10 py-2.5 border border-[#222] bg-forge text-white rounded-xl focus:border-ember focus:outline-none focus:ring-1 focus:ring-ember sm:text-sm appearance-none cursor-pointer transition-colors"
       >
         <option value="">{defaultLabel}</option>
         {options.map((opt) => (

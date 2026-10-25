@@ -78,7 +78,7 @@ export default function AcademyCatalogManager({ initialCourses }: { initialCours
   return (
     <section className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.24)]">
       <div className="border-b border-[#222] p-5 sm:p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8f82ff]">Course catalog</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A66]">Course catalog</p>
         <h2 className="mt-2 text-xl font-semibold text-white">Generated courses</h2>
         <p className="mt-1 max-w-xl text-sm leading-6 text-neutral-400">
           Generated via <code className="text-neutral-300">npm run generate:catalog</code>. Review a draft, then
@@ -125,7 +125,7 @@ export default function AcademyCatalogManager({ initialCourses }: { initialCours
                     type="button"
                     disabled={pendingSlug === course.slug}
                     onClick={() => setStatus(course.slug, "published")}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#7c6cf6]/30 bg-[#7c6cf6]/10 px-4 text-xs font-bold text-[#b8b0ff] transition hover:bg-[#7c6cf6]/20 disabled:opacity-50"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-ember/30 bg-ember/10 px-4 text-xs font-bold text-ember transition hover:bg-ember/20 disabled:opacity-50"
                   >
                     {pendingSlug === course.slug && <Spinner />}
                     Publish
@@ -183,7 +183,7 @@ function CoursePreviewModal({ preview, onClose }: { preview: PreviewState; onClo
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#222] p-5 sm:p-6">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8f82ff]">Draft preview</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A66]">Draft preview</p>
             <h2 className="mt-1 truncate text-lg font-semibold text-white">
               {preview.content?.courseTitle ?? preview.slug}
             </h2>
@@ -289,8 +289,8 @@ function CoursePreviewModal({ preview, onClose }: { preview: PreviewState; onClo
                 </div>
               ))}
 
-              <div className="rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/[0.06] px-4 py-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#b8b0ff]">Final project</p>
+              <div className="rounded-2xl border border-ember/20 bg-ember/[0.06] px-4 py-3.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ember">Final project</p>
                 <p className="mt-1 text-sm leading-6 text-neutral-300">{preview.content.finalProject}</p>
               </div>
             </div>

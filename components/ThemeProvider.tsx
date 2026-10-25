@@ -20,8 +20,14 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+/** The admin is designed dark-only; it never reads or writes the visitor's saved theme. */
+function isDarkOnlyRoute() {
+  return typeof window !== "undefined" && window.location.pathname.startsWith("/admin");
+}
+
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "dark";
+  if (isDarkOnlyRoute()) return "dark";
 
   const saved = window.localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
@@ -36,7 +42,7 @@ function applyTheme(theme: Theme) {
   html.classList.toggle("dark", theme === "dark");
   html.classList.toggle("light", theme === "light");
   html.style.colorScheme = theme;
-  window.localStorage.setItem("theme", theme);
+  if (!isDarkOnlyRoute()) window.localStorage.setItem("theme", theme);
 }
 
 export default function ThemeProvider({

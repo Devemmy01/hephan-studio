@@ -28,7 +28,7 @@ export default async function AdminInboxPage() {
             <p className="mt-5 whitespace-pre-wrap text-sm leading-7 text-neutral-300">
               {message.text || "HTML email received. Open the message in Resend to inspect its formatted content."}
             </p>
-            {message.attachments.length > 0 && <p className="mt-4 text-xs text-[#9b8cff]">{message.attachments.length} attachment{message.attachments.length === 1 ? "" : "s"}: {message.attachments.map((item) => item.filename).join(", ")}</p>}
+            {message.attachments.length > 0 && <p className="mt-4 text-xs text-[#FF8A66]">{message.attachments.length} attachment{message.attachments.length === 1 ? "" : "s"}: {message.attachments.map((item) => item.filename).join(", ")}</p>}
           </article>
         )) : <div className="rounded-2xl border border-dashed border-[#222] p-12 text-center text-neutral-600">No inbound messages yet.</div>}
       </div>

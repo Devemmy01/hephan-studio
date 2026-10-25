@@ -217,9 +217,9 @@ export default async function AcademyAdminPage() {
 
   return (
     <div className="space-y-8">
-      <div className="relative overflow-hidden rounded-3xl border border-[#242424] bg-gradient-to-br from-[#11101a] via-[#0a0a0a] to-[#080808] p-7 sm:p-9">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#7c6cf6]/20 blur-[90px]" />
-        <p className="relative text-[10px] font-bold uppercase tracking-[0.22em] text-[#998dff]">Hephan operations</p>
+      <div className="relative overflow-hidden rounded-3xl border border-[#242424] bg-gradient-to-br from-[#100F0E] via-[#0a0a0a] to-[#080808] p-7 sm:p-9">
+        <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-ember/20 blur-[90px]" />
+        <p className="relative text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF8A66]">Hephan operations</p>
         <h1 className="relative mt-3 text-3xl font-bold tracking-tighter text-white sm:text-4xl">Academy command center</h1>
         <p className="relative mt-3 max-w-3xl text-sm leading-6 text-neutral-400">
           Manage students, the course catalog, diamonds, certificates, and pricing.
@@ -245,17 +245,17 @@ export default async function AcademyAdminPage() {
         <section className="rounded-2xl border border-[#222] bg-[#0a0a0a] p-6">
           <h2 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">Pricing</h2>
           <div className="space-y-3">
-            <div className="rounded-xl border border-[#222] bg-[#050505] p-4">
+            <div className="rounded-xl border border-[#222] bg-forge p-4">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-semibold text-white">{academySubscriptionPlan.name}</p>
-                <p className="text-sm font-bold text-[#7c6cf6]">{academySubscriptionPlan.price}/{academySubscriptionPlan.cadence}</p>
+                <p className="text-sm font-bold text-ember">{academySubscriptionPlan.price}/{academySubscriptionPlan.cadence}</p>
               </div>
               <p className="mt-2 text-sm text-neutral-400">{academySubscriptionPlan.description}</p>
             </div>
-            <div className="rounded-xl border border-[#222] bg-[#050505] p-4">
+            <div className="rounded-xl border border-[#222] bg-forge p-4">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-semibold text-white">Certificate unlock</p>
-                <p className="text-sm font-bold text-[#7c6cf6]">${(ACADEMY_CERTIFICATE_PRICE_CENTS / 100).toFixed(2)}</p>
+                <p className="text-sm font-bold text-ember">${(ACADEMY_CERTIFICATE_PRICE_CENTS / 100).toFixed(2)}</p>
               </div>
               <p className="mt-2 text-sm text-neutral-400">
                 Free for active subscribers or with 2 diamonds; otherwise a one-time ${(ACADEMY_CERTIFICATE_PRICE_CENTS / 100).toFixed(2)} payment unlocks a completed course&apos;s certificate.

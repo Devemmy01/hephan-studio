@@ -72,7 +72,7 @@ export default function MarketplaceCourseManager({ initialCourses }: { initialCo
   return (
     <section className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.24)]">
       <div className="border-b border-[#222] p-5 sm:p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8f82ff]">Creator marketplace</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A66]">Creator marketplace</p>
         <h2 className="mt-2 text-xl font-semibold text-white">Course moderation</h2>
         <p className="mt-1 max-w-xl text-sm leading-6 text-neutral-400">
           Review a creator&apos;s submitted course, then publish it or reject it with a reason.
@@ -110,7 +110,7 @@ export default function MarketplaceCourseManager({ initialCourses }: { initialCo
                         type="button"
                         disabled={pendingId === course._id}
                         onClick={() => void setStatus(course._id, "published")}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#7c6cf6]/30 bg-[#7c6cf6]/10 px-4 text-xs font-bold text-[#b8b0ff] transition hover:bg-[#7c6cf6]/20 disabled:opacity-50"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-ember/30 bg-ember/10 px-4 text-xs font-bold text-ember transition hover:bg-ember/20 disabled:opacity-50"
                       >
                         Publish
                       </button>
@@ -164,7 +164,7 @@ export default function MarketplaceCourseManager({ initialCourses }: { initialCo
                     onChange={(event) => setRejectionReason(event.target.value)}
                     placeholder="Why is this course being rejected? The creator will see this."
                     rows={2}
-                    className="w-full rounded-lg border border-[#2a2a2a] bg-[#0a0a0a] p-3 text-sm text-white placeholder-neutral-600 outline-none focus:border-[#7c6cf6]"
+                    className="w-full rounded-lg border border-[#2a2a2a] bg-[#0a0a0a] p-3 text-sm text-white placeholder-neutral-600 outline-none focus:border-ember"
                   />
                   <button
                     type="button"

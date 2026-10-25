@@ -68,7 +68,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
         </h1>
         <Link
           href="/admin/posts/new"
-          className="inline-flex items-center px-4 py-2 border border-[#222] rounded-xl text-sm font-bold tracking-widest uppercase text-white bg-[#0a0a0a] hover:bg-[#111] hover:border-[#7c6cf6] transition-all"
+          className="inline-flex items-center px-4 py-2 border border-[#222] rounded-xl text-sm font-bold tracking-widest uppercase text-white bg-[#0a0a0a] hover:bg-[#111] hover:border-ember transition-all"
         >
           <svg className="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -78,7 +78,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
       </div>
 
       <div className="bg-[#0a0a0a] border border-[#222] rounded-2xl shadow-soft overflow-hidden">
-        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center bg-[#050505] gap-4">
+        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center bg-forge gap-4">
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <AdminSearch placeholder="Search title or slug..." />
             <AdminFilter 
@@ -99,7 +99,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#222] bg-[#050505]">
+              <tr className="border-b border-[#222] bg-forge">
                 <th className="px-6 py-4 text-xs font-bold tracking-widest uppercase text-neutral-500">Title</th>
                 <th className="px-6 py-4 text-xs font-bold tracking-widest uppercase text-neutral-500">Status</th>
                 <th className="px-6 py-4 text-xs font-bold tracking-widest uppercase text-neutral-500">Upvotes</th>
@@ -122,7 +122,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                       <div className="text-xs font-medium text-neutral-500 mt-1 tracking-wider">/{post.slug}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 border text-xs font-bold uppercase tracking-wider rounded-md ${post.published ? 'bg-[#7c6cf6]/10 text-[#7c6cf6] border-[#7c6cf6]/30' : 'bg-neutral-900 text-neutral-400 border-[#222]'}`}>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 border text-xs font-bold uppercase tracking-wider rounded-md ${post.published ? 'bg-ember/10 text-ember border-ember/30' : 'bg-neutral-900 text-neutral-400 border-[#222]'}`}>
                         {post.published ? "Published" : "Draft"}
                       </span>
                     </td>
@@ -136,7 +136,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/posts/${post._id}`}
-                          className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-[#7c6cf6]/60 hover:text-white"
+                          className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-ember/60 hover:text-white"
                         >
                           Edit
                         </Link>
@@ -164,7 +164,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
               <div key={post._id.toString()} className="p-6 hover:bg-[#111] transition-colors">
                 <div className="flex justify-between items-start mb-2">
                   <div className="font-bold tracking-wide text-white pr-4">{post.title}</div>
-                  <span className={`inline-flex items-center px-2 py-0.5 border text-[10px] font-bold uppercase tracking-wider rounded whitespace-nowrap ${post.published ? 'bg-[#7c6cf6]/10 text-[#7c6cf6] border-[#7c6cf6]/30' : 'bg-neutral-900 text-neutral-400 border-[#222]'}`}>
+                  <span className={`inline-flex items-center px-2 py-0.5 border text-[10px] font-bold uppercase tracking-wider rounded whitespace-nowrap ${post.published ? 'bg-ember/10 text-ember border-ember/30' : 'bg-neutral-900 text-neutral-400 border-[#222]'}`}>
                     {post.published ? "Published" : "Draft"}
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                    <div className="flex items-center gap-2">
                      <Link
                         href={`/admin/posts/${post._id}`}
-                        className="inline-flex min-h-9 items-center rounded-lg border border-[#7c6cf6]/30 bg-[#7c6cf6]/10 px-3 text-xs font-semibold text-[#b8b0ff]"
+                        className="inline-flex min-h-9 items-center rounded-lg border border-ember/30 bg-ember/10 px-3 text-xs font-semibold text-ember"
                       >
                         Edit
                       </Link>
@@ -193,7 +193,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
         </div>
 
         {totalPages > 0 && (
-          <div className="p-6 border-t border-[#222] bg-[#050505]">
+          <div className="p-6 border-t border-[#222] bg-forge">
             <AdminPagination
               currentPage={page}
               totalPages={totalPages}

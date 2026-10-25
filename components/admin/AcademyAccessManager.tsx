@@ -140,7 +140,7 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
       <div className="border-b border-[#222] p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8f82ff]">Access control</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A66]">Access control</p>
             <h2 className="mt-2 text-xl font-semibold text-white">Student VIP access &amp; diamonds</h2>
             <p className="mt-1 max-w-xl text-sm leading-6 text-neutral-400">
               Grant selected accounts VIP access (free tutor + free certificates) or bonus diamonds for special cases.
@@ -153,12 +153,12 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
               onChange={(event) => setEmail(event.target.value)}
               placeholder="student@example.com"
               required
-              className="h-12 py-3.5 min-w-0 flex-1 rounded-xl border border-[#2a2a2a] bg-[#050505] px-4 text-sm text-white outline-none transition placeholder:text-neutral-700 focus:border-[#7c6cf6]"
+              className="h-12 py-3.5 min-w-0 flex-1 rounded-xl border border-[#2a2a2a] bg-forge px-4 text-sm text-white outline-none transition placeholder:text-neutral-700 focus:border-ember"
             />
             <button
               type="submit"
               disabled={Boolean(pendingEmail)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white transition hover:bg-[#6959df] disabled:cursor-not-allowed disabled:opacity-55"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ember px-5 text-sm font-bold text-forge transition hover:bg-[#FF4B1F] disabled:cursor-not-allowed disabled:opacity-55"
             >
               {pendingEmail === email.trim().toLowerCase() && <Spinner />}
               Grant VIP
@@ -172,7 +172,7 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
             onChange={(event) => setGrantEmail(event.target.value)}
             placeholder="student@example.com"
             required
-            className="h-12 min-w-0 rounded-xl border border-[#2a2a2a] bg-[#050505] px-4 text-sm text-white outline-none transition placeholder:text-neutral-700 focus:border-[#7c6cf6]"
+            className="h-12 min-w-0 rounded-xl border border-[#2a2a2a] bg-forge px-4 text-sm text-white outline-none transition placeholder:text-neutral-700 focus:border-ember"
           />
           <input
             type="number"
@@ -181,7 +181,7 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
             value={grantDiamonds}
             onChange={(event) => setGrantDiamonds(Number(event.target.value))}
             required
-            className="h-11 rounded-xl border border-[#2a2a2a] bg-[#050505] px-4 text-sm text-white outline-none transition focus:border-[#7c6cf6]"
+            className="h-11 rounded-xl border border-[#2a2a2a] bg-forge px-4 text-sm text-white outline-none transition focus:border-ember"
           />
           <button
             type="submit"
@@ -205,7 +205,7 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search students by name or email…"
-          className="h-10 w-full rounded-xl border border-[#222] bg-[#050505] px-4 text-sm text-white outline-none placeholder:text-neutral-700 focus:border-[#7c6cf6]"
+          className="h-10 w-full rounded-xl border border-[#222] bg-forge px-4 text-sm text-white outline-none placeholder:text-neutral-700 focus:border-ember"
         />
       </div>
 
@@ -224,7 +224,7 @@ export default function AcademyAccessManager({ initialStudents }: { initialStude
               type="button"
               disabled={pendingEmail === student.email}
               onClick={() => updateAccess(student.email, !student.vipAccess)}
-              className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border px-4 text-xs font-bold transition disabled:opacity-50 ${student.vipAccess ? "border-red-500/20 bg-red-500/[0.06] text-red-300 hover:bg-red-500/10" : "border-[#7c6cf6]/30 bg-[#7c6cf6]/10 text-[#b8b0ff] hover:bg-[#7c6cf6]/20"}`}
+              className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border px-4 text-xs font-bold transition disabled:opacity-50 ${student.vipAccess ? "border-red-500/20 bg-red-500/[0.06] text-red-300 hover:bg-red-500/10" : "border-ember/30 bg-ember/10 text-ember hover:bg-ember/20"}`}
             >
               {pendingEmail === student.email && <Spinner />}
               {student.vipAccess ? "Revoke VIP" : "Grant VIP"}

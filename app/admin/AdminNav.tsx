@@ -15,6 +15,8 @@ type AdminUser = {
 
 const links = [
   { href: "/admin", label: "Overview", icon: "grid" },
+  { href: "/admin/activity", label: "Activity", icon: "pulse" },
+  { href: "/admin/creators", label: "Creators", icon: "badge" },
   { href: "/admin/posts", label: "Journal posts", icon: "file" },
   { href: "/admin/subscribers", label: "Subscribers", icon: "users" },
   { href: "/admin/inquiries", label: "Inquiries", icon: "message" },
@@ -35,7 +37,7 @@ export default function AdminNav({ user }: { user: AdminUser }) {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/[0.07] bg-[#08080b] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/[0.07] bg-coal lg:flex">
         <div className="flex h-24 items-center border-b border-white/[0.07] px-7">
           <Link href="/admin" className="flex items-center gap-3" aria-label="Hephan admin home">
             <HephanSymbol size={32} className="text-white" title="" />
@@ -58,13 +60,13 @@ export default function AdminNav({ user }: { user: AdminUser }) {
                   className={clsx(
                     "group flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition",
                     active
-                      ? "bg-[#7c6cf6]/15 text-white shadow-[inset_0_0_0_1px_rgba(124,108,246,0.18)]"
+                      ? "bg-white/[0.07] text-white shadow-[inset_0_0_0_1px_rgba(242,237,229,0.08)]"
                       : "text-white/65 hover:bg-white/[0.04] hover:text-white/90",
                   )}
                 >
                   <AdminIcon name={item.icon} active={active} />
                   <span>{item.label}</span>
-                  {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#9b8cff]" />}
+                  {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-ember" />}
                 </Link>
               );
             })}
@@ -100,7 +102,7 @@ export default function AdminNav({ user }: { user: AdminUser }) {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#08080b]/90 px-4 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-coal/90 px-4 backdrop-blur-xl lg:hidden">
         <div className="flex h-16 items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
             <HephanSymbol size={32} className="text-white" title="" />
@@ -128,7 +130,7 @@ export default function AdminNav({ user }: { user: AdminUser }) {
                     href={item.href}
                     className={clsx(
                       "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium",
-                      active ? "bg-[#7c6cf6]/15 text-white" : "text-white/65",
+                      active ? "bg-white/[0.07] text-white" : "text-white/65",
                     )}
                   >
                     <AdminIcon name={item.icon} active={active} />
@@ -157,10 +159,12 @@ function AdminIcon({ name, active }: { name: (typeof links)[number]["icon"]; act
     spark: <path d="m12 3-1.6 4.4L6 9l4.4 1.6L12 15l1.6-4.4L18 9l-4.4-1.6L12 3ZM5 15l-.8 2.2L2 18l2.2.8L5 21l.8-2.2L8 18l-2.2-.8L5 15Z" />,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
     store: <><path d="M4 9.5 5 4h14l1 5.5" /><path d="M4.5 9.5v9.3c0 .7.6 1.2 1.2 1.2h12.6c.7 0 1.2-.5 1.2-1.2V9.5" /><path d="M9 20v-5.5h6V20" /></>,
+    pulse: <path d="M3 12h4l2.5-6 5 12 2.5-6H21" />,
+    badge: <><circle cx="12" cy="8" r="4" /><path d="M5 21v-1a7 7 0 0 1 14 0v1" /><path d="m15.5 4.5 1.5 1.5 3-3" /></>,
   };
 
   return (
-    <span className={clsx("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", active ? "bg-[#7c6cf6]/20 text-[#b9b1ff]" : "bg-white/[0.035] text-white/50 group-hover:text-white/75")}>
+    <span className={clsx("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", active ? "bg-ember/15 text-ember" : "bg-white/[0.035] text-white/55 group-hover:text-white/80")}>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {paths[name]}
       </svg>

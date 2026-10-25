@@ -56,7 +56,7 @@ export default async function SubscribersPage({ searchParams }: PageProps) {
       </div>
 
       <div className="bg-[#0a0a0a] border border-[#222] rounded-2xl shadow-soft overflow-hidden">
-        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#050505]">
+        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-forge">
           <div className="w-full sm:max-w-sm">
             <AdminSearch placeholder="Search emails..." />
           </div>
@@ -68,7 +68,7 @@ export default async function SubscribersPage({ searchParams }: PageProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#222] bg-[#050505]">
+              <tr className="border-b border-[#222] bg-forge">
                 <th className="px-4 sm:px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Email</th>
                 <th className="px-4 sm:px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Subscribed On</th>
                 <th className="px-4 sm:px-6 py-4 text-right text-xs font-bold uppercase tracking-widest text-neutral-500">Actions</th>
@@ -106,7 +106,7 @@ export default async function SubscribersPage({ searchParams }: PageProps) {
         </div>
 
         {totalPages > 0 && (
-          <div className="p-6 border-t border-[#222] bg-[#050505]">
+          <div className="p-6 border-t border-[#222] bg-forge">
             <AdminPagination
               currentPage={page}
               totalPages={totalPages}

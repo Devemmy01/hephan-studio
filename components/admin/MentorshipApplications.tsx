@@ -53,7 +53,7 @@ export default function MentorshipApplications({
     <section className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02]">
       <div className="flex flex-col justify-between gap-4 border-b border-white/[0.07] p-5 sm:flex-row sm:items-end sm:p-6">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#998dff]">Mentorship pipeline</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A66]">Mentorship pipeline</p>
           <h2 className="mt-2 text-xl font-semibold text-white">Applications</h2>
           <p className="mt-1 text-sm text-white/35">Review applicants and keep their status current.</p>
         </div>
@@ -72,7 +72,7 @@ export default function MentorshipApplications({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h3 className="font-semibold text-white">{application.name}</h3>
-                <a href={`mailto:${application.email}`} className="text-xs text-[#a99eff] hover:text-white">{application.email}</a>
+                <a href={`mailto:${application.email}`} className="text-xs text-ember hover:text-white">{application.email}</a>
               </div>
               <p className="mt-3 text-sm leading-6 text-white/45">{application.goal}</p>
               <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/25">{application.level} · {application.availability}</p>
@@ -84,7 +84,7 @@ export default function MentorshipApplications({
                   value={application.status}
                   disabled={pendingId === application.id}
                   onChange={(event) => updateStatus(application.id, event.target.value as MentorshipStatus)}
-                  className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#0a0a0d] px-4 pr-10 text-sm text-white outline-none transition focus:border-[#7c6cf6] disabled:cursor-wait disabled:opacity-60"
+                  className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#100F0E] px-4 pr-10 text-sm text-white outline-none transition focus:border-ember disabled:cursor-wait disabled:opacity-60"
                 >
                   {statuses.map((status) => <option key={status} value={status}>{status[0].toUpperCase() + status.slice(1)}</option>)}
                 </select>

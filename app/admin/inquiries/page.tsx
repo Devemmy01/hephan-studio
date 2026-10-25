@@ -60,7 +60,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
       </div>
 
       <div className="bg-[#0a0a0a] border border-[#222] rounded-2xl shadow-soft overflow-hidden">
-        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#050505]">
+        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-forge">
           <div className="w-full sm:max-w-md">
             <AdminSearch placeholder="Search name, email or message..." />
           </div>
@@ -73,7 +73,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#222] bg-[#050505]">
+              <tr className="border-b border-[#222] bg-forge">
                 <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Sender</th>
                 <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Message</th>
                 <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Date</th>
@@ -92,7 +92,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                   <tr key={inquiry._id.toString()} className="hover:bg-[#111] transition-colors">
                     <td className="px-6 py-4 align-top">
                       <div className="font-bold text-white tracking-wide">{inquiry.name}</div>
-                      <div className="text-xs font-medium text-[#7c6cf6] mt-1 tracking-wider">{inquiry.email}</div>
+                      <div className="text-xs font-medium text-ember mt-1 tracking-wider">{inquiry.email}</div>
                     </td>
                     <td className="px-6 py-4 align-top">
                       <p className="text-neutral-400 whitespace-pre-wrap line-clamp-3 max-w-xl font-medium tracking-wide">
@@ -112,7 +112,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                       <div className="flex items-start justify-end gap-2">
                         <a
                           href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Hephan")}`}
-                          className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-[#7c6cf6]/60"
+                          className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-ember/60"
                         >
                           Reply
                         </a>
@@ -141,7 +141,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <div className="font-bold text-white tracking-title text-base">{inquiry.name}</div>
-                    <div className="text-xs text-[#7c6cf6] font-bold tracking-widest">{inquiry.email}</div>
+                    <div className="text-xs text-ember font-bold tracking-widest">{inquiry.email}</div>
                   </div>
                   <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest whitespace-nowrap bg-neutral-900 border border-[#222] rounded px-2 py-1">
                     {new Date(inquiry.createdAt).toLocaleDateString("en-US", {
@@ -150,7 +150,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                     })}
                   </div>
                 </div>
-                <div className="bg-[#050505] rounded-xl p-4 border border-[#222] mt-4">
+                <div className="bg-forge rounded-xl p-4 border border-[#222] mt-4">
                   <p className="text-sm text-neutral-400 font-medium whitespace-pre-wrap leading-relaxed tracking-wide">
                     {inquiry.message}
                   </p>
@@ -181,7 +181,7 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
         </div>
 
         {totalPages > 0 && (
-          <div className="p-6 border-t border-[#222] bg-[#050505]">
+          <div className="p-6 border-t border-[#222] bg-forge">
             <AdminPagination
               currentPage={page}
               totalPages={totalPages}

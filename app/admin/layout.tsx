@@ -18,7 +18,7 @@ export default async function AdminLayout({
   if (!session) return children;
 
   return (
-    <div className="min-h-[100svh] bg-[#060608] font-sans text-white">
+    <div className="min-h-[100svh] bg-forge font-sans text-white">
       <AdminNav user={session.user} />
       <main className="lg:pl-72">
         <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-7 sm:py-9 xl:px-10 xl:py-10">

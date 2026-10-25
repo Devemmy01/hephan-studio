@@ -34,9 +34,9 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-[100svh] bg-[#050505] flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
+    <div className="min-h-[100svh] bg-forge flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#7c6cf6] opacity-[0.05] blur-[120px] pointer-events-none" 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-ember opacity-[0.05] blur-[120px] pointer-events-none" 
       />
 
       <div className="w-full max-w-md bg-[#0a0a0a] border border-[#222] p-8 sm:p-12 relative z-10 rounded-3xl shadow-2xl">
@@ -63,8 +63,8 @@ export default function AdminLogin() {
               type="text"
               name="username"
               required
-              className="w-full px-5 py-3.5 bg-[#050505] border border-[#222] rounded-xl text-white placeholder-neutral-700 outline-none
-                       focus:ring-1 focus:ring-[#7c6cf6] focus:border-[#7c6cf6] transition-all"
+              className="w-full px-5 py-3.5 bg-forge border border-[#222] rounded-xl text-white placeholder-neutral-700 outline-none
+                       focus:ring-1 focus:ring-ember focus:border-ember transition-all"
               placeholder="Enter username"
             />
           </div>
@@ -78,14 +78,14 @@ export default function AdminLogin() {
                 type={showPassword ? "text" : "password"}
                 name="password"
                 required
-                className="w-full px-5 py-3.5 bg-[#050505] border border-[#222] rounded-xl text-white placeholder-neutral-700 outline-none
-                         focus:ring-1 focus:ring-[#7c6cf6] focus:border-[#7c6cf6] transition-all pr-12"
+                className="w-full px-5 py-3.5 bg-forge border border-[#222] rounded-xl text-white placeholder-neutral-700 outline-none
+                         focus:ring-1 focus:ring-ember focus:border-ember transition-all pr-12"
                 placeholder="••••••••"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-neutral-500 hover:text-[#7c6cf6] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-neutral-500 hover:text-ember transition-colors"
                 title={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -106,7 +106,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-8 py-4 bg-white text-black hover:bg-[#7c6cf6] hover:text-white rounded-xl transition-all font-bold tracking-widest uppercase text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full mt-8 py-4 bg-white text-black hover:bg-[#ff6a43] hover:text-white rounded-xl transition-all font-bold tracking-widest uppercase text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Verifying..." : "Sign In"}
           </button>
