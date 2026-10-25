@@ -151,17 +151,22 @@ export default function HeroStage() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(242,237,229,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(242,237,229,0.035)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
       />
 
-      <div className="relative h-[520px] md:h-[640px]">
+      <div className="relative h-[560px] md:h-[640px]">
         <ForgeCore pulseKey={pulseKey} onReadout={setReadout} hand={handInput} handEnabled={handOn} />
 
         <Corner className="left-5 top-5 border-l-2 border-t-2 md:left-8 md:top-8" />
         <Corner className="right-5 top-5 border-r-2 border-t-2 md:right-8 md:top-8" />
-        <Corner className="bottom-5 left-5 border-b-2 border-l-2 md:bottom-8 md:left-8" />
-        <Corner className="bottom-5 right-5 border-b-2 border-r-2 md:bottom-8 md:right-8" />
+        <Corner className="bottom-5 left-5 hidden border-b-2 border-l-2 sm:block md:bottom-8 md:left-8" />
+        <Corner className="bottom-5 right-5 hidden border-b-2 border-r-2 sm:block md:bottom-8 md:right-8" />
 
         <div className="pointer-events-none absolute left-9 top-9 font-mono text-[11px] uppercase tracking-label md:left-14 md:top-14">
           <p className="text-ash">Hephan · Forge core</p>
           <p className="mt-1 text-steel">{handOn ? "Hand control" : "Interactive model"}</p>
+          {!handOn && (
+            <p aria-hidden="true" className="mt-1 text-steel sm:hidden">
+              Swipe to spin · Tap to pulse
+            </p>
+          )}
         </div>
 
         <div
@@ -180,67 +185,77 @@ export default function HeroStage() {
           )}
         </div>
 
-        <div className="pointer-events-none absolute bottom-9 left-9 space-y-3 font-mono text-[11px] uppercase tracking-label md:bottom-14 md:left-14">
-          {/* Camera preview: mirrored so it moves the way your hand does. Stays on this device. */}
-          <div className={showPreview ? "block" : "hidden"}>
-            <div className="relative w-28 overflow-hidden rounded-chip border border-ember/40 bg-coal sm:w-40">
-              <video ref={videoRef} aria-hidden="true" muted playsInline className="block aspect-[4/3] w-full -scale-x-100 object-cover opacity-60" />
-              <canvas ref={previewRef} width={320} height={240} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-              <span className="absolute left-1.5 top-1.5 flex items-center gap-1 text-[9px] text-ash">
-                <span className={`h-1.5 w-1.5 rounded-full ${tracking ? "bg-signal" : "bg-molten"}`} aria-hidden="true" />
-                {tracking ? "Lock" : "Scan"}
-              </span>
-            </div>
+        {/* Camera preview: mirrored so it moves the way your hand does. Stays on this device.
+            Top right on phones (the readouts are hidden there), above the status lines from sm up. */}
+        <div
+          className={`pointer-events-none absolute right-8 top-8 w-24 font-mono uppercase tracking-label sm:bottom-[6.5rem] sm:left-9 sm:right-auto sm:top-auto sm:w-40 md:bottom-32 md:left-14 ${
+            showPreview ? "block" : "hidden"
+          }`}
+        >
+          <div className="relative overflow-hidden rounded-chip border border-ember/40 bg-coal">
+            <video ref={videoRef} aria-hidden="true" muted playsInline className="block aspect-[4/3] w-full -scale-x-100 object-cover opacity-60" />
+            <canvas ref={previewRef} width={320} height={240} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+            <span className="absolute left-1.5 top-1.5 flex items-center gap-1 text-[9px] text-ash">
+              <span className={`h-1.5 w-1.5 rounded-full ${tracking ? "bg-signal" : "bg-molten"}`} aria-hidden="true" />
+              {tracking ? "Lock" : "Scan"}
+            </span>
           </div>
-          <p className="flex items-center gap-2 text-ash">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-            Software · live
-          </p>
-          <p className="flex items-center gap-2 text-steel">
-            <span className="h-1.5 w-1.5 rounded-full border border-steel" aria-hidden="true" />
-            Hardware · later
-          </p>
         </div>
 
-        <div className="absolute bottom-9 right-9 flex flex-col items-end gap-2 md:bottom-14 md:right-14">
-          <p role="status" aria-live="polite" className="max-w-[16rem] text-right font-mono text-[11px] uppercase tracking-label text-ash empty:hidden">
-            {message && !tracking ? message : ""}
-          </p>
-          {handOn ? (
-            <ul aria-label="Hand gestures" className="hidden space-y-1 text-right font-mono text-[11px] uppercase tracking-label sm:block">
-              {GESTURES.map(([gesture, effect]) => (
-                <li key={gesture}>
-                  <span className="text-ash">{gesture}</span> <span className="text-steel">· {effect}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p aria-hidden="true" className="hidden font-mono text-[11px] uppercase tracking-label text-steel sm:block">
-              Drag to spin · Click to pulse
+        {/* Phones: status lines, then any message, then full-width buttons along the bottom.
+            From sm up: status lines bottom left, controls bottom right. */}
+        <div className="pointer-events-none absolute inset-x-5 bottom-5 flex flex-col gap-3 whitespace-nowrap font-mono text-[10px] uppercase tracking-label sm:inset-x-9 sm:bottom-9 sm:text-[11px] sm:flex-row sm:items-end sm:justify-between sm:gap-6 md:inset-x-14 md:bottom-14">
+          <div className="flex gap-5 px-1 sm:block sm:shrink-0 sm:space-y-1.5 sm:px-0">
+            <p className="flex items-center gap-2 text-ash">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+              Software · live
             </p>
-          )}
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-pressed={handOn}
-              onClick={() => (handOn ? stopHand() : void startHand())}
-              title={handOn ? "Turn off the camera" : "Steer the core with your hand. The camera feed stays on this device."}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-label backdrop-blur transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember ${
-                handOn
-                  ? "border-ember bg-ember text-forge hover:bg-molten"
-                  : "border-steel/50 bg-forge/60 text-ash hover:border-ember"
-              }`}
-            >
-              <HandIcon />
-              {handOn ? "Camera off" : "Hand control"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPulseKey((key) => key + 1)}
-              className="rounded-full border border-ember/50 bg-forge/60 px-4 py-2 font-mono text-[11px] uppercase tracking-label text-ash backdrop-blur transition-colors duration-200 hover:border-ember hover:bg-ember hover:text-forge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
-            >
-              Pulse the core
-            </button>
+            <p className="flex items-center gap-2 text-steel">
+              <span className="h-1.5 w-1.5 rounded-full border border-steel" aria-hidden="true" />
+              Hardware · later
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2 sm:items-end">
+            <p role="status" aria-live="polite" className="whitespace-normal px-1 text-ash empty:hidden sm:px-0 sm:max-w-[16rem] sm:text-right">
+              {message && !tracking ? message : ""}
+            </p>
+            {handOn ? (
+              <ul aria-label="Hand gestures" className="flex flex-wrap gap-x-3 gap-y-1 px-1 sm:block sm:px-0 sm:space-y-1 sm:text-right sm:text-[11px]">
+                {GESTURES.map(([gesture, effect]) => (
+                  <li key={gesture}>
+                    <span className="text-ash">{gesture}</span> <span className="text-steel">· {effect}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p aria-hidden="true" className="hidden text-steel sm:block">
+                Drag to spin · Click to pulse
+              </p>
+            )}
+            <div className="pointer-events-auto flex gap-2">
+              <button
+                type="button"
+                aria-pressed={handOn}
+                onClick={() => (handOn ? stopHand() : void startHand())}
+                title={handOn ? "Turn off the camera" : "Steer the core with your hand. The camera feed stays on this device."}
+                className={`inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border px-3 uppercase sm:gap-2 sm:px-4 backdrop-blur transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember sm:h-auto sm:flex-none sm:py-2 ${
+                  handOn
+                    ? "border-ember bg-ember text-forge hover:bg-molten"
+                    : "border-steel/50 bg-forge/60 text-ash hover:border-ember"
+                }`}
+              >
+                <HandIcon />
+                {handOn ? "Camera off" : "Hand control"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPulseKey((key) => key + 1)}
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-ember/50 bg-forge/60 px-3 uppercase sm:px-4 text-ash backdrop-blur transition-colors duration-200 hover:border-ember hover:bg-ember hover:text-forge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember sm:h-auto sm:flex-none sm:py-2"
+              >
+                Pulse the core
+              </button>
+            </div>
           </div>
         </div>
       </div>

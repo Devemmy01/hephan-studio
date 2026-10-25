@@ -134,6 +134,7 @@ export default function ForgeCore({
     let dragging = false;
     let moved = false;
     let lastPointer = { x: 0, y: 0, t: 0 };
+    let downPointer = { x: 0, y: 0, touch: false };
     let pulses: Pulse[] = [];
     let ripples: Ripple[] = [];
     let ignite = 0;
@@ -186,7 +187,8 @@ export default function ForgeCore({
 
     function resize() {
       const rect = canvas!.getBoundingClientRect();
-      const dpr = lowPower ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      // Phones are 3x screens with small GPUs; 1.5x is sharp enough and far cheaper.
+      const dpr = lowPower ? 1 : Math.min(rect.width < 640 ? 1.5 : 2, window.devicePixelRatio || 1);
       const previousWidth = width;
       width = rect.width;
       height = rect.height;
@@ -202,7 +204,8 @@ export default function ForgeCore({
       const radius = Math.min(width, height) * (small ? 0.34 : 0.32) * zoom;
       // The core leans toward the pointer (or hand) as well as tilting to face it.
       const cx = width / 2 + tiltX * width * 0.1;
-      const cy = height / 2 + tiltY * height * 0.08;
+      // On phones the controls sit along the bottom, so the core rides a little higher.
+      const cy = height * (small ? 0.44 : 0.5) + tiltY * height * 0.08;
       return { cx, cy, radius, camera: radius * 3.2 };
     };
 
@@ -705,7 +708,8 @@ export default function ForgeCore({
         pitch += dy * 0.006;
         spinVelocity = (dx * 0.008) / dt - autoSpin;
         pitchVelocity = (dy * 0.006) / dt;
-        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        // Fingers wobble more than mice, so a touch needs more travel before a tap becomes a drag.
+        if (Math.hypot(x - downPointer.x, y - downPointer.y) > (downPointer.touch ? 10 : 4)) moved = true;
         lastPointer = { x, y, t: now };
       }
       wake();
@@ -715,6 +719,7 @@ export default function ForgeCore({
       const { x, y } = pointerPosition(event);
       dragging = true;
       moved = false;
+      downPointer = { x, y, touch: event.pointerType === "touch" };
       spinVelocity = 0;
       pitchVelocity = 0;
       lastPointer = { x, y, t: performance.now() };
@@ -750,6 +755,25 @@ export default function ForgeCore({
       wake();
     }
 
+    // A finger that lands inside the HUD ring steers the core and must not
+    // scroll the page; outside the ring the page scrolls as usual. Pinch-zoom
+    // (two fingers) is always left to the browser.
+    function onTouchStart(event: TouchEvent) {
+      const touch = event.touches[0];
+      if (!touch || event.touches.length > 1) return;
+      const rect = canvas.getBoundingClientRect();
+      const g = geometry();
+      if (Math.hypot(touch.clientX - rect.left - g.cx, touch.clientY - rect.top - g.cy) < g.radius * 1.26) {
+        event.preventDefault();
+      }
+    }
+
+    // The browser cancels a touch when it takes over to scroll the page; that is not a tap.
+    function onPointerCancel() {
+      dragging = false;
+      canvas.style.cursor = "grab";
+    }
+
     function onPointerLeave() {
       targetTiltX = 0;
       targetTiltY = 0;
@@ -776,7 +800,8 @@ export default function ForgeCore({
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
+    canvas.addEventListener("pointercancel", onPointerCancel);
+    canvas.addEventListener("touchstart", onTouchStart, { passive: false });
     canvas.addEventListener("pointerleave", onPointerLeave);
     wake();
 
@@ -788,7 +813,8 @@ export default function ForgeCore({
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("pointercancel", onPointerCancel);
+      canvas.removeEventListener("touchstart", onTouchStart);
       canvas.removeEventListener("pointerleave", onPointerLeave);
     };
   }, []);

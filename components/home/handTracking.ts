@@ -117,9 +117,10 @@ export async function startHandTracking({
   }
   if (stopped) return stop;
 
-  video.srcObject = stream;
+  // iOS Safari only plays camera video inline if these are set before the stream.
   video.muted = true;
   video.playsInline = true;
+  video.srcObject = stream;
 
   try {
     const [{ FilesetResolver, HandLandmarker }] = await Promise.all([import("@mediapipe/tasks-vision"), video.play()]);
