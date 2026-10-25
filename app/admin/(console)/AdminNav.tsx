@@ -29,6 +29,14 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
 }
 
+// NextAuth builds its sign-out redirect from NEXTAUTH_URL, which points at the
+// live site, so signing out of a local or preview copy used to land on
+// production. Sign out without its redirect and stay on this origin instead.
+async function signOutHere() {
+  await signOut({ redirect: false });
+  window.location.assign("/admin/login");
+}
+
 export default function AdminNav({ user }: { user: AdminUser }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -93,7 +101,7 @@ export default function AdminNav({ user }: { user: AdminUser }) {
             </Link>
             <button
               type="button"
-              onClick={() => signOut({ callbackUrl: "/admin/login" })}
+              onClick={() => signOutHere()}
               className="h-10 rounded-xl border border-red-500/15 bg-red-500/[0.04] text-xs font-semibold text-red-300 transition hover:bg-red-500/10"
             >
               Sign out
@@ -141,7 +149,7 @@ export default function AdminNav({ user }: { user: AdminUser }) {
             </nav>
             <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/[0.07] pt-3">
               <Link href="/" target="_blank" className="flex h-10 items-center justify-center rounded-xl border border-white/10 text-xs text-white/75">View site ↗</Link>
-              <button type="button" onClick={() => signOut({ callbackUrl: "/admin/login" })} className="h-10 rounded-xl border border-red-500/20 text-xs text-red-300">Sign out</button>
+              <button type="button" onClick={() => signOutHere()} className="h-10 rounded-xl border border-red-500/20 text-xs text-red-300">Sign out</button>
             </div>
           </div>
         )}
