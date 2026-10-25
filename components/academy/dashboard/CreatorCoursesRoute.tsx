@@ -132,7 +132,7 @@ export function CreatorCoursesRoute() {
           </div>
           <div className="flex shrink-0 gap-2">
             <Link
-              href="/studio/earnings"
+              href="/academy/studio/earnings"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] px-5 py-3 text-sm font-semibold text-neutral-600 transition hover:border-ember/40 dark:border-white/10 dark:text-white/65"
             >
               View earnings

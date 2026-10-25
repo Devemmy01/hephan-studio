@@ -2049,7 +2049,7 @@ export default function StudentDashboard() {
             </nav>
 
             <Link
-              href="/studio"
+              href="/academy/studio"
               className="mt-3 flex items-center gap-3 rounded-xl border border-dashed border-black/[0.12] px-3 py-3 text-sm font-medium text-neutral-500 transition hover:border-ember/40 hover:text-black dark:border-white/[0.12] dark:text-white/45 dark:hover:text-white"
             >
               <DashboardIcon type="briefcase" />

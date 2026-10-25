@@ -56,7 +56,7 @@ export function sendCreatorApplicationReceived(to: string) {
     intro: CREATOR_APPROVAL_MESSAGE,
     body: "<p>We review every creator by hand. You will get an email as soon as your account is approved.</p>",
     ctaLabel: "Open Creator Studio",
-    ctaPath: "/studio",
+    ctaPath: "/academy/studio",
   });
 }
 
@@ -68,7 +68,7 @@ export function sendCreatorApproved(to: string) {
     intro: "You can now create courses and upload your lessons in Creator Studio.",
     body: "<p>When a course is ready, submit it for review. We check every course before it goes live on the marketplace.</p>",
     ctaLabel: "Start your first course",
-    ctaPath: "/studio",
+    ctaPath: "/academy/studio",
   });
 }
 
@@ -80,7 +80,7 @@ export function sendCreatorRejected(to: string, reason: string) {
     intro: "Thank you for applying to teach on Hephan. We weren't able to approve your creator account this time.",
     body: `<p><strong>Reason:</strong> ${escapeHtml(reason)}</p><p>Your listing fee will be refunded to your original payment method. You're welcome to apply again once the issue above is resolved.</p>`,
     ctaLabel: "Open Creator Studio",
-    ctaPath: "/studio",
+    ctaPath: "/academy/studio",
   });
 }
 
@@ -98,7 +98,7 @@ export function sendCourseDecision(
         title: "Your course is live",
         intro: `“${title}” passed review and is now on the marketplace.`,
         ctaLabel: "View your courses",
-        ctaPath: "/studio",
+        ctaPath: "/academy/studio",
       })
     : send({
         to,
@@ -107,7 +107,7 @@ export function sendCourseDecision(
         intro: `“${title}” wasn't approved for the marketplace yet.`,
         body: `<p><strong>What to fix:</strong> ${escapeHtml(reason ?? "See Creator Studio for details.")}</p><p>Make the changes and submit it again.</p>`,
         ctaLabel: "Edit your course",
-        ctaPath: "/studio",
+        ctaPath: "/academy/studio",
       });
 }
 

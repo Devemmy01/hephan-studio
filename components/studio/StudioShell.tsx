@@ -12,8 +12,8 @@ import { HephanLogo } from "@/components/Logo";
 import { getFirebaseAuth } from "@/lib/firebase/client";
 
 const navItems = [
-  { href: "/studio", label: "Courses" },
-  { href: "/studio/earnings", label: "Earnings" },
+  { href: "/academy/studio", label: "Courses" },
+  { href: "/academy/studio/earnings", label: "Earnings" },
 ];
 
 /** Creator Studio frame: its own header and nav, sharing the learner's account. */
@@ -65,7 +65,7 @@ export default function StudioShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 md:px-8">
           <div className="flex items-center gap-3">
-            <Link href="/studio" aria-label="Creator Studio home" className="rounded-chip text-fg">
+            <Link href="/academy/studio" aria-label="Creator Studio home" className="rounded-chip text-fg">
               <HephanLogo height={30} title="" />
             </Link>
             <span className="eyebrow border-l border-border pl-3">Creator Studio</span>
@@ -119,7 +119,7 @@ export default function StudioShell({ children }: { children: ReactNode }) {
             <LoadingSpinner /> Opening your studio…
           </div>
         ) : !user ? (
-          <StudioSignIn redirectTo={pathname || "/studio"} />
+          <StudioSignIn redirectTo={pathname || "/academy/studio"} />
         ) : (
           children
         )}

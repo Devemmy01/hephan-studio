@@ -4,9 +4,9 @@
   "id": "/academy/dashboard",
   "lang": "en",
   "dir": "ltr",
-  "description": "An installable Hephan Academy workspace for free courses, projects, progress, and certificates.",
+  "description": "Hephan Academy: courses, projects, progress and certificates, plus Creator Studio for teaching.",
   "start_url": "/academy/dashboard",
-  "scope": "/academy/dashboard",
+  "scope": "/academy/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait-primary",
@@ -65,6 +65,11 @@
       "name": "Certificates",
       "url": "/academy/dashboard/certificates",
       "description": "View earned certificates"
+    },
+    {
+      "name": "Creator Studio",
+      "url": "/academy/studio",
+      "description": "Manage your courses and earnings"
     }
   ]
 }

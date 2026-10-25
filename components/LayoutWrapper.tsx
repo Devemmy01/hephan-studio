@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
+import InstalledAppLinks from "./academy/InstalledAppLinks";
 
 export default function LayoutWrapper({
   children,
@@ -16,10 +17,15 @@ export default function LayoutWrapper({
     pathname?.startsWith("/academy/dashboard") ||
     pathname?.startsWith("/academy/sign-in") ||
     pathname?.startsWith("/academy/payment") ||
-    pathname?.startsWith("/studio");
+    pathname?.startsWith("/academy/studio");
 
   if (isAdmin || isAcademyStandalone) {
-    return <>{children}</>;
+    return (
+      <>
+        {!isAdmin && <InstalledAppLinks />}
+        {children}
+      </>
+    );
   }
 
   return (
@@ -30,6 +36,7 @@ export default function LayoutWrapper({
       >
         Skip to content
       </a>
+      <InstalledAppLinks />
       <ScrollProgress />
       <Navbar />
       <main className="flex-1 pt-16 md:pt-[72px]" id="main-content">

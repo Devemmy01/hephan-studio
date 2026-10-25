@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       { source: "/guides/:path*", destination: "/", permanent: true },
       { source: "/tools", destination: "/", permanent: true },
       { source: "/tools/:path*", destination: "/", permanent: true },
+      // Creator Studio lives inside the installed Academy app's scope.
+      { source: "/studio", destination: "/academy/studio", permanent: true },
+      { source: "/studio/:path*", destination: "/academy/studio/:path*", permanent: true },
     ];
   },
   async headers() {
@@ -117,8 +120,8 @@ const nextConfig: NextConfig = {
       { source: "/ad-frame/:path*", headers: adFrameHeaders },
       { source: "/admin/:path*", headers: privateRouteHeaders },
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },
-      { source: "/studio/:path*", headers: privateRouteHeaders },
-      { source: "/studio", headers: privateRouteHeaders },
+      { source: "/academy/studio/:path*", headers: privateRouteHeaders },
+      { source: "/academy/studio", headers: privateRouteHeaders },
       { source: "/academy/sign-in", headers: privateRouteHeaders },
       { source: "/academy/payment/:path*", headers: privateRouteHeaders },
     ];

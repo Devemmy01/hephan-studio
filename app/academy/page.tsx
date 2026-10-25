@@ -575,7 +575,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   your bank.
                 </p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/studio" className="btn-primary gap-2">
+                  <Link href="/academy/studio" className="btn-primary gap-2">
                     Open Creator Studio
                     <ArrowIcon />
                   </Link>

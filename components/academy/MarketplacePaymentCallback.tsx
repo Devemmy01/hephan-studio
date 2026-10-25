@@ -114,7 +114,7 @@ export default function MarketplacePaymentCallback() {
         )}
         {isSuccess &&
           (listingFee ? (
-            <Link href="/studio" className="btn-primary mt-7">Go to Creator Studio</Link>
+            <Link href="/academy/studio" className="btn-primary mt-7">Go to Creator Studio</Link>
           ) : (
             <Link href="/academy/dashboard" className="btn-primary mt-7">Go to dashboard</Link>
           ))}

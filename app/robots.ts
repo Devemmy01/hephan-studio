@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     "/api/",
     "/admin/",
     "/academy/dashboard/",
-    "/studio",
+    "/academy/studio",
     "/academy/sign-in",
     "/academy/payment/",
   ];
