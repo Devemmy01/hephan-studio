@@ -592,7 +592,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                     "Pay the listing fee",
                     `${creatorListingFee ? `${creatorListingFee}, once.` : "A small one-time fee."} Refunded in full if we can't approve you.`,
                   ],
-                  ["03", "Get approved", "We review every creator by hand, within 24 hours."],
+                  ["03", "Get approved", "We review every creator within 24 hours."],
                   ["04", "Publish and earn", "Each course is reviewed before it goes on the marketplace. Then you earn from every sale."],
                 ].map(([number, title, body]) => (
                   <li key={number} className="flex gap-5">

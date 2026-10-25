@@ -177,9 +177,7 @@ async function loadAcademyAdminData() {
 export default async function AcademyAdminPage() {
   const {
     students,
-    courses,
     studentCount,
-    courseCount,
     diamondBalanceTotal,
     vipCount,
     courseCountsByStudent,
@@ -208,7 +206,6 @@ export default async function AcademyAdminPage() {
   ).length;
   const stats = [
     { label: "Students", value: studentCount },
-    { label: "Generated courses (legacy)", value: courseCount },
     { label: "Catalog courses", value: `${catalogPublishedCount}/${catalogCourseCount} published` },
     { label: "Student diamonds", value: diamondBalanceTotal },
     { label: "VIP access", value: vipCount + configuredOnlyVip },
@@ -269,29 +266,6 @@ export default async function AcademyAdminPage() {
       <AcademyAccessManager initialStudents={accessStudents} />
 
       <AcademyCatalogManager initialCourses={catalogCourses} />
-
-      <div className="grid gap-6">
-        <section className="rounded-2xl border border-[#222] bg-[#0a0a0a]">
-          <div className="border-b border-[#222] p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-white">Legacy Generated Courses</h2>
-            <p className="mt-1 text-xs text-neutral-500">Per-student courses generated before the shared catalog. Frozen and read-only.</p>
-          </div>
-          <div className="divide-y divide-[#222]">
-            {courses.length ? (
-              courses.map((course) => (
-                <div key={course._id.toString()} className="p-5">
-                  <p className="font-medium text-white">{course.course?.courseTitle || "Untitled course"}</p>
-                  <p className="mt-1 text-sm text-neutral-400">{course.studentEmail || "Unknown student"}</p>
-                  <p className="mt-2 text-xs text-neutral-500">{Number(course.progressPercent ?? 0)}% progress</p>
-                </div>
-              ))
-            ) : (
-              <p className="p-8 text-center text-neutral-500">No legacy generated courses.</p>
-            )}
-          </div>
-        </section>
-
-      </div>
     </div>
   );
 }

@@ -54,7 +54,7 @@ export function sendCreatorApplicationReceived(to: string) {
     subject: "Your Hephan creator application is in",
     title: "Thank you for your payment",
     intro: CREATOR_APPROVAL_MESSAGE,
-    body: "<p>We review every creator by hand. You will get an email as soon as your account is approved.</p>",
+    body: "<p>We review every creator within 24 hours. You will get an email as soon as your account is approved.</p>",
     ctaLabel: "Open Creator Studio",
     ctaPath: "/academy/studio",
   });
