@@ -95,9 +95,19 @@ export default async function InquiriesPage({ searchParams }: PageProps) {
                       <div className="text-xs font-medium text-ember mt-1 tracking-wider">{inquiry.email}</div>
                     </td>
                     <td className="px-6 py-4 align-top">
-                      <p className="text-neutral-400 whitespace-pre-wrap line-clamp-3 max-w-xl font-medium tracking-wide">
-                        {inquiry.message}
-                      </p>
+                      {/* Three-line preview; the full message opens in place. */}
+                      <details className="group max-w-xl">
+                        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                          <p className="text-neutral-400 whitespace-pre-wrap line-clamp-3 font-medium tracking-wide group-open:hidden">
+                            {inquiry.message}
+                          </p>
+                          <span className="mt-2 inline-block text-xs font-semibold text-ember group-open:hidden">Read full message</span>
+                          <span className="hidden text-xs font-semibold text-ember group-open:inline-block">Show less</span>
+                        </summary>
+                        <p className="mt-3 text-neutral-300 whitespace-pre-wrap break-words font-medium leading-relaxed tracking-wide">
+                          {inquiry.message}
+                        </p>
+                      </details>
                     </td>
                     <td className="px-6 py-4 text-neutral-500 font-semibold tracking-wider whitespace-nowrap align-top">
                       {new Date(inquiry.createdAt).toLocaleDateString("en-US", {
