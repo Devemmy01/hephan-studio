@@ -23,7 +23,7 @@ export function TutorPanel({ messages, question, pending, onQuestionChange, onSu
       </header>
       <div className="academy-scrollbar relative mt-5 max-h-96 space-y-3 overflow-y-auto pr-2" aria-live="polite" aria-busy={pending}>
         {messages.length ? messages.slice(-8).map((entry, index) => (
-          <div key={`${entry.createdAt}-${index}`} className={`rounded-2xl p-4 text-sm leading-6 ${entry.role === "assistant" ? "mr-4 border border-ember/15 bg-white/70 shadow-sm dark:bg-white/[0.05] sm:mr-8" : "ml-4 bg-ember text-forge shadow-[0_10px_25px_rgba(255,75,31,.16)] sm:ml-8"}`}>
+          <div key={`${entry.createdAt}-${index}`} className={`rounded-2xl p-4 text-sm leading-6 ${entry.role === "assistant" ? "mr-4 border border-ember/15 bg-white/70 shadow-sm dark:bg-white/[0.05] sm:mr-8" : "ml-4 bg-forge text-ash dark:bg-graphite sm:ml-8"}`}>
             <p className="mb-1 text-[9px] font-bold uppercase tracking-widest opacity-55">{entry.role === "assistant" ? ACADEMY_TUTOR_NAME : "You"}</p>
             {entry.content}
           </div>

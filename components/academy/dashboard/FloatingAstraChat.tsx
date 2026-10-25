@@ -146,14 +146,14 @@ export function FloatingAstraChat({
                   <div key={`${entry.createdAt}-${index}`} className={`rounded-[1.2rem] p-3 text-sm leading-6 shadow-sm ${
                     entry.role === "assistant"
                       ? "mr-6 border border-black/[0.07] bg-white/82 text-neutral-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/75"
-                      : "ml-8 bg-ember text-forge shadow-[0_12px_28px_rgba(255,75,31,0.22)]"
+                      : "ml-8 bg-forge text-ash dark:bg-graphite"
                   }`}>
                     <p className="mb-1 text-[9px] font-black uppercase tracking-widest opacity-55">{entry.role === "assistant" ? ACADEMY_TUTOR_NAME : "You"}</p>
                     {entry.role === "assistant" ? <FormattedTutorMessage content={entry.content} /> : <p className="whitespace-pre-wrap">{entry.content}</p>}
                   </div>
                 ))}
                 {streamingQuestion && (
-                  <div className="ml-8 rounded-[1.2rem] bg-ember p-3 text-sm leading-6 text-forge shadow-[0_12px_28px_rgba(255,75,31,0.22)]">
+                  <div className="ml-8 rounded-[1.2rem] bg-forge p-3 text-sm leading-6 text-ash shadow-sm dark:bg-graphite">
                     <p className="mb-1 text-[9px] font-black uppercase tracking-widest opacity-55">You</p>
                     <p className="whitespace-pre-wrap">{streamingQuestion}</p>
                   </div>
