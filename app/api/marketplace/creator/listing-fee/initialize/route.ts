@@ -11,6 +11,7 @@ import { encryptField, isFieldEncryptionConfigured } from "@/lib/crypto";
 import connectDB from "@/lib/mongodb";
 import MarketplacePayment from "@/models/MarketplacePayment";
 import AcademyStudent from "@/models/AcademyStudent";
+import { getCreatorStatus } from "@/lib/creator";
 
 function getValidOrigin(value?: string | null) {
   if (!value) return null;
@@ -51,6 +52,13 @@ export async function POST(request: NextRequest) {
     }
 
     const { decoded, student } = await getVerifiedAcademyStudent(request);
+    const creatorStatus = getCreatorStatus(student.creatorProfile);
+    if (creatorStatus === "pending") {
+      return NextResponse.json({ error: "Your creator application is already waiting for approval." }, { status: 400 });
+    }
+    if (creatorStatus === "approved") {
+      return NextResponse.json({ error: "You're already an approved creator." }, { status: 400 });
+    }
     if (student.creatorProfile?.listingFee?.status === "paid") {
       return NextResponse.json({ error: "The creator listing fee is already paid." }, { status: 400 });
     }

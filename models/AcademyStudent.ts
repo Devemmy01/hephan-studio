@@ -63,6 +63,22 @@ export interface IAcademyStudentDocument extends Document {
       paymentReference?: string;
       paidAt?: Date;
     };
+    /** Creator application: paying the listing fee submits it; an admin approves or rejects it. */
+    application?: {
+      status: "pending" | "approved" | "rejected";
+      submittedAt?: Date;
+      decidedAt?: Date;
+      decidedBy?: string;
+      rejectionReason?: string;
+      /** Rejected applicants are refunded manually; the admin marks it done. */
+      refund?: {
+        status: "due" | "refunded";
+        amountCents?: number;
+        currency?: string;
+        paymentReference?: string;
+        refundedAt?: Date;
+      };
+    };
   };
   createdAt: Date;
   updatedAt: Date;
@@ -204,6 +220,20 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
         paymentReference: String,
         paidAt: Date,
       },
+      application: {
+        status: { type: String, enum: ["pending", "approved", "rejected"] },
+        submittedAt: Date,
+        decidedAt: Date,
+        decidedBy: String,
+        rejectionReason: { type: String, trim: true, maxlength: 1000 },
+        refund: {
+          status: { type: String, enum: ["due", "refunded"] },
+          amountCents: Number,
+          currency: String,
+          paymentReference: String,
+          refundedAt: Date,
+        },
+      },
     },
   },
   {
@@ -211,6 +241,8 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
     versionKey: false,
   }
 );
+
+AcademyStudentSchema.index({ "creatorProfile.application.status": 1, "creatorProfile.application.submittedAt": 1 });
 
 const AcademyStudent: Model<IAcademyStudentDocument> =
   mongoose.models.AcademyStudent ||

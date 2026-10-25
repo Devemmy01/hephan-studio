@@ -32,6 +32,7 @@ export async function GET(
 }
 
 import readingTime from "reading-time";
+import { logActivity } from "@/lib/activity";
 
 export async function PUT(
   req: Request,
@@ -57,7 +58,11 @@ export async function PUT(
       data.tags = Array.from(new Set(data.tags.map(slugifyTag).filter(Boolean)));
     }
 
+    const wasPublished = Boolean((await Post.findById(id).select("published").lean())?.published);
     const post = await Post.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    if (post?.published && !wasPublished) {
+      await logActivity({ type: "journal.published", summary: `Published “${post.title}”`, actorId: "admin", subjectId: post._id.toString() });
+    }
     
     if (!post) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });

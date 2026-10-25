@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Contact from "@/models/Contact";
 import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
+import { logActivity } from "@/lib/activity";
 
 function escapeHtml(value: string) {
   return value
@@ -45,6 +46,11 @@ export async function POST(request: NextRequest) {
       name: name.trim(),
       email: email.toLowerCase().trim(),
       message: message.trim(),
+    });
+    await logActivity({
+      type: "site.inquiry",
+      summary: `New inquiry from ${name.trim()}`,
+      actorEmail: email.toLowerCase().trim(),
     });
 
     const adminEmail = process.env.LUMYN_ADMIN_EMAIL;

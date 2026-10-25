@@ -10,6 +10,7 @@ import { recalculateEnrollmentProgress } from "@/lib/academy-progress";
 import connectDB from "@/lib/mongodb";
 import AcademyCatalogCourse from "@/models/AcademyCatalogCourse";
 import AcademyEnrollment from "@/models/AcademyEnrollment";
+import { logActivity } from "@/lib/activity";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -256,6 +257,14 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
           lesson.completionStatus = "completed";
           enrollment.activityLog.push({ action: "lesson_completed", createdAt: new Date().toISOString() });
           xpAwarded += 50;
+          await logActivity({
+            type: "student.lesson_completed",
+            summary: `${student.email} completed “${lesson.title}”`,
+            actorId: decoded.uid,
+            actorEmail: student.email,
+            subjectId: enrollment.catalogCourseSlug,
+            metadata: { moduleIndex, lessonIndex },
+          });
         }
         enrollment.learningCursor = nextCursorAfterStep(hydrated, moduleIndex, lessonIndex);
       }

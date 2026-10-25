@@ -5,6 +5,7 @@ import { FirebaseCertificatesUnavailableError, verifyAcademyToken } from "@/lib/
 import { sendAcademyEmail } from "@/lib/academy-emails";
 import { creditAcademyReferral, ensureAcademyReferralCode } from "@/lib/academy-referrals";
 import AcademyStudent, { type IAcademyStudentDocument } from "@/models/AcademyStudent";
+import { logActivity } from "@/lib/activity";
 
 export const runtime = "nodejs";
 
@@ -89,6 +90,15 @@ export async function POST(request: NextRequest) {
     }
 
     student = await ensureAcademyReferralCode(student);
+
+    if (!existing) {
+      await logActivity({
+        type: "student.signed_up",
+        summary: `${student.name || student.email} joined the Academy`,
+        actorId: decoded.uid,
+        actorEmail: student.email,
+      });
+    }
 
     const response = NextResponse.json({
       success: true,

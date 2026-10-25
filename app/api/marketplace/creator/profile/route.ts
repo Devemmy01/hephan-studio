@@ -3,6 +3,7 @@ import { AcademyDatabaseUnavailableError, getVerifiedAcademyStudent } from "@/li
 import { listingFeeCents, marketplaceCurrency, platformSharePercent } from "@/lib/paystack";
 import connectDB from "@/lib/mongodb";
 import CreatorCourse from "@/models/CreatorCourse";
+import { getCreatorStatus } from "@/lib/creator";
 
 export async function GET(request: NextRequest) {
   try {
@@ -14,8 +15,15 @@ export async function GET(request: NextRequest) {
       // Deliberately excludes bankDetails/identity — the client never needs them,
       // and there's no reason to send that data (encrypted or not) over the wire.
       creatorProfile: {
+        status: getCreatorStatus(student.creatorProfile),
         payoutStatus: student.creatorProfile?.payoutStatus ?? "unpaid",
         listingFee: student.creatorProfile?.listingFee ?? { status: "unpaid" },
+        application: {
+          submittedAt: student.creatorProfile?.application?.submittedAt ?? student.creatorProfile?.listingFee?.paidAt ?? null,
+          decidedAt: student.creatorProfile?.application?.decidedAt ?? null,
+          rejectionReason: student.creatorProfile?.application?.rejectionReason ?? null,
+          refundStatus: student.creatorProfile?.application?.refund?.status ?? null,
+        },
       },
       courseCount,
       pricing: {

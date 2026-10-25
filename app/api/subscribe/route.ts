@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Subscriber from "@/models/Subscriber";
 import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
+import { logActivity } from "@/lib/activity";
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,6 +37,7 @@ export async function POST(request: NextRequest) {
     }
 
     await Subscriber.create({ email: normalizedEmail });
+    await logActivity({ type: "site.subscribed", summary: `${normalizedEmail} subscribed to the journal`, actorEmail: normalizedEmail });
 
     sendHephanEmail({
       to: normalizedEmail,

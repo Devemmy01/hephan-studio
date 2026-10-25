@@ -6,6 +6,7 @@ import { sendAcademyEmail } from "@/lib/academy-emails";
 import { calculateCertificateCharge, flutterwaveRequest, isFlutterwaveConfigured } from "@/lib/flutterwave";
 import connectDB from "@/lib/mongodb";
 import AcademyPayment from "@/models/AcademyPayment";
+import { logActivity } from "@/lib/activity";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -46,6 +47,13 @@ export async function POST(request: NextRequest, context: RouteContext) {
         details: "Your certificate has been unlocked using diamonds from your referrals.",
       }).catch((error) => console.error("[academy certificate email]", error));
 
+      await logActivity({
+        type: "student.certificate_unlocked",
+        summary: `${student.email} unlocked a certificate with diamonds`,
+        actorId: student.firebaseUid,
+        actorEmail: student.email,
+        subjectId: id,
+      });
       return NextResponse.json({ success: true, method: "diamonds", certificate: enrollment.certificate });
     }
 

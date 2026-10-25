@@ -2,6 +2,7 @@ import { unlockCertificateWithPayment } from "@/lib/academy-certificates";
 import connectDB from "@/lib/mongodb";
 import AcademyPayment from "@/models/AcademyPayment";
 import AcademyStudent from "@/models/AcademyStudent";
+import { logActivity } from "@/lib/activity";
 
 export type FlutterwaveCharge = {
   id?: number | string;
@@ -69,6 +70,19 @@ export async function activateAcademyPayment(data: FlutterwaveCharge) {
   if (payment.kind === "certificate_unlock" && payment.enrollmentId) {
     await unlockCertificateWithPayment(payment.enrollmentId, payment.studentUid);
   }
+
+  await logActivity({
+    type: payment.kind === "subscription" ? "payment.subscription" : "payment.certificate",
+    summary:
+      payment.kind === "subscription"
+        ? "Astra tutor subscription paid"
+        : "Certificate unlock paid",
+    actorId: payment.studentUid,
+    actorEmail: payment.studentEmail,
+    subjectId: payment.reference,
+    amountCents: payment.amount,
+    currency: payment.currency,
+  });
 
   return { payment, student, alreadyProcessed: false };
 }
