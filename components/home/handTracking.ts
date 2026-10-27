@@ -20,7 +20,7 @@ export type HandInput = {
   taps: number;
 };
 
-export type HandStatus = "loading" | "searching" | "tracking" | "denied" | "unsupported" | "error";
+export type HandStatus = "loading" | "searching" | "tracking" | "denied" | "insecure" | "unsupported" | "error";
 
 type TrackedHand = {
   x: number;
@@ -101,7 +101,8 @@ export async function startHandTracking({
   };
 
   if (!navigator.mediaDevices?.getUserMedia) {
-    onStatus("unsupported");
+    // Browsers hide the camera entirely on plain-http pages other than localhost.
+    onStatus(window.isSecureContext ? "unsupported" : "insecure");
     return stop;
   }
 

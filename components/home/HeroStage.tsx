@@ -17,6 +17,7 @@ const STATUS_TEXT: Record<HandStatus, string> = {
   searching: "Show your hand to the camera",
   tracking: "Tracking",
   denied: "Camera blocked. Allow it in your browser to steer by hand.",
+  insecure: "The camera only works over https or on localhost.",
   unsupported: "This browser can't share its camera here.",
   error: "Hand tracking couldn't start. Try again in a moment.",
 };
@@ -97,7 +98,7 @@ export default function HeroStage() {
 
   // Failed starts turn the toggle back off but leave the reason on screen.
   useEffect(() => {
-    if (handStatus === "denied" || handStatus === "unsupported" || handStatus === "error") stopHand();
+    if (handStatus === "denied" || handStatus === "insecure" || handStatus === "unsupported" || handStatus === "error") stopHand();
   }, [handStatus, stopHand]);
 
   // The camera goes off when the stage scrolls away or the page closes; nobody
@@ -135,7 +136,7 @@ export default function HeroStage() {
 
   const tracking = handOn && handStatus === "tracking";
   const showPreview = handOn && handStatus !== "loading";
-  const message = handStatus && (handOn || handStatus === "denied" || handStatus === "unsupported" || handStatus === "error")
+  const message = handStatus && (handOn || handStatus === "denied" || handStatus === "insecure" || handStatus === "unsupported" || handStatus === "error")
     ? STATUS_TEXT[handStatus]
     : null;
 
