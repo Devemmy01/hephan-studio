@@ -79,6 +79,7 @@ import type {
   TutorMessage,
 } from "@/components/academy/dashboard/types";
 import { getFirebaseAuth } from "@/lib/firebase/client";
+import { signInSettled } from "@/lib/academy-signin-gate";
 
 type ModuleCelebrationState = {
   title: string;
@@ -653,6 +654,10 @@ export default function StudentDashboard() {
       }
 
       try {
+        // A sign-in from the form creates the learner record after Firebase
+        // signs in; wait for it so a new learner doesn't load into an error.
+        await signInSettled();
+        if (cancelled) return;
         setUser(currentUser);
         const idToken = await currentUser.getIdToken();
         if (cancelled) return;

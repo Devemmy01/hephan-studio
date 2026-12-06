@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   createUserWithEmailAndPassword,
@@ -10,6 +10,7 @@ import {
 } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { getFirebaseAuth, googleProvider } from "@/lib/firebase/client";
+import { holdDashboardUntil } from "@/lib/academy-signin-gate";
 
 type AuthMode = "signin" | "signup";
 
@@ -44,19 +45,33 @@ export default function AcademyAuthForm({
   const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [ageNudge, setAgeNudge] = useState(false);
+  const ageBoxRef = useRef<HTMLInputElement>(null);
   const auth = useMemo(() => getFirebaseAuth(), []);
+
+  /** New accounts need the age line ticked, whichever way they sign up. */
+  function blockedByAge() {
+    if (mode !== "signup" || ageConfirmed) return false;
+    setAgeNudge(true);
+    setStatus("error");
+    setMessage("Please confirm you’re 18 or older, or that a parent or guardian has agreed.");
+    ageBoxRef.current?.focus();
+    return true;
+  }
 
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
     setStatus("idle");
     setMessage("");
+    setAgeNudge(false);
   }
 
   async function createSession(idToken: string) {
     const response = await fetch("/api/academy/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ idToken, referralCode }),
+      body: JSON.stringify({ idToken, referralCode, ageConfirmed: mode === "signup" && ageConfirmed }),
     });
     const payload = (await response.json().catch(() => null)) as
       | { error?: string }
@@ -68,17 +83,16 @@ export default function AcademyAuthForm({
     }
   }
 
-  async function finishAuth(idToken: string) {
-    await createSession(idToken);
-    router.push(redirectTo);
-  }
-
   async function handleGoogleSignIn() {
+    if (blockedByAge()) return;
     try {
       setStatus("loading");
       setMessage("");
-      const credential = await signInWithPopup(auth, googleProvider);
-      await finishAuth(await credential.user.getIdToken());
+      await holdDashboardUntil(async () => {
+        const credential = await signInWithPopup(auth, googleProvider);
+        await createSession(await credential.user.getIdToken());
+      });
+      router.push(redirectTo);
     } catch (error) {
       setStatus("error");
       setMessage(getAuthErrorMessage(error));
@@ -87,14 +101,21 @@ export default function AcademyAuthForm({
 
   async function handleEmailAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (blockedByAge()) return;
     try {
       setStatus("loading");
       setMessage("");
-      const credential = mode === "signup"
-        ? await createUserWithEmailAndPassword(auth, email, password)
-        : await signInWithEmailAndPassword(auth, email, password);
-      if (mode === "signup" && name.trim()) await updateProfile(credential.user, { displayName: name.trim() });
-      await finishAuth(await credential.user.getIdToken());
+      await holdDashboardUntil(async () => {
+        const credential = mode === "signup"
+          ? await createUserWithEmailAndPassword(auth, email, password)
+          : await signInWithEmailAndPassword(auth, email, password);
+        const named = mode === "signup" && Boolean(name.trim());
+        if (named) await updateProfile(credential.user, { displayName: name.trim() });
+        // The token issued at sign-up predates the name, so ask for a fresh one
+        // or the learner is saved under their email prefix.
+        await createSession(await credential.user.getIdToken(named));
+      });
+      router.push(redirectTo);
     } catch (error) {
       setStatus("error");
       setMessage(getAuthErrorMessage(error));
@@ -123,6 +144,37 @@ export default function AcademyAuthForm({
             </button>
           ))}
         </div>
+
+        {mode === "signup" && (
+          <label
+            className={`mb-4 flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 text-[13px] leading-5 transition sm:mb-5 ${
+              ageNudge && !ageConfirmed
+                ? "border-red-500/40 bg-red-500/[0.06] text-forge dark:text-white"
+                : "border-black/[0.08] bg-black/[0.02] text-steel-deep dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-white/65"
+            }`}
+          >
+            <input
+              ref={ageBoxRef}
+              type="checkbox"
+              checked={ageConfirmed}
+              onChange={(event) => {
+                setAgeConfirmed(event.target.checked);
+                if (event.target.checked && ageNudge) {
+                  setAgeNudge(false);
+                  setStatus("idle");
+                  setMessage("");
+                }
+              }}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-ember"
+            />
+            <span>
+              I’m 18 or older, or a parent or guardian has agreed to this account.{" "}
+              <a href="/privacy#children-and-young-learners" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/70 dark:hover:text-white">
+                Why we ask
+              </a>
+            </span>
+          </label>
+        )}
 
         <button type="button" onClick={handleGoogleSignIn} disabled={status === "loading"} className="group flex w-full items-center justify-center gap-3 rounded-2xl border border-black/[0.08] bg-white px-5 py-3.5 text-sm font-semibold text-forge shadow-[0_10px_30px_rgba(16,15,14,0.08)] transition hover:-translate-y-0.5 hover:border-ember/25 hover:bg-ash disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
           <GoogleIcon />
@@ -158,7 +210,7 @@ export default function AcademyAuthForm({
             {status !== "loading" && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="relative z-10 ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
           </button>
         </form>
-        <p className="relative mt-5 text-center text-[10px] leading-5 text-[#6e685f] dark:text-white/30">By continuing, you agree to Hephan’s <a href="/terms" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Terms</a> and acknowledge the <a href="/privacy" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Privacy Policy</a>. Subscription and certificate payments are also covered by our <a href="/refund-policy" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Refund Policy</a>.</p>
+        <p className="relative mt-5 text-center text-[10px] leading-5 text-[#6e685f] dark:text-white/30">By continuing, you confirm you’re 18 or older or have a parent’s or guardian’s permission, agree to Hephan’s <a href="/terms" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Terms</a> and acknowledge the <a href="/privacy" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Privacy Policy</a>. Subscription and certificate payments are also covered by our <a href="/refund-policy" className="font-semibold text-accent-text underline underline-offset-2 hover:text-forge dark:text-white/55 dark:hover:text-white">Refund Policy</a>.</p>
       </div>
     </div>
   );

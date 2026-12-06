@@ -52,6 +52,17 @@ export interface IAcademyStudentDocument extends Document {
   referralsCount?: number;
   /** Admin-grantable VIP flag: free tutor access and free certificates regardless of subscription. */
   vipAccess?: boolean;
+  /**
+   * When the account was created, the person signing up confirmed they are
+   * 18 or older, or that a parent or guardian agreed. "checkbox" means they
+   * ticked the sign-up box; "notice" means they continued past the notice
+   * on the sign-in tab (a first Google sign-in there creates an account).
+   */
+  ageConsent?: {
+    confirmedAt: Date;
+    method: "checkbox" | "notice";
+    policyVersion: string;
+  };
   /** Marketplace creator status — a student and a creator are the same account, not a separate role. */
   creatorProfile?: {
     payoutStatus: "unpaid" | "pending_first_approval" | "active";
@@ -219,6 +230,11 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
     vipAccess: {
       type: Boolean,
       index: true,
+    },
+    ageConsent: {
+      confirmedAt: Date,
+      method: { type: String, enum: ["checkbox", "notice"] },
+      policyVersion: String,
     },
     creatorProfile: {
       payoutStatus: {

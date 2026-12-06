@@ -9,11 +9,14 @@ import { logActivity } from "@/lib/activity";
 
 export const runtime = "nodejs";
 
+/** Bump when the age and parental-consent wording in the sign-up form or privacy policy changes. */
+const AGE_CONSENT_POLICY_VERSION = "2026-12-06";
+
 export async function POST(request: NextRequest) {
-  let body: { idToken?: string; planId?: string; referralCode?: string };
+  let body: { idToken?: string; planId?: string; referralCode?: string; ageConfirmed?: boolean };
 
   try {
-    body = (await request.json()) as { idToken?: string; planId?: string; referralCode?: string };
+    body = (await request.json()) as { idToken?: string; planId?: string; referralCode?: string; ageConfirmed?: boolean };
   } catch {
     return NextResponse.json(
       { success: false, error: "The sign-in request was invalid." },
@@ -80,6 +83,12 @@ export async function POST(request: NextRequest) {
             status: "inactive",
           },
           mentorshipStatus: "none",
+          // Recorded once, when the account is created.
+          ageConsent: {
+            confirmedAt: new Date(),
+            method: body.ageConfirmed === true ? "checkbox" : "notice",
+            policyVersion: AGE_CONSENT_POLICY_VERSION,
+          },
         },
       },
       { new: true, upsert: true, runValidators: true },
