@@ -84,8 +84,8 @@ export const metadata: Metadata = {
     title: "Hephan: Ideas become products",
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
-    creator: "@HephanStudio",
-    site: "https://x.com/hephanstudio?s=11",
+    creator: "@hephanstudio",
+    site: "@hephanstudio",
   },
   icons: {
     icon: [

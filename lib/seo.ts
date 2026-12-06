@@ -49,7 +49,7 @@ export const SITE_KEYWORDS = [
   "MindFuel",
   "reflection app",
 ];
-export const SOCIAL_PROFILES = ["https://x.com/lumynstudio"];
+export const SOCIAL_PROFILES = ["https://x.com/hephanstudio"];
 
 export function absoluteUrl(path = ""): string {
   if (/^https?:\/\//i.test(path)) return path;
@@ -138,8 +138,8 @@ export function buildMetadata({
       title: socialTitle,
       description,
       images: [fullOgImage],
-      creator: "@HephanStudio",
-      site: "https://x.com/hephanstudio?s=11",
+      creator: "@hephanstudio",
+      site: "@hephanstudio",
     },
   };
 }
