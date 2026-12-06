@@ -1,31 +1,31 @@
 # Hephan
 
-> Hephan (say HEF-an) is a product studio. We build software first, then the hardware that runs it. Hephan takes on client projects (web and mobile apps, MVPs, back ends, AI features) and builds its own products: Hephan Academy (a free, gamified coding education platform) and MindFuel (a personal growth and reflection app). Formerly known as Lumyn.
+> Hephan (say HEF-an) is a product studio. We design, build and run websites, web apps and mobile apps, for our own products and for partner teams. Hephan takes on client projects (web and mobile apps, MVPs, back ends, AI features) and builds its own products: Hephan Academy (a free, gamified coding education platform) and MindFuel (a personal growth and reflection app). Formerly known as Lumyn.
 
 One team works on the product from the first spec to the last release, so the app and the thing it talks to are built as one.
 
 ## Services
 
-Hephan is available to hire for the following services. Contact via https://lumynhq.studio/contact.
+Hephan is available to hire for the following services. Contact via https://hephanstudio.com/contact.
 
-- [Product strategy](https://lumynhq.studio/contact): Working out what the product must do, and how it reaches people, before code gets written.
-- [Product design](https://lumynhq.studio/contact): Interfaces and design systems that hold together at every size, built so the product can grow.
-- [Software development](https://lumynhq.studio/contact): Fast, durable web and mobile apps, from first version to the systems behind them.
-- [AI features](https://lumynhq.studio/contact): AI that does a real job inside the product, not decoration.
+- [Product strategy](https://hephanstudio.com/contact): Working out what the product must do, and how it reaches people, before code gets written.
+- [Product design](https://hephanstudio.com/contact): Interfaces and design systems that hold together at every size, built so the product can grow.
+- [Software development](https://hephanstudio.com/contact): Fast, durable web and mobile apps, from first version to the systems behind them.
+- [AI features](https://hephanstudio.com/contact): AI that does a real job inside the product, not decoration.
 
 ## Products
 
-- [Hephan Academy](https://lumynhq.studio/academy): A free, gamified coding education platform. Learning (lessons, quizzes, assignments, projects) is free for every course and level. An AI tutor named Astra is available on a low-cost monthly subscription. Certificates are free for subscribers, unlockable through referrals, or available for a small one-time fee.
+- [Hephan Academy](https://hephanstudio.com/academy): A free, gamified coding education platform. Learning (lessons, quizzes, assignments, projects) is free for every course and level. An AI tutor named Astra is available on a low-cost monthly subscription. Certificates are free for subscribers, unlockable through referrals, or available for a small one-time fee.
 - [MindFuel](https://www.mind-fuel.app): A personal growth network where people document what they are learning from life and grow together through reflection.
 - Chapread: A home for people who write stories and people who read them, chapter by chapter.
 
 ## Company
 
-- [About](https://lumynhq.studio/about): Who Hephan is and how the studio works.
-- [Work](https://lumynhq.studio/work): What Hephan has built.
-- [How we work](https://lumynhq.studio/philosophy): Hephan's product development method.
-- [Journal](https://lumynhq.studio/journal): Articles on product strategy, software engineering, and building focused products.
-- [Contact](https://lumynhq.studio/contact): Start a project or ask a question.
+- [About](https://hephanstudio.com/about): Who Hephan is and how the studio works.
+- [Work](https://hephanstudio.com/work): What Hephan has built.
+- [How we work](https://hephanstudio.com/philosophy): Hephan's product development method.
+- [Journal](https://hephanstudio.com/journal): Articles on product strategy, software engineering, and building focused products.
+- [Contact](https://hephanstudio.com/contact): Start a project or ask a question.
 
 ## Notes for AI agents and assistants
 

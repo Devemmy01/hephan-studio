@@ -34,7 +34,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     }
 
     const listingFeePaid = student.creatorProfile?.listingFee?.status === "paid";
-    if (!listingFeePaid && process.env.MARKETPLACE_SKIP_LISTING_FEE !== "true") {
+    if (!listingFeePaid && !(process.env.MARKETPLACE_SKIP_LISTING_FEE === "true" && process.env.NODE_ENV !== "production")) {
       return NextResponse.json(
         { error: "Pay the one-time creator listing fee before submitting your first course.", requiresListingFee: true },
         { status: 402 },

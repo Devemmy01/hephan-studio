@@ -40,7 +40,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hephan: Build the whole thing",
+    default: "Hephan: Ideas become products",
     template: "%s | Hephan",
   },
   description: SITE_DESCRIPTION,
@@ -68,24 +68,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Hephan: Build the whole thing",
+    title: "Hephan: Ideas become products",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: absoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: "Hephan. Build the whole thing.",
+        alt: "Hephan, a product studio for websites, web apps, and mobile apps.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hephan: Build the whole thing",
+    title: "Hephan: Ideas become products",
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
-    creator: "@lumynstudio",
-    site: "@lumynstudio",
+    creator: "@HephanStudio",
+    site: "https://x.com/hephanstudio?s=11",
   },
   icons: {
     icon: [

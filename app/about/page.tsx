@@ -1,210 +1,251 @@
 import type { Metadata } from "next";
-import SectionWrapper from "@/components/SectionWrapper";
+import Link from "next/link";
 import CTA from "@/components/CTA";
 import InteriorHero from "@/components/InteriorHero";
+import Reveal from "@/components/Reveal";
+import { ModelDiagram } from "@/components/home/Visuals";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { Tag } from "@/components/ui/Card";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { buildMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
+
+const DESCRIPTION =
+  "Hephan is a product studio. We build and run our own products, and we partner with founders and teams to build theirs: websites, web apps and mobile apps.";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Hephan",
-  description:
-    "Hephan is an independent product studio. We build software first, then the hardware that runs it, with one small team from first spec to last release.",
+  description: DESCRIPTION,
   path: "/about",
-  keywords: ["about Hephan", "independent product studio", "software and hardware studio"],
+  keywords: ["about Hephan", "product studio", "software product studio", "venture studio"],
 });
 
 const jsonLd = buildWebPageJsonLd({
   path: "/about",
   name: "About Hephan",
-  description:
-    "Hephan is an independent product studio. We build software first, then the hardware that runs it.",
+  description: DESCRIPTION,
   pageType: "AboutPage",
-  keywords: ["about Hephan", "independent product studio", "software and hardware studio"],
+  keywords: ["about Hephan", "product studio", "software product studio"],
 });
 
-const teamValues = [
+const container = "mx-auto max-w-[1280px] px-4 md:px-8";
+
+const engines = [
   {
-    title: "Independence",
-    description:
-      "We are independent by intention. No venture metrics. No growth-at-all-costs mandate. Just the freedom to build exactly what we believe in.",
+    label: "Studio",
+    title: "We build for partners.",
+    body: "Founders and teams bring us an idea or a product that needs to grow up. We take it from spec to launch, then stay to run it.",
+    points: ["Websites", "Web apps", "Mobile apps", "Product strategy and design"],
+    href: "/contact",
+    cta: "Start a project",
   },
   {
-    title: "Long-term thinking",
-    description:
-      "We build for durability. The best tools are the ones you use for years. We design for that relationship.",
+    label: "Products",
+    title: "We build our own.",
+    body: "We launch and run products of our own. They keep our skills sharp and prove our methods with real users before we bring them to you.",
+    points: ["Hephan Academy", "MindFuel", "Chapread"],
+    href: "/work",
+    cta: "See our work",
   },
-  {
-    title: "Small by choice",
-    description:
-      "We are deliberately small. Small teams make better products. They stay closer to the work, make faster decisions, and argue about fewer things.",
-  },
-  {
-    title: "Craft over scale",
-    description:
-      "We think about quality of output more than quantity. A small number of excellent products beats a large number of mediocre ones every time.",
-  },
+];
+
+const portfolio = [
+  { name: "Hephan Academy", kind: "Education", body: "Free, gamified coding courses with an AI tutor and a creator marketplace.", status: "Live", href: "/academy" },
+  { name: "MindFuel", kind: "Community", body: "A personal growth network where people share what life is teaching them.", status: "Live", href: "/mindfuel" },
+  { name: "Chapread", kind: "Publishing", body: "A home for people who write stories and people who read them, chapter by chapter.", status: null, href: "/work" },
+];
+
+const values = [
+  ["Ownership", "We stay with what we build. We fix what breaks and keep it running long after launch."],
+  ["Long-term thinking", "We build for durability. The best tools are the ones people use for years."],
+  ["Small, focused team", "A small team stays close to the work, decides faster and holds a higher bar."],
+  ["Quality compounds", "Clear decisions and clean code make every next release faster than the last."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <InteriorHero
-        eyebrow="About Hephan"
-        title="Small studio."
-        accent="Serious intent."
-        description="Hephan is an independent product studio. We build software first, then the hardware that runs it."
+        eyebrow="Company"
+        title="We turn ideas"
+        accent="into products."
+        description="Hephan is a product studio. We build and run our own products, and we partner with founders and teams to build theirs."
         primaryAction={{ label: "Work with us", href: "/contact" }}
-        secondaryAction={{ label: "See our work", href: "/work" }}
-        signals={["Independent", "Software first", "Hardware next"]}
-        note="Studio profile"
+        secondaryAction={{ label: "Partner or invest", href: "/contact?topic=partnership" }}
+        signals={["Websites", "Web apps", "Mobile apps", "Our own products"]}
+        note="What we do"
       />
 
       {/* Mission */}
-      <SectionWrapper background="secondary" container="narrow">
-        <p className="label-sm mb-6">Mission</p>
-        <div className="space-y-5 text-charcoal-muted leading-relaxed text-base md:text-lg">
-          <p>
-            The goal is simple: build the whole thing, and build it well.
-          </p>
-          <p>
-            We started as a software studio because we were tired of products that interrupted
-            constantly, dashboards that showed everything and explained nothing, and apps built
-            for engagement instead of use.
-          </p>
-          <p>
-            We kept asking one question: what would this look like if it were built for the
-            person using it? More and more, the answer reaches past the screen. So hardware
-            is where we go next.
-          </p>
-          <p>
-            That is Hephan. Software first, then the hardware that runs it.
-          </p>
+      <section aria-labelledby="mission-title" className="py-24 md:py-36">
+        <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24`}>
+          <Reveal>
+            <SectionHeader id="mission-title" index="01" eyebrow="Mission" title="Build it well. Keep it working." />
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="space-y-6 text-body text-muted md:text-body-lg">
+              <p className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold leading-snug tracking-[-0.03em] text-fg">
+                Most software gets built, launched and left. We build products that do one job well and
+                keep working long after launch.
+              </p>
+              <p>
+                That standard applies to everything we ship, ours or yours. We start with the problem,
+                cut what doesn&apos;t earn its place, test with real people and stay on after release.
+              </p>
+              <p>
+                Running our own products keeps us honest. We feel every slow page, every confusing step
+                and every outage ourselves, so we design and build to avoid them.
+              </p>
+            </div>
+          </Reveal>
         </div>
-      </SectionWrapper>
+      </section>
 
-      {/* Who we are */}
-      <SectionWrapper background="default">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div className="rounded-[2rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-6 md:p-8">
-            <p className="label-sm mb-5">Who we are</p>
-            <h2 className="heading-md text-charcoal mb-6 max-w-xl">
-              Independent by design.
-            </h2>
-            <div className="space-y-5 text-charcoal-muted leading-relaxed">
-              <p>
-                Hephan is a small, independent product studio. We don't have investors
-                pushing for scale. We don't have a mandate to grow user counts above all else.
-              </p>
-              <p>
-                We have a philosophy we believe in and a set of problems we want to solve.
-                The rest follows from that.
-              </p>
-              <p>
-                Our team is small by design. We believe small teams build better products: they
-                stay closer to the work, communicate faster, and hold quality to a higher standard
-                because they can't hide behind process.
-              </p>
-              <p>
-                Everything we build should earn its place in someone's life, not demand it.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[color:var(--border-primary)] pt-6">
-              {[
-                ["Small", "team"],
-                ["Long", "view"],
-                ["High", "craft"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <p className="text-2xl font-medium tracking-tight text-[color:var(--text-primary)] md:text-3xl">
-                    {value}
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[color:var(--text-tertiary)]">
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
+      {/* Model */}
+      <section aria-labelledby="model-title" className="mk-tint border-y border-border py-24 md:py-36">
+        <div className={container}>
+          <Reveal>
+            <SectionHeader
+              id="model-title"
+              index="02"
+              eyebrow="How the company works"
+              title="Two engines. One team."
+              body="Partner work and our own products feed each other. What we learn in one, we bring to the other."
+            />
+          </Reveal>
+          <div className="mt-14 grid gap-4 md:mt-20 lg:grid-cols-[1fr_1fr_0.9fr] lg:items-stretch">
+            {engines.map((engine, index) => (
+              <Reveal key={engine.label} delay={index * 80} className="h-full">
+                <article className="mk-card flex h-full flex-col rounded-card p-7 md:p-9">
+                  <p className="font-mono text-label uppercase text-accent-text">{engine.label}</p>
+                  <h3 className="mt-5 font-display text-h3 font-semibold tracking-display text-fg">{engine.title}</h3>
+                  <p className="mt-3 text-body text-muted">{engine.body}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
+                    {engine.points.map((point) => (
+                      <li key={point} className="flex items-center gap-3 text-body-sm text-fg">
+                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ember" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={engine.href} className="mt-8 inline-flex items-center gap-2 text-body-sm font-medium text-fg underline-offset-4 hover:underline">
+                    {engine.cta} <span aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </Reveal>
+            ))}
+            <Reveal delay={160} className="flex items-center justify-center py-8 lg:py-0">
+              <ModelDiagram />
+            </Reveal>
           </div>
+        </div>
+      </section>
 
-          <div className="space-y-3">
-            {teamValues.map((value, index) => (
-              <article
-                key={value.title}
-                className="group grid gap-5 rounded-[1.5rem] border border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)] p-5 transition duration-300 hover:border-ember/45 sm:grid-cols-[72px_1fr]"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[color:var(--border-primary)] bg-[color:var(--bg-primary)] text-sm font-semibold text-[color:var(--text-tertiary)] transition group-hover:text-accent-text">
-                  0{index + 1}
+      {/* Portfolio */}
+      <section aria-labelledby="portfolio-title" className="py-24 md:py-36">
+        <div className={container}>
+          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader id="portfolio-title" index="03" eyebrow="Portfolio" title="Products we have built." />
+            <ButtonLink href="/work" variant="secondary" className="self-start md:self-auto">
+              See all work
+            </ButtonLink>
+          </Reveal>
+          <ul className="mt-14 divide-y divide-border border-y border-border md:mt-20">
+            {portfolio.map((item, index) => (
+              <li key={item.name}>
+                <Reveal delay={index * 60}>
+                  <Link
+                    href={item.href}
+                    className="group grid items-center gap-4 py-8 md:grid-cols-[2.5rem_1.1fr_1.6fr_auto] md:gap-8"
+                  >
+                    <span className="font-mono text-label text-muted">0{index + 1}</span>
+                    <span className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em] text-fg transition-colors group-hover:text-accent-text">
+                      {item.name}
+                    </span>
+                    <span className="text-body text-muted">{item.body}</span>
+                    <span className="flex items-center gap-3">
+                      {item.status && <Tag tone="live">{item.status}</Tag>}
+                      <Tag className="text-muted">{item.kind}</Tag>
+                      <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section aria-labelledby="values-title" className="relative overflow-hidden bg-band py-24 text-ash md:py-36">
+        <div aria-hidden="true" className="mk-grid-dark mk-fade-y pointer-events-none absolute inset-0 opacity-60" />
+        <div className={`${container} relative`}>
+          <Reveal>
+            <SectionHeader id="values-title" index="04" eyebrow="What we value" title="How we hold the bar." onBand />
+          </Reveal>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-white/10 bg-white/10 md:mt-20 md:grid-cols-2">
+            {values.map(([title, body], index) => (
+              <Reveal key={title} delay={index * 60} className="h-full">
+                <div className="h-full bg-band p-8 md:p-10">
+                  <p className="font-mono text-label uppercase text-ember">0{index + 1}</p>
+                  <h3 className="mt-5 font-display text-h3 font-semibold tracking-display text-ash">{title}</h3>
+                  <p className="mt-3 max-w-md text-body text-steel">{body}</p>
                 </div>
-                <div>
-                  <h3 className="mb-2 text-xl font-medium tracking-tight text-[color:var(--text-primary)]">
-                    {value.title}
-                  </h3>
-                  <p className="max-w-xl text-sm leading-7 text-[color:var(--text-secondary)]">
-                    {value.description}
-                  </p>
-                </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
-      </SectionWrapper>
+      </section>
 
-      {/* Approach */}
-      <SectionWrapper background="secondary" container="narrow">
-        <p className="label-sm mb-6">Our approach</p>
-        <h2 className="heading-md text-charcoal mb-8">
-          How we work
-        </h2>
-        <div className="space-y-8">
-          {[
-            {
-              step: "Start with the problem",
-              detail:
-                "Every product begins with a problem worth solving. Not an opportunity worth capitalising on. There's a difference. Problems have a human at the center. Opportunities often don't.",
-            },
-            {
-              step: "Design by subtraction",
-              detail:
-                "We design by asking what we can remove, not what we can add. The right product is often the one that finds the most direct path between the person and the thing they're trying to do.",
-            },
-            {
-              step: "Build with care",
-              detail:
-                "Craftsmanship matters. The details that users notice consciously and the ones they don't both matter. We take time on both.",
-            },
-            {
-              step: "Ship and refine",
-              detail:
-                "We ship when something is good enough to be genuinely useful. Then we listen. Then we refine. Slowly, carefully, permanently.",
-            },
-          ].map(({ step, detail }, i) => (
-            <div key={step} className="grid gap-4 border-t border-[color:var(--border-primary)] py-7 sm:grid-cols-[64px_1fr]">
-              <div className="text-xs font-semibold text-accent-text">
-                0{i + 1}
-              </div>
-              <div>
-                <h3 className="font-semibold text-charcoal mb-2">{step}</h3>
-                <p className="text-charcoal-muted leading-relaxed text-sm md:text-base">{detail}</p>
-              </div>
+      {/* Partners and investors */}
+      <section aria-labelledby="partners-title" className="py-24 md:py-36">
+        <div className={`${container} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-24`}>
+          <Reveal>
+            <SectionHeader
+              id="partners-title"
+              index="05"
+              eyebrow="Partners and investors"
+              title="Building for the long run."
+              body="We are growing Hephan's own products alongside our partner work. If you back or partner with product companies, we would like to talk."
+            />
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact?topic=partnership" size="lg">
+                Talk to us
+                <ArrowIcon />
+              </ButtonLink>
+              <ButtonLink href="/academy" variant="secondary" size="lg">
+                See Hephan Academy
+              </ButtonLink>
             </div>
-          ))}
+          </Reveal>
+          <Reveal delay={80}>
+            <dl className="mk-card divide-y divide-border rounded-card">
+              {[
+                ["Model", "Product studio: partner work and our own products"],
+                ["Products", "Hephan Academy, MindFuel, Chapread"],
+                ["Platforms", "Web, mobile and installable apps"],
+                ["Revenue streams", "Partner projects, subscriptions, course sales"],
+              ].map(([term, detail]) => (
+                <div key={term} className="grid gap-1 p-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                  <dt className="font-mono text-label uppercase text-muted">{term}</dt>
+                  <dd className="text-body text-fg">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
-      </SectionWrapper>
+      </section>
 
-      {/* CTA */}
-      <SectionWrapper background="default" size="sm">
+      <div className={`${container} pb-24 md:pb-32`}>
         <CTA
+          eyebrow="Work with us"
           headline="Want to build with us?"
           subtext="Tell us what you are making. We will tell you how we would build it."
           primaryCTA={{ label: "Start a project", href: "/contact" }}
           secondaryCTA={{ label: "Read the journal", href: "/journal" }}
         />
-      </SectionWrapper>
+      </div>
     </>
   );
 }

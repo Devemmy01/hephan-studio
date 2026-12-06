@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 type SectionHeaderProps = {
   eyebrow?: ReactNode;
+  /** Section number shown before the eyebrow, e.g. "01". */
+  index?: string;
   title: ReactNode;
   body?: ReactNode;
   align?: "left" | "center";
@@ -16,6 +18,7 @@ type SectionHeaderProps = {
 
 export default function SectionHeader({
   eyebrow,
+  index,
   title,
   body,
   align = "left",
@@ -32,11 +35,27 @@ export default function SectionHeader({
         className,
       )}
     >
-      {eyebrow && <p className={clsx("eyebrow mb-4", onBand && "!text-steel")}>{eyebrow}</p>}
+      {eyebrow && (
+        <p
+          className={clsx(
+            "eyebrow mb-5 flex items-center gap-3",
+            align === "center" && "justify-center",
+            onBand && "!text-steel",
+          )}
+        >
+          {index && (
+            <>
+              <span className="text-accent-text">{index}</span>
+              <span aria-hidden="true" className={clsx("h-px w-8", onBand ? "bg-white/20" : "bg-border")} />
+            </>
+          )}
+          {eyebrow}
+        </p>
+      )}
       <Heading
         id={id}
         className={clsx(
-          "text-balance font-display text-h2-sm font-semibold md:text-h2",
+          "text-balance font-display text-h2-sm font-semibold tracking-[-0.04em] md:text-[56px] md:leading-[60px]",
           onBand ? "text-ash" : "text-fg",
         )}
       >

@@ -2,19 +2,22 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "inverse" | "ink";
+type Variant = "primary" | "secondary" | "inverse" | "ink" | "onDark";
 type Size = "md" | "lg";
 
 // primary:   ember fill, forge ink. The one main action in a view.
 // secondary: outline in the current theme.
 // inverse:   forge fill, ash ink. For ember surfaces (the CTA card).
 // ink:       fg fill, bg ink. Quiet solid button for chrome (the nav).
+// onDark:    outline button for always-dark surfaces.
 const variants: Record<Variant, string> = {
   primary: "bg-ember text-forge hover:bg-[#ff6a43] focus-visible:outline-ember",
   secondary:
     "border border-border bg-transparent text-fg hover:border-fg/40 hover:bg-surface-2 focus-visible:outline-ember",
   inverse: "bg-forge text-ash hover:bg-coal focus-visible:outline-forge",
   ink: "bg-fg text-bg hover:opacity-85 focus-visible:outline-ember",
+  // Outline for always-dark surfaces (CTA stage, dark bands), in both themes.
+  onDark: "border border-white/20 bg-transparent text-ash hover:border-white/45 hover:bg-white/5 focus-visible:outline-ember",
 };
 
 const sizes: Record<Size, string> = {

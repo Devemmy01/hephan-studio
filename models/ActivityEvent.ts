@@ -22,13 +22,19 @@ export const ACTIVITY_TYPES = [
   "site.inquiry",
   "site.subscribed",
   "journal.published",
+  "studio.project_created",
+  "studio.stage_changed",
+  "studio.payment_recorded",
+  "studio.inquiry_converted",
+  "stack.added",
+  "stack.removed",
 ] as const;
 
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
 /** Which part of the business an event belongs to, for filtering. */
 export function activityArea(type: ActivityType) {
-  return type.split(".")[0] as "student" | "payment" | "creator" | "course" | "site" | "journal";
+  return type.split(".")[0] as "student" | "payment" | "creator" | "course" | "site" | "journal" | "studio" | "stack";
 }
 
 export interface IActivityEvent {

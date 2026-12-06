@@ -46,7 +46,7 @@ This is harder than it sounds. Adding feels like progress. Removing feels like r
 
 The future of software is high-performance and lean. We intend to build it.`,
     tags: ["product-strategy", "efficiency", "product-design"],
-    coverImage: "/og-image.png",
+    coverImage: "/opengraph-image",
     published: true,
     readingTime: 4,
   },
@@ -93,7 +93,7 @@ The people who partner with high-performance studios are the ones who value exec
 
 Modern product development is not just about capability. It's about impact.`,
     tags: ["product-management", "engineering-excellence", "execution"],
-    coverImage: "/lumyn.png",
+    coverImage: "/opengraph-image",
     published: true,
     readingTime: 5,
   },
@@ -149,7 +149,7 @@ If the answer is yes, we ship.
 
 The rest is just execution.`,
     tags: ["design-engineering", "product-strategy", "efficiency"],
-    coverImage: "/og-image.png",
+    coverImage: "/opengraph-image",
     published: true,
     readingTime: 5,
   },

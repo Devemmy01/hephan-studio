@@ -1,7 +1,7 @@
 import { CREATOR_APPROVAL_MESSAGE } from "@/lib/creator";
 import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
 
-const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio").replace(/\/+$/, "");
+const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com").replace(/\/+$/, "");
 
 function escapeHtml(value: string) {
   return value
@@ -113,7 +113,7 @@ export function sendCourseDecision(
 
 /** Tells the admin a creator application is waiting. */
 export async function notifyAdminOfApplication(applicantEmail: string) {
-  const adminEmail = process.env.LUMYN_ADMIN_EMAIL;
+  const adminEmail = process.env.HEPHAN_ADMIN_EMAIL ?? process.env.LUMYN_ADMIN_EMAIL;
   if (!adminEmail) return;
   await send({
     to: adminEmail,

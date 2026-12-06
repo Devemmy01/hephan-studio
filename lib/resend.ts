@@ -7,7 +7,7 @@ type SendEmailInput = {
 };
 
 const RESEND_API_URL = "https://api.resend.com/emails";
-const fromEmail = process.env.RESEND_FROM_EMAIL ?? "Hephan <hello@lumynhq.studio>";
+const fromEmail = process.env.RESEND_FROM_EMAIL ?? "Hephan <hello@hephanstudio.com>";
 
 export async function sendHephanEmail({
   to,
@@ -79,7 +79,7 @@ export function hephanEmailLayout({
         <p style="margin:0 0 22px;color:#F2EDE5;font-size:17px;line-height:1.6;">${intro}</p>
         <div style="color:#B9B4AB;font-size:15px;line-height:1.7;">${body}</div>
         ${cta}
-        <p style="margin:34px 0 0;color:#8B8F96;font-size:12px;line-height:1.6;">Hephan. Build the whole thing.</p>
+        <p style="margin:34px 0 0;color:#8B8F96;font-size:12px;line-height:1.6;">Hephan. Ideas become products.</p>
       </div>
     </div>
   `;

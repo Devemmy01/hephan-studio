@@ -22,6 +22,9 @@ import {
   type LearningStepId,
   type LearningStepItem,
 } from "@/components/academy/dashboard/LearningFlowParts";
+import { QuestionText } from "@/components/academy/quest/QuestionText";
+import { shortMission, shortStep } from "@/lib/academy-brief";
+import { LessonPath } from "@/components/academy/quest/LessonPath";
 import { LoadingSpinner } from "@/components/academy/dashboard/LoadingStates";
 import type {
   DashboardCourse,
@@ -35,6 +38,8 @@ import {
 
 type LearningRouteProps = {
   selected: DashboardCourse;
+  /** Firebase ID token, used by the quest path for daily-goal and league data. */
+  token: string;
   activeModuleData: GeneratedModule;
   activeModule: number;
   showLearning: boolean;
@@ -55,7 +60,9 @@ type LearningRouteProps = {
   courseReadyForFinalProject: boolean;
   onLearningStepSelect: (step: LearningStepId) => void;
   onLessonOpen: (lessonIndex: number) => void;
-  onLessonToggle: (lessonIndex: number, completed: boolean) => void;
+  /** Jump to another module of this course (used by the "what's next" card). */
+  onOpenModule: (moduleIndex: number) => void;
+  onLessonToggle: (lessonIndex: number, completed: boolean) => Promise<void> | void;
   onQuizAnswerChange: (questionIndex: number, optionIndex: number) => void;
   onRestartQuiz: () => void;
   onSubmitQuiz: (event: FormEvent<HTMLFormElement>) => void;
@@ -69,6 +76,7 @@ type LearningRouteProps = {
 
 export function LearningRoute({
   selected,
+  token,
   activeModuleData,
   activeModule,
   showLearning,
@@ -86,6 +94,7 @@ export function LearningRoute({
   courseReadyForFinalProject,
   onLearningStepSelect,
   onLessonOpen,
+  onOpenModule,
   onLessonToggle,
   onQuizAnswerChange,
   onRestartQuiz,
@@ -98,6 +107,8 @@ export function LearningRoute({
   onFinalProjectFilesChange,
 }: LearningRouteProps) {
   const [quizQuestionIndex, setQuizQuestionIndex] = useState(0);
+  const [fullLessonsOpen, setFullLessonsOpen] = useState(false);
+  const [focusedFullLesson, setFocusedFullLesson] = useState<number | null>(null);
   const quizQuestions = activeModuleData.quiz.questions;
   const usableQuizQuestionCount = quizQuestions.filter(
     (question) => typeof question !== "string",
@@ -142,36 +153,85 @@ export function LearningRoute({
         </div>
 
         {visibleLearningStep === "lessons" && showLearning && (
-          <LearningStepPanel
-            eyebrow="Step 1 · video-supported lessons"
-            title="Watch, practice, then prove the idea"
-            description="Each lesson gives you a targeted YouTube study path, key ideas to watch for, compact notes, practice work, and a lesson check before you mark it complete."
-          >
-            <div className="space-y-4">
-              {activeModuleData.lessons.map((lesson, index) => (
-                <LessonCard
-                  key={`${activeModule}-${lesson.title}-${index}`}
-                  courseTitle={selected.course.courseTitle}
-                  lesson={lesson}
-                  index={index}
-                  moduleTitle={activeModuleData.title}
-                  pending={pendingAction === `lesson-${activeModule}-${index}`}
-                  active={
-                    resumeCursor?.step === "lessons" &&
-                    resumeCursor.moduleIndex === activeModule &&
-                    (resumeCursor.lessonIndex ?? 0) === index
-                  }
-                  onOpen={() => onLessonOpen(index)}
-                  onToggle={() =>
-                    onLessonToggle(
-                      index,
-                      lesson.completionStatus !== "completed",
-                    )
-                  }
-                />
-              ))}
-            </div>
-          </LearningStepPanel>
+          <div className="space-y-5">
+            <LessonPath
+              token={token}
+              courseTitle={selected.course.courseTitle}
+              moduleIndex={activeModule}
+              moduleTitle={activeModuleData.title}
+              lessons={activeModuleData.lessons}
+              quizPassed={Boolean(latestAttempt?.passed)}
+              onLessonOpen={onLessonOpen}
+              onLessonComplete={(lessonIndex) => onLessonToggle(lessonIndex, true)}
+              onOpenQuiz={() => onLearningStepSelect("quiz")}
+              onOpenAssignment={() => onLearningStepSelect("assignment")}
+              onOpenFullLesson={(lessonIndex) => {
+                setFullLessonsOpen(true);
+                setFocusedFullLesson(lessonIndex);
+                window.setTimeout(
+                  () =>
+                    document
+                      .getElementById("full-lessons")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                  80,
+                );
+              }}
+            />
+
+            <details
+              id="full-lessons"
+              open={fullLessonsOpen}
+              onToggle={(event) => setFullLessonsOpen(event.currentTarget.open)}
+              className="group scroll-mt-24 rounded-[1.75rem] border border-black/[0.08] bg-white/72 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-6"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">
+                    Go deeper
+                  </span>
+                  <span className="mt-1 block text-lg font-semibold tracking-[-0.02em]">
+                    Videos, notes and the code workspace
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-2xl text-neutral-400 transition group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-500 dark:text-white/45">
+                Each lesson also has a targeted YouTube study path, compact
+                notes, hands-on practice and a lesson check.
+              </p>
+              <div className="mt-5 space-y-4">
+                {activeModuleData.lessons.map((lesson, index) => (
+                  <LessonCard
+                    key={`${activeModule}-${lesson.title}-${index}`}
+                    courseTitle={selected.course.courseTitle}
+                    lesson={lesson}
+                    index={index}
+                    moduleTitle={activeModuleData.title}
+                    pending={pendingAction === `lesson-${activeModule}-${index}`}
+                    active={
+                      focusedFullLesson === index ||
+                      (resumeCursor?.step === "lessons" &&
+                        resumeCursor.moduleIndex === activeModule &&
+                        (resumeCursor.lessonIndex ?? 0) === index &&
+                        fullLessonsOpen)
+                    }
+                    onOpen={() => onLessonOpen(index)}
+                    onToggle={() =>
+                      onLessonToggle(
+                        index,
+                        lesson.completionStatus !== "completed",
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            </details>
+          </div>
         )}
 
         {visibleLearningStep === "quiz" && showLearning && (
@@ -213,8 +273,8 @@ export function LearningRoute({
                   </div>
                   {typeof currentQuizQuestion !== "string" && currentQuizQuestion ? (
                     <fieldset className="p-4 sm:p-6" disabled={Boolean(latestAttempt?.passed)}>
-                      <legend className="text-lg font-semibold leading-7">
-                        {currentQuizQuestion.question}
+                      <legend className="w-full text-lg font-semibold leading-7">
+                        <QuestionText question={currentQuizQuestion.question} />
                       </legend>
                       <div className="mt-5 grid gap-3 sm:grid-cols-2">
                         {currentQuizQuestion.options.map((option, optionIndex) => {
@@ -259,48 +319,75 @@ export function LearningRoute({
             description="Complete the assignment and mini project entirely in the Academy workspace. Submit its files, notes, and built-in preview or terminal evidence."
           >
             <form onSubmit={onSubmitAssignment} id="assignments">
-              <section className="mb-4 rounded-2xl border border-ember/20 bg-ember/[0.07] p-4">
+              {submitted?.evaluation?.passed && (
+                <NextStepCard
+                  className="mb-4"
+                  modules={selected.course.modules}
+                  activeModule={activeModule}
+                  courseReadyForFinalProject={courseReadyForFinalProject}
+                  onOpenModule={onOpenModule}
+                />
+              )}
+              <section className="mb-4 rounded-2xl border border-ember/20 bg-ember/[0.07] p-4 sm:p-5">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-accent-text">
-                  Project brief
+                  Your project
                 </p>
-                <div className="mt-3 flex flex-col gap-4">
-                  <div className="space-y-3 text-sm leading-6 text-neutral-700 dark:text-white/65">
+                <p className="mt-2 text-lg font-semibold leading-7 tracking-[-0.01em] text-neutral-950 dark:text-white">
+                  {shortMission(activeModuleData.assignment)}
+                </p>
+                {(activeModuleData.assignmentDeliverables ?? []).length > 0 && (
+                  <RequirementPanel
+                    title="What to build"
+                    compact
+                    items={(activeModuleData.assignmentDeliverables ?? [])
+                      .slice(0, 5)
+                      .map((item) => shortStep(item, 110))}
+                  />
+                )}
+                <details className="group mt-3">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent-text [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden="true"
+                      className="transition group-open:rotate-90"
+                    >
+                      ▸
+                    </span>
+                    Full brief, bonus challenge and how it&apos;s checked
+                  </summary>
+                  <div className="mt-3 space-y-3 text-sm leading-6 text-neutral-700 dark:text-white/65">
                     <p>
                       <strong className="text-neutral-950 dark:text-white">
-                        Build:
+                        Full brief:
                       </strong>{" "}
                       {activeModuleData.assignment}
                     </p>
                     <p>
                       <strong className="text-neutral-950 dark:text-white">
-                        Extend:
+                        Bonus challenge:
                       </strong>{" "}
                       {activeModuleData.miniProject}
                     </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <RequirementPanel
+                        title="Also include"
+                        items={(activeModuleData.miniProjectDeliverables ?? []).map(
+                          (item) => shortStep(item, 140),
+                        )}
+                      />
+                      <RequirementPanel
+                        title="You're done when"
+                        items={[
+                          ...new Set([
+                            ...(activeModuleData.assignmentAssessmentCriteria ??
+                              []),
+                            ...(activeModuleData.miniProjectAssessmentCriteria ??
+                              []),
+                          ]),
+                        ]}
+                      />
+                    </div>
                   </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <RequirementPanel
-                      title="Requirements"
-                      items={[
-                        ...new Set([
-                          ...(activeModuleData.assignmentDeliverables ?? []),
-                          ...(activeModuleData.miniProjectDeliverables ?? []),
-                        ]),
-                      ]}
-                    />
-                    <RequirementPanel
-                      title="Submit when"
-                      items={[
-                        ...new Set([
-                          ...(activeModuleData.assignmentAssessmentCriteria ??
-                            []),
-                          ...(activeModuleData.miniProjectAssessmentCriteria ??
-                            []),
-                        ]),
-                      ]}
-                    />
-                  </div>
-                </div>
+                </details>
               </section>
               <PracticeCodeWorkspace
                 key={`${selected.id}-${activeModule}-assignment-workspace`}
@@ -312,24 +399,30 @@ export function LearningRoute({
                 subtitle="Build the assignment and mini project here"
                 onFilesChange={onAssignmentFilesChange}
               />
-              <div className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.07] p-4">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-300">
-                  How assessment works
-                </p>
-                <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-white/58">
-                  Submit one response that covers both the assignment and mini
-                  project. Include the relevant code or file names, a short
-                  explanation of your decisions, and evidence that the result
-                  runs. External project, repository, deployment, and demo links
-                  are not accepted.
-                </p>
-              </div>
+              <p className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.07] p-4 text-sm leading-6 text-neutral-600 dark:text-white/58">
+                <strong className="text-amber-700 dark:text-amber-300">
+                  How it&apos;s checked:
+                </strong>{" "}
+                run your code, add a short note about what you built, then
+                submit. Links to outside projects aren&apos;t accepted.
+              </p>
               {submitted?.evaluation && (
                 <EvaluationFeedback evaluation={submitted.evaluation} />
               )}
               {submitted?.status === "submitted" ||
               submitted?.status === "reviewed" ? (
-                <SubmissionSummary submission={submitted} />
+                <>
+                  <SubmissionSummary submission={submitted} />
+                  {submitted.evaluation?.passed && (
+                    <NextStepCard
+                      className="mt-5"
+                      modules={selected.course.modules}
+                      activeModule={activeModule}
+                      courseReadyForFinalProject={courseReadyForFinalProject}
+                      onOpenModule={onOpenModule}
+                    />
+                  )}
+                </>
               ) : (
                 <>
                   <textarea
@@ -377,6 +470,81 @@ export function LearningRoute({
         />
       )}
     </>
+  );
+}
+
+/** Shown once a module project is accepted: say plainly what to do next. */
+function NextStepCard({
+  modules,
+  activeModule,
+  courseReadyForFinalProject,
+  onOpenModule,
+  className = "",
+}: {
+  modules: GeneratedModule[];
+  activeModule: number;
+  courseReadyForFinalProject: boolean;
+  onOpenModule: (moduleIndex: number) => void;
+  className?: string;
+}) {
+  const next = modules[activeModule + 1];
+  const isLast = !next;
+  return (
+    <div
+      className={`rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.08] p-4 sm:p-5 ${className}`}
+    >
+      <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">
+        Module {activeModule + 1} project accepted
+      </p>
+      <h3 className="mt-1 text-lg font-semibold tracking-[-0.01em]">
+        {isLast ? "That was the last module. Nice work!" : "You're ready for the next module."}
+      </h3>
+      {next ? (
+        <p className="mt-1 text-sm leading-6 text-neutral-600 dark:text-white/60">
+          Up next: <strong>Module {activeModule + 2}, {next.title}</strong>
+        </p>
+      ) : (
+        <p className="mt-1 text-sm leading-6 text-neutral-600 dark:text-white/60">
+          {courseReadyForFinalProject
+            ? "Your final project is ready below. Finish it to earn your certificate."
+            : "Finish any remaining lessons, quizzes and projects to unlock your final project."}
+        </p>
+      )}
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        {next ? (
+          <button
+            type="button"
+            onClick={() => onOpenModule(activeModule + 1)}
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ember px-5 text-sm font-bold text-forge transition hover:bg-[#ff6a43]"
+          >
+            Start Module {activeModule + 2}
+          </button>
+        ) : courseReadyForFinalProject ? (
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById("final-project")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ember px-5 text-sm font-bold text-forge transition hover:bg-[#ff6a43]"
+          >
+            Go to the final project
+          </button>
+        ) : null}
+        <button
+          type="button"
+          onClick={() =>
+            document
+              .getElementById("modules")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-black/[0.1] px-5 text-sm font-semibold transition hover:border-ember dark:border-white/15"
+        >
+          See the course map
+        </button>
+      </div>
+    </div>
   );
 }
 

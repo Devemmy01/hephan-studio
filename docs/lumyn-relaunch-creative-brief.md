@@ -213,7 +213,7 @@ Use these only after the product owner confirms them immediately before publishi
 - Checkout is processed through Flutterwave.
 - Primary Academy URL: **https://lumynhq.studio/academy**.
 - Primary Studio URL: **https://lumynhq.studio**.
-- X/Twitter handle configured in the site metadata: **@lumynstudio**.
+- X/Twitter handle configured in the site metadata: **@hephanstudio**.
 
 ### Pricing copy options
 
@@ -739,7 +739,7 @@ Replace or approve these before asking ChatGPT for final launch assets:
 - Preferred inquiry channel: form, email, phone, WhatsApp, or calendar.
 - Confirmed social handles on Instagram, LinkedIn, X, TikTok, and YouTube.
 - Official support/contact email.
-- Whether the X handle `@lumynstudio` is current and owned.
+- Whether the X handle `@hephanstudio` is current and owned.
 - Final Academy point price and course-generation cost.
 - Any launch-only offer and its start/end dates.
 - Refund and payment terms to link.

@@ -154,7 +154,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
   const url = new URL(notification.href, window.location.origin).toString();
   const options: NotificationOptions = {
     body: notification.message,
-    tag: `lumyn-academy-${notification.id}`,
+    tag: `hephan-academy-${notification.id}`,
     icon: "/android-chrome-192x192.png",
     badge: "/android-chrome-192x192.png",
     data: { url },

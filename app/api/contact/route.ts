@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
       actorEmail: email.toLowerCase().trim(),
     });
 
-    const adminEmail = process.env.LUMYN_ADMIN_EMAIL;
+    const adminEmail = process.env.HEPHAN_ADMIN_EMAIL ?? process.env.LUMYN_ADMIN_EMAIL;
     if (adminEmail) {
       sendHephanEmail({
         to: adminEmail,
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
             <p>${escapeHtml(message.trim())}</p>
           `,
           ctaLabel: "Open Admin",
-          ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/admin/inquiries`,
+          ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/admin/inquiries`,
         }),
         text: `${name.trim()} <${email.toLowerCase().trim()}>: ${message.trim()}`,
       }).catch((error) => {

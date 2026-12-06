@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { buttonClasses } from "@/components/ui/Button";
 
 export default function SubscribeForm() {
   const [email, setEmail] = useState("");
@@ -44,20 +45,16 @@ export default function SubscribeForm() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="your@email.com"
+          placeholder="you@company.com"
           required
           disabled={status === "loading"}
-          className="w-full px-3 py-2.5 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-ember/50 transition-colors duration-200 disabled:opacity-50"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border-primary)",
-            color: "var(--text-primary)"
-          }}
+          aria-label="Email address"
+          className="w-full rounded-control border border-border bg-bg px-4 py-3 text-body-sm text-fg outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-ember focus:shadow-[0_0_0_4px_rgba(255,75,31,0.12)] disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full py-2.5 bg-ember hover:bg-[#ff6a43] text-forge text-sm font-medium rounded-2xl transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className={buttonClasses({ className: "w-full disabled:cursor-not-allowed disabled:opacity-70" })}
         >
           {status === "loading" ? (
             <>

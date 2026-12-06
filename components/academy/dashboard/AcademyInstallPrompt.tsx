@@ -17,7 +17,7 @@ export type AcademyInstallStatus =
   | "installed"
   | "manual";
 
-const INSTALL_DISMISS_KEY = "lumyn_academy_install_dismissed_at";
+const INSTALL_DISMISS_KEY = "hephan_academy_install_dismissed_at";
 const INSTALL_DISMISS_DAYS = 7;
 
 function isStandalone() {

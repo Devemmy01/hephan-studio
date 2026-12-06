@@ -8,7 +8,7 @@ import type { IAcademyStudentDocument } from "@/models/AcademyStudent";
  * skips the check, the same way it skips the listing fee.
  */
 export function creatorApprovalGate(student: IAcademyStudentDocument) {
-  if (process.env.MARKETPLACE_SKIP_LISTING_FEE === "true") return null;
+  if (process.env.MARKETPLACE_SKIP_LISTING_FEE === "true" && process.env.NODE_ENV !== "production") return null;
   const creatorStatus = getCreatorStatus(student.creatorProfile);
   if (creatorStatus === "approved") return null;
   const error =

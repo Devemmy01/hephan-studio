@@ -1,10 +1,13 @@
-import { Metadata } from "next";
-import { FilterQuery } from "mongoose";
-import dbConnect from "@/lib/mongodb";
-import Contact, { IContact } from "@/models/Contact";
-import AdminSearch from "@/components/admin/AdminSearch";
+import type { Metadata } from "next";
+import Link from "next/link";
+import clsx from "clsx";
+import type { FilterQuery } from "mongoose";
 import AdminPagination from "@/components/admin/AdminPagination";
-import DeleteButton from "@/components/admin/DeleteButton";
+import InquiryActions from "@/components/admin/studio/InquiryActions";
+import { EmptyState, PageHeader, Pill, fullDateTime, inputClass, timeAgo, type PillTone } from "@/components/admin/ui";
+import dbConnect from "@/lib/mongodb";
+import { INQUIRY_STATUSES, parseInquiryMessage, type InquiryStatus } from "@/lib/studio-constants";
+import Contact, { type IContact } from "@/models/Contact";
 
 export const dynamic = "force-dynamic";
 
@@ -12,195 +15,163 @@ export const metadata: Metadata = {
   title: "Inquiries | Admin",
 };
 
-interface PageProps {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}
+const PAGE_SIZE = 15;
 
-export default async function InquiriesPage({ searchParams }: PageProps) {
+const STATUS_TONES: Record<InquiryStatus, PillTone> = {
+  new: "ember",
+  replied: "sky",
+  converted: "signal",
+  archived: "neutral",
+};
+
+type SearchParams = { status?: string; q?: string; page?: string };
+
+// Older inquiries were saved before triage existed and have no status.
+const statusFilter = (status: InquiryStatus): FilterQuery<IContact> =>
+  status === "new" ? { $or: [{ status: "new" }, { status: { $exists: false } }] } : { status };
+
+export default async function InquiriesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const params = await searchParams;
+  const status = (INQUIRY_STATUSES.some((item) => item.id === params.status) ? params.status : params.status === "all" ? "all" : "new") as
+    | InquiryStatus
+    | "all";
+  const q = (params.q ?? "").trim().slice(0, 80);
+  const page = Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1);
+
   await dbConnect();
 
-  const resolvedParams = await searchParams;
-  const page = parseInt(resolvedParams.page as string) || 1;
-  const query = (resolvedParams.q as string) || "";
-  const limit = 10;
-  const skip = (page - 1) * limit;
-
-  // Build filter
-  const filter: FilterQuery<IContact> = {};
-  if (query) {
-    filter.$or = [
-      { name: { $regex: query, $options: "i" } },
-      { email: { $regex: query, $options: "i" } },
-      { message: { $regex: query, $options: "i" } },
-    ];
+  const filters: FilterQuery<IContact>[] = [];
+  if (status !== "all") filters.push(statusFilter(status));
+  if (q) {
+    const pattern = { $regex: q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
+    filters.push({ $or: [{ name: pattern }, { email: pattern }, { message: pattern }] });
   }
+  const filter: FilterQuery<IContact> = filters.length ? { $and: filters } : {};
 
-  // Fetch from DB
-  const [inquiries, total] = (await Promise.all([
+  const [inquiries, total, counts] = await Promise.all([
     Contact.find(filter)
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit)
-      .lean(),
+      .skip((page - 1) * PAGE_SIZE)
+      .limit(PAGE_SIZE)
+      .lean<IContact[]>(),
     Contact.countDocuments(filter),
-  ])) as [IContact[], number];
+    Promise.all(INQUIRY_STATUSES.map((item) => Contact.countDocuments(statusFilter(item.id)))),
+  ]);
+  const countFor = Object.fromEntries(INQUIRY_STATUSES.map((item, index) => [item.id, counts[index]])) as Record<InquiryStatus, number>;
+  const allCount = counts.reduce((sum, value) => sum + value, 0);
+  const totalPages = Math.ceil(total / PAGE_SIZE);
 
-  const totalPages = Math.ceil(total / limit);
-
-  // Parse URL search parameters for the pagination component
   const queryParams = new URLSearchParams();
-  if (query) queryParams.set("q", query);
+  if (status !== "new") queryParams.set("status", status);
+  if (q) queryParams.set("q", q);
+
+  const tabHref = (id: string) => {
+    const search = new URLSearchParams();
+    if (id !== "new") search.set("status", id);
+    if (q) search.set("q", q);
+    const text = search.toString();
+    return `/admin/inquiries${text ? `?${text}` : ""}`;
+  };
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tighter uppercase text-white">
-          Inquiries
-        </h1>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Studio"
+        title="Inquiries"
+        description="Messages from the contact form. Reply, archive, or convert the good ones into projects so they're tracked to delivery."
+      />
 
-      <div className="bg-[#0a0a0a] border border-[#222] rounded-2xl shadow-soft overflow-hidden">
-        <div className="p-6 border-b border-[#222] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-forge">
-          <div className="w-full sm:max-w-md">
-            <AdminSearch placeholder="Search name, email or message..." />
-          </div>
-          <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-neutral-500">
-            Total inquiries: <span className="text-white ml-2">{total}</span>
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <nav aria-label="Inquiry status" className="flex flex-wrap gap-1.5">
+          {[...INQUIRY_STATUSES, { id: "all", label: "All" } as const].map((item) => {
+            const active = status === item.id;
+            const count = item.id === "all" ? allCount : countFor[item.id];
+            return (
+              <Link
+                key={item.id}
+                href={tabHref(item.id)}
+                aria-current={active ? "page" : undefined}
+                className={clsx(
+                  "flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
+                  active ? "border-white/20 bg-white/[0.08] text-white" : "border-white/[0.07] text-white/55 hover:text-white",
+                )}
+              >
+                {item.label}
+                <span className={clsx("tabular-nums", item.id === "new" && count > 0 ? "text-ember" : "text-white/40")}>{count}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <form action="/admin/inquiries" className="w-full lg:w-72">
+          {status !== "new" && <input type="hidden" name="status" value={status} />}
+          <label htmlFor="inquiry-search" className="sr-only">Search inquiries</label>
+          <input id="inquiry-search" name="q" defaultValue={q} placeholder="Search name, email or message" className={clsx(inputClass, "h-9 py-0")} />
+        </form>
+      </section>
 
-        {/* Desktop Table View */}
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#222] bg-forge">
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Sender</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Message</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-widest text-neutral-500">Date</th>
-                <th className="px-6 py-4 text-right text-xs font-bold uppercase tracking-widest text-neutral-500">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#222] text-sm">
-              {inquiries.length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-neutral-600 uppercase tracking-widest text-sm font-semibold">
-                    {query ? "No inquiries found matching your search." : "No inquiries yet."}
-                  </td>
-                </tr>
-              ) : (
-                inquiries.map((inquiry: IContact) => (
-                  <tr key={inquiry._id.toString()} className="hover:bg-[#111] transition-colors">
-                    <td className="px-6 py-4 align-top">
-                      <div className="font-bold text-white tracking-wide">{inquiry.name}</div>
-                      <div className="text-xs font-medium text-ember mt-1 tracking-wider">{inquiry.email}</div>
-                    </td>
-                    <td className="px-6 py-4 align-top">
-                      {/* Three-line preview; the full message opens in place. */}
-                      <details className="group max-w-xl">
-                        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                          <p className="text-neutral-400 whitespace-pre-wrap line-clamp-3 font-medium tracking-wide group-open:hidden">
-                            {inquiry.message}
-                          </p>
-                          <span className="mt-2 inline-block text-xs font-semibold text-ember group-open:hidden">Read full message</span>
-                          <span className="hidden text-xs font-semibold text-ember group-open:inline-block">Show less</span>
-                        </summary>
-                        <p className="mt-3 text-neutral-300 whitespace-pre-wrap break-words font-medium leading-relaxed tracking-wide">
-                          {inquiry.message}
-                        </p>
-                      </details>
-                    </td>
-                    <td className="px-6 py-4 text-neutral-500 font-semibold tracking-wider whitespace-nowrap align-top">
-                      {new Date(inquiry.createdAt).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </td>
-                    <td className="px-6 py-4 align-top">
-                      <div className="flex items-start justify-end gap-2">
-                        <a
-                          href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Hephan")}`}
-                          className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] bg-white/[0.03] px-3 text-xs font-semibold text-neutral-200 transition hover:border-ember/60"
-                        >
-                          Reply
-                        </a>
-                        <DeleteButton
-                          endpoint={`/api/admin/inquiries/${inquiry._id}`}
-                          itemName={`the inquiry from ${inquiry.name}`}
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile Card View */}
-        <div className="md:hidden divide-y divide-[#222]">
-          {inquiries.length === 0 ? (
-            <div className="px-4 py-12 text-center text-neutral-600 uppercase tracking-widest font-semibold text-sm">
-              {query ? "No inquiries found matching your search." : "No inquiries yet."}
-            </div>
-          ) : (
-            inquiries.map((inquiry: IContact) => (
-              <div key={inquiry._id.toString()} className="p-6 bg-[#0a0a0a] hover:bg-[#111] transition-colors">
-                <div className="flex justify-between items-start mb-3">
-                  <div>
-                    <div className="font-bold text-white tracking-title text-base">{inquiry.name}</div>
-                    <div className="text-xs text-ember font-bold tracking-widest">{inquiry.email}</div>
+      <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+        {inquiries.length === 0 ? (
+          <EmptyState
+            message={
+              q
+                ? "No inquiries match this search."
+                : status === "new"
+                  ? "Inbox zero. New messages from the contact form land here."
+                  : "Nothing here yet."
+            }
+          />
+        ) : (
+          <ul className="divide-y divide-white/[0.06]">
+            {inquiries.map((inquiry) => {
+              const parsed = parseInquiryMessage(inquiry.message);
+              const itemStatus: InquiryStatus = inquiry.status ?? "new";
+              return (
+                <li key={inquiry._id.toString()} className="grid gap-5 px-5 py-5 sm:px-6 lg:grid-cols-[1fr_auto]">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-semibold text-white">{inquiry.name}</p>
+                      {parsed.company && <span className="text-sm text-white/55">· {parsed.company}</span>}
+                      <Pill tone={STATUS_TONES[itemStatus]}>{itemStatus}</Pill>
+                      {parsed.topic && <Pill>{parsed.topic}</Pill>}
+                    </div>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-white/45">
+                      <a href={`mailto:${inquiry.email}`} className="text-ember hover:text-white">
+                        {inquiry.email}
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={new Date(inquiry.createdAt).toISOString()} title={fullDateTime(inquiry.createdAt)}>
+                        {timeAgo(inquiry.createdAt)}
+                      </time>
+                    </p>
+                    <details className="group mt-3 max-w-3xl">
+                      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <p className="line-clamp-3 whitespace-pre-wrap text-sm leading-6 text-white/70 group-open:hidden">{parsed.body}</p>
+                        {parsed.body.length > 220 && (
+                          <span className="mt-1 inline-block text-xs font-semibold text-ember group-open:hidden">Read all</span>
+                        )}
+                        <span className="hidden text-xs font-semibold text-ember group-open:inline-block">Show less</span>
+                      </summary>
+                      <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-white/80">{parsed.body}</p>
+                    </details>
                   </div>
-                  <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest whitespace-nowrap bg-neutral-900 border border-[#222] rounded px-2 py-1">
-                    {new Date(inquiry.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </div>
-                </div>
-                <div className="bg-forge rounded-xl p-4 border border-[#222] mt-4">
-                  <p className="text-sm text-neutral-400 font-medium whitespace-pre-wrap leading-relaxed tracking-wide">
-                    {inquiry.message}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-600">
-                    {new Date(inquiry.createdAt).toLocaleTimeString("en-US", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your inquiry to Hephan")}`}
-                      className="inline-flex min-h-9 items-center rounded-lg border border-[#2a2a2a] px-3 text-xs font-semibold text-neutral-200"
-                    >
-                      Reply
-                    </a>
-                    <DeleteButton
-                      endpoint={`/api/admin/inquiries/${inquiry._id}`}
-                      itemName={`the inquiry from ${inquiry.name}`}
-                    />
-                  </div>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        {totalPages > 0 && (
-          <div className="p-6 border-t border-[#222] bg-forge">
-            <AdminPagination
-              currentPage={page}
-              totalPages={totalPages}
-              baseUrl="/admin/inquiries"
-              queryParams={queryParams}
-            />
+                  <InquiryActions
+                    id={inquiry._id.toString()}
+                    name={inquiry.name}
+                    email={inquiry.email}
+                    status={itemStatus}
+                    projectId={inquiry.projectId ? inquiry.projectId.toString() : null}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {totalPages > 1 && (
+          <div className="border-t border-white/[0.07] p-5 sm:px-6">
+            <AdminPagination currentPage={page} totalPages={totalPages} baseUrl="/admin/inquiries" queryParams={queryParams} />
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

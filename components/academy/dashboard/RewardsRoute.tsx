@@ -1,6 +1,7 @@
 "use client";
 
 import { DIAMONDS_TO_UNLOCK_CERTIFICATE, REFERRALS_PER_DIAMOND } from "@/lib/academy";
+import { LeaguePanel } from "@/components/academy/quest/LeaguePanel";
 import { AwardIcon } from "@/components/academy/dashboard/icons";
 import type { DashboardBadge, DashboardGamification } from "@/components/academy/dashboard/types";
 
@@ -16,6 +17,7 @@ const BADGE_INFO: Record<string, { name: string; description: string }> = {
 const ALL_BADGE_IDS = Object.keys(BADGE_INFO);
 
 export function RewardsRoute({
+  token,
   gamification,
   diamondsBalance,
   referralCode,
@@ -23,6 +25,7 @@ export function RewardsRoute({
   referralLink,
   onCopyReferralLink,
 }: {
+  token: string;
   gamification: DashboardGamification;
   diamondsBalance: number;
   referralCode?: string;
@@ -84,6 +87,8 @@ export function RewardsRoute({
           </p>
         </div>
       </section>
+
+      <LeaguePanel token={token} referralCode={referralCode} />
 
       <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
         <div className="flex items-center justify-between gap-4">

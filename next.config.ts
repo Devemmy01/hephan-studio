@@ -60,10 +60,21 @@ const nextConfig: NextConfig = {
     const firebaseAuthOrigin = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
       ? `https://${process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`
       : undefined;
+    // Academy lesson videos: YouTube study videos (lib/youtube.ts builds
+    // https://www.youtube.com/embed/<id> URLs) and Bunny Stream creator videos
+    // (lib/bunny-stream.ts builds https://iframe.mediadelivery.net/embed/... URLs).
+    // Without these the lesson player shows "This content is blocked".
+    const videoEmbedOrigins = [
+      "https://www.youtube.com",
+      "https://www.youtube-nocookie.com",
+      "https://iframe.mediadelivery.net",
+    ];
     // frame-src: what THIS site's pages are allowed to embed as an iframe.
-    // Only 'self', the dedicated ads subdomain (if configured) and the
-    // Firebase auth domain — nothing else on the site frames third-party content.
-    const frameSrc = ["'self'", adsOrigin, firebaseAuthOrigin].filter(Boolean).join(" ");
+    // 'self', the dedicated ads subdomain (if configured), the Firebase auth
+    // domain, and the lesson video hosts above — nothing else frames third-party content.
+    const frameSrc = ["'self'", adsOrigin, firebaseAuthOrigin, ...videoEmbedOrigins]
+      .filter(Boolean)
+      .join(" ");
 
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
@@ -103,20 +114,8 @@ const nextConfig: NextConfig = {
       },
     ];
 
-    // The homepage's Forge Core can be steered by hand through the camera
-    // (opt-in, processed on-device), so only "/" lets this site ask for it.
-    const homeHeaders = [
-      {
-        key: "Permissions-Policy",
-        value:
-          "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
-      },
-    ];
-
     return [
       { source: "/((?!ad-frame).*)", headers: securityHeaders },
-      // Listed after the site-wide headers so its Permissions-Policy wins on "/".
-      { source: "/", headers: homeHeaders },
       { source: "/ad-frame/:path*", headers: adFrameHeaders },
       { source: "/admin/:path*", headers: privateRouteHeaders },
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },

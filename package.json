@@ -34,7 +34,6 @@
     "brand:assets": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "1.0.1",
     "@tailwindcss/typography": "^0.5.19",
     "@tiptap/extension-highlight": "^3.22.0",
     "@tiptap/extension-image": "^3.22.0",
@@ -56,7 +55,7 @@
     "jose": "^4.15.9",
     "mongodb": "^6.12.0",
     "mongoose": "^8.24.2",
-    "next": "^15.5.22",
+    "next": "^15.5.29",
     "next-auth": "^4.24.15",
     "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
@@ -70,9 +69,11 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.1.0",
+    "eslint-config-next": "^15.5.12",
     "postcss": "^8.5.25",
     "tailwindcss": "^3.4.17",
     "ts-node": "^10.9.2",
@@ -81,6 +82,6 @@
   },
   "overrides": {
     "postcss": "$postcss",
-    "sharp": "0.35.0"
+    "sharp": "0.35.5"
   }
 }

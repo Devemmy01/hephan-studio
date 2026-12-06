@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import AcademyProductStage from "@/components/academy/AcademyProductStage";
 import { LanguageLogo } from "@/components/academy/LanguageLogo";
-import AstraMascot from "@/components/academy/AstraMascot";
 import {
   ArrowIcon,
   CheckIcon,
-  CourseStudioPreview,
+  AcademyHeroVisual,
   FeatureCard,
 } from "@/components/academy/AcademyLandingParts";
 import {
   ACADEMY_TUTOR_NAME,
   academyFaqs,
+  academyLanguages,
   academySubscriptionPlan,
   academyTracks,
   DIAMONDS_TO_UNLOCK_CERTIFICATE,
@@ -192,17 +193,30 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
         <div className="ambient-glow pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-cyan-300/[0.07] blur-[110px] [animation-delay:-10s] [animation-direction:alternate-reverse]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-          <div>
+          <div className="min-w-0">
             <Reveal>
               <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">
                 <span className="h-2 w-2 rounded-full bg-ember" />
                 Hephan Academy
               </div>
-              <h1 className="max-w-[760px] text-balance text-[clamp(2.85rem,5vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.045em]">
-                Learn to build, one course
-                <span className="text-accent-text">
-                  {" "}
+              <h1 className="max-w-[780px] text-balance text-[clamp(3rem,5.4vw,6.1rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+                Learn to build, one course{" "}
+                <span className="relative inline-block whitespace-nowrap text-accent-text">
                   at a time.
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 14"
+                    preserveAspectRatio="none"
+                    className="absolute -bottom-2 left-0 h-[0.16em] w-full"
+                  >
+                    <path
+                      d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8"
+                      fill="none"
+                      stroke="#FF4B1F"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--text-secondary)] md:text-xl">
@@ -222,17 +236,34 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   See pricing
                 </Link>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[var(--text-tertiary)]">
-                {[
-                  "Free forever to learn",
-                  "Learn at your level",
-                  "Build portfolio proof",
-                ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    <CheckIcon />
-                    {item}
-                  </span>
-                ))}
+              <div className="mt-10 border-t border-[var(--border-primary)] pt-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
+                  Start with
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2.5">
+                  {academyLanguages
+                    .filter((language) => language.available)
+                    .map((language) => (
+                      <li
+                        key={language.id}
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--border-secondary)] bg-surface px-3.5 py-2 text-xs font-medium"
+                      >
+                        <LanguageLogo language={language.id} className="h-4 w-4" />
+                        {language.label}
+                      </li>
+                    ))}
+                  <li className="inline-flex items-center rounded-full border border-dashed border-[var(--border-primary)] px-3.5 py-2 text-xs font-medium text-[var(--text-tertiary)]">
+                    +{academyLanguages.filter((language) => !language.available).length} more soon
+                  </li>
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[var(--text-tertiary)]">
+                  {["Free forever to learn", "Learn at your level", "Build portfolio proof"].map((item) => (
+                    <span key={item} className="inline-flex items-center gap-2">
+                      <CheckIcon />
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
               <p className="mt-6 text-sm text-[var(--text-secondary)]">
                 Want to teach instead?{" "}
@@ -243,25 +274,26 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             </Reveal>
           </div>
 
-          <Reveal delay={120} variant="scale">
-            <div className="relative">
-              <CourseStudioPreview />
-              <div className="pointer-events-none absolute -bottom-8 -right-5 hidden w-44 rounded-[1.7rem] border border-ember/20 bg-white/85 p-3 shadow-[0_24px_70px_rgba(53,42,110,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111018]/88 sm:block lg:-bottom-10 lg:-right-8 lg:w-52">
-                <div className="flex items-center gap-3">
-                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-ember/10">
-                    <AstraMascot expression="happy" className="h-20 w-20 translate-y-1" priority />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-                      Astra
-                    </p>
-                    <p className="mt-1 text-xs font-semibold leading-5 text-[var(--text-secondary)]">
-                      Your AI learning assistant
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <Reveal delay={120} variant="scale" className="min-w-0">
+            <AcademyHeroVisual />
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="inside-title" className="relative overflow-hidden border-b border-[var(--border-primary)] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="label-sm">Inside the app</p>
+            <h2 id="inside-title" className="mt-4 text-balance text-4xl font-medium tracking-[-0.04em] md:text-6xl">
+              Your path, your goal, your streak.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+              Every lesson sits on a clear path. Short questions give instant feedback, and a daily
+              goal and streak keep you coming back.
+            </p>
+          </Reveal>
+          <Reveal className="mt-12 md:mt-16" variant="scale">
+            <AcademyProductStage />
           </Reveal>
         </div>
       </section>

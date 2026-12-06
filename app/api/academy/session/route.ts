@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB, { MongoConnectionUnavailableError } from "@/lib/mongodb";
-import { ACADEMY_SESSION_MAX_AGE_SECONDS, createAcademySessionToken } from "@/lib/academy-session";
+import { ACADEMY_SESSION_MAX_AGE_SECONDS, createAcademySessionToken, ACADEMY_SESSION_COOKIE, LEGACY_ACADEMY_SESSION_COOKIE } from "@/lib/academy-session";
 import { FirebaseCertificatesUnavailableError, verifyAcademyToken } from "@/lib/firebase/admin";
 import { sendAcademyEmail } from "@/lib/academy-emails";
 import { creditAcademyReferral, ensureAcademyReferralCode } from "@/lib/academy-referrals";
@@ -122,7 +122,8 @@ export async function POST(request: NextRequest) {
       name: decoded.name,
     });
 
-    response.cookies.set("lumyn_academy_session", academySessionToken, {
+    response.cookies.set(LEGACY_ACADEMY_SESSION_COOKIE, "", { path: "/", maxAge: 0 });
+    response.cookies.set(ACADEMY_SESSION_COOKIE, academySessionToken, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
@@ -167,7 +168,8 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE() {
   const response = NextResponse.json({ success: true });
-  response.cookies.set("lumyn_academy_session", "", {
+  response.cookies.set(LEGACY_ACADEMY_SESSION_COOKIE, "", { path: "/", maxAge: 0 });
+  response.cookies.set(ACADEMY_SESSION_COOKIE, "", {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

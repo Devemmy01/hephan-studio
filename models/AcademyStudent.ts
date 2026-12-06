@@ -31,6 +31,18 @@ export interface IAcademyStudentDocument extends Document {
     streakLongest: number;
     activeDates: string[];
     badges: IAcademyStudentBadge[];
+    /** XP the student aims to earn each day (drives the daily goal ring). */
+    dailyGoalXp?: number;
+    /** XP earned on `date` (UTC day key). Reset implicitly when the date rolls over. */
+    dailyXp?: { date: string; xp: number };
+    /** XP earned in ISO week `week` (e.g. 2026-W45). Drives the weekly league. */
+    weeklyXp?: { week: string; xp: number };
+    /** Earned at every 7-day streak milestone; spent automatically to cover a missed day. */
+    streakFreezes?: number;
+    /** Study buddies: other students whose streaks this student follows. */
+    buddyUids?: string[];
+    /** Whether the student appears on league leaderboards. Defaults to true. */
+    leaderboardVisible?: boolean;
   };
   diamondsBalance: number;
   referralCode?: string;
@@ -162,6 +174,18 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
         ],
         default: [],
       },
+      dailyGoalXp: { type: Number, default: 50, min: 10, max: 500 },
+      dailyXp: {
+        type: new Schema({ date: String, xp: { type: Number, default: 0 } }, { _id: false }),
+        default: undefined,
+      },
+      weeklyXp: {
+        type: new Schema({ week: String, xp: { type: Number, default: 0 } }, { _id: false }),
+        default: undefined,
+      },
+      streakFreezes: { type: Number, default: 0, min: 0, max: 3 },
+      buddyUids: { type: [String], default: [] },
+      leaderboardVisible: { type: Boolean, default: true },
     },
     diamondsBalance: {
       type: Number,

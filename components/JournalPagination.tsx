@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClasses } from "@/components/ui/Button";
 
 
 interface JournalPaginationProps {
@@ -22,59 +23,26 @@ export default function JournalPagination({
     return `${basePath}?${params.toString()}`;
   };
 
+  const disabled = buttonClasses({ variant: "secondary", className: "pointer-events-none opacity-40" });
   return (
-    <div className="flex items-center justify-center space-x-2 mt-12">
+    <nav aria-label="Pagination" className="mt-14 flex items-center justify-between gap-4 border-t border-border pt-8">
       {currentPage > 1 ? (
-        <Link
-          href={createPageUrl(currentPage - 1)}
-          className="px-4 py-2  text-sm font-medium hover:opacity-80 transition-all"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border-primary)",
-            color: "var(--text-primary)",
-            border: "1px solid var(--border-primary)"
-          }}
-        >
-          Previous
+        <Link href={createPageUrl(currentPage - 1)} className={buttonClasses({ variant: "secondary" })}>
+          ← Newer
         </Link>
       ) : (
-        <button disabled className="px-4 py-2  text-sm font-medium opacity-50 cursor-not-allowed" style={{
-          backgroundColor: "var(--bg-secondary)",
-          borderColor: "var(--border-secondary)",
-          color: "var(--text-tertiary)",
-          border: "1px solid var(--border-secondary)"
-        }}>
-          Previous
-        </button>
+        <span aria-disabled="true" className={disabled}>← Newer</span>
       )}
-
-      <div className="text-sm font-medium mx-4" style={{ color: "var(--text-secondary)" }}>
-        {currentPage} / {totalPages}
-      </div>
-
+      <p className="font-mono text-label uppercase text-muted">
+        Page {currentPage} of {totalPages}
+      </p>
       {currentPage < totalPages ? (
-        <Link
-          href={createPageUrl(currentPage + 1)}
-          className="px-4 py-2  text-sm font-medium hover:opacity-80 transition-all"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border-primary)",
-            color: "var(--text-primary)",
-            border: "1px solid var(--border-primary)"
-          }}
-        >
-          Next
+        <Link href={createPageUrl(currentPage + 1)} className={buttonClasses({ variant: "secondary" })}>
+          Older →
         </Link>
       ) : (
-        <button disabled className="px-4 py-2  text-sm font-medium opacity-50 cursor-not-allowed" style={{
-          backgroundColor: "var(--bg-secondary)",
-          borderColor: "var(--border-secondary)",
-          color: "var(--text-tertiary)",
-          border: "1px solid var(--border-secondary)"
-        }}>
-          Next
-        </button>
+        <span aria-disabled="true" className={disabled}>Older →</span>
       )}
-    </div>
+    </nav>
   );
 }

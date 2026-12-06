@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-/** lumynhq.studio (apex) permanently redirects to www.lumynhq.studio at the
+/** hephanstudio.com (apex) permanently redirects to www.hephanstudio.com at the
  * domain level — www is the actual canonical host. Normalizing here means
  * every canonical tag, OG url, and JSON-LD @id stays correct even if
  * NEXT_PUBLIC_SITE_URL is ever set to the apex form again (as it was in
@@ -12,8 +12,8 @@ function normalizeSiteUrl(raw: string): string {
   const trimmed = raw.replace(/\/+$/, "");
   try {
     const url = new URL(trimmed);
-    if (url.hostname === "lumynhq.studio") {
-      url.hostname = "www.lumynhq.studio";
+    if (url.hostname === "hephanstudio.com") {
+      url.hostname = "www.hephanstudio.com";
       return url.origin;
     }
     return trimmed;
@@ -23,20 +23,20 @@ function normalizeSiteUrl(raw: string): string {
 }
 
 export const SITE_URL = normalizeSiteUrl(
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lumynhq.studio",
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hephanstudio.com",
 );
 
 export const SITE_NAME = "Hephan";
 export const SITE_LEGAL_NAME = "Hephan";
-export const DEFAULT_OG_IMAGE = "/og-image.png";
+export const DEFAULT_OG_IMAGE = "/opengraph-image";
 export const SITE_DESCRIPTION =
-  "Hephan is a product studio. We build software first, then the hardware that runs it.";
-export const SITE_TAGLINE = "Build the whole thing.";
+  "Hephan is a product studio. We build our own products and bring your ideas to life: websites, web apps, and mobile apps.";
+export const SITE_TAGLINE = "Ideas become products.";
 export const SITE_KEYWORDS = [
   "Hephan",
   "Hephan Studio",
   "product studio",
-  "software and hardware product studio",
+  "web and mobile app product studio",
   "software product studio",
   "custom software development company",
   "product design studio",
@@ -138,8 +138,8 @@ export function buildMetadata({
       title: socialTitle,
       description,
       images: [fullOgImage],
-      creator: "@lumynstudio",
-      site: "@lumynstudio",
+      creator: "@HephanStudio",
+      site: "https://x.com/hephanstudio?s=11",
     },
   };
 }

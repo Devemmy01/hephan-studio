@@ -46,3 +46,10 @@ next-env.d.ts
 
 # Hephan brand kit source (assets are copied into /public/brand and /components)
 /brand/
+
+# One-off local scripts
+/scratch/*.js
+/.next-*/
+
+# Launch campaign assets (videos, graphics, audio, render scripts)
+/campaign/

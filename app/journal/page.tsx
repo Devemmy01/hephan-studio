@@ -4,7 +4,6 @@ import { FilterQuery } from "mongoose";
 import dbConnect from "@/lib/mongodb";
 import Post, { IPost } from "@/models/Post";
 import BlogCard from "@/components/BlogCard";
-import SectionWrapper from "@/components/SectionWrapper";
 import JournalSearch from "@/components/JournalSearch";
 import JournalPagination from "@/components/JournalPagination";
 import SubscribeForm from "@/components/SubscribeForm";
@@ -118,50 +117,53 @@ export default async function JournalPage({ searchParams }: PageProps) {
 
       <InteriorHero
         eyebrow="Journal"
-        title="Ideas in"
-        accent="working form."
-        description="Essays on software engineering, product judgment, learning, and the thinking behind the tools we build."
-        signals={["Product thinking", "Engineering", "Learning"]}
-        note="Hephan Journal"
+        title="Notes from"
+        accent="the studio."
+        description="Essays on software engineering, product judgment and learning: the thinking behind what we build, for us and for our partners."
+        signals={["Product strategy", "Engineering", "Learning"]}
+        note="Topics"
       />
 
-      <SectionWrapper background="default">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          
-          {/* Posts Column */}
-          <div>
-            {!posts.length && (
-              <div className="py-12 border border-dashed  text-center" style={{ borderColor: "var(--border-primary)", color: "var(--text-secondary)" }}>
-                <p>No posts found matching your criteria.</p>
-                {query && (
-                  <Link href="/journal" className="text-accent-text font-medium mt-4 inline-block hover:underline">
-                    Clear filters
-                  </Link>
-                )}
-              </div>
-            )}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 md:px-8">
+          {featured && (
+            <div className="mb-14 md:mb-20">
+              <BlogCard
+                title={featured.title}
+                slug={featured.slug}
+                excerpt={featured.excerpt}
+                tags={featured.tags}
+                readingTime={featured.readingTime}
+                createdAt={featured.createdAt}
+                variant="featured"
+              />
+            </div>
+          )}
 
-            {/* Featured */}
-            {featured && (
-              <div className="mb-10">
-                <h2 className="label-sm mb-5">Featured</h2>
-                <BlogCard
-                  title={featured.title}
-                  slug={featured.slug}
-                  excerpt={featured.excerpt}
-                  tags={featured.tags}
-                  readingTime={featured.readingTime}
-                  createdAt={featured.createdAt}
-                  variant="featured"
-                />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+            <div>
+              <div className="mb-8 flex items-end justify-between gap-4 border-b border-border pb-5">
+                <h2 className="font-display text-h3 font-semibold tracking-display text-fg">
+                  {query ? `Results for “${query}”` : featured ? "Latest" : "Articles"}
+                </h2>
+                <p className="font-mono text-label uppercase text-muted">
+                  {totalCount} {totalCount === 1 ? "article" : "articles"}
+                </p>
               </div>
-            )}
 
-            {/* Rest */}
-            {rest.length > 0 && (
-              <div className={featured ? "border-t pt-10" : ""} style={featured ? { borderColor: "var(--border-primary)" } : {}}>
-                <h2 className={featured ? "label-sm mb-6" : "sr-only"}>All articles</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {!posts.length && (
+                <div className="mk-card rounded-card px-6 py-14 text-center">
+                  <p className="text-body text-muted">No articles match that search.</p>
+                  {query && (
+                    <Link href="/journal" className="mt-4 inline-block font-medium text-fg underline underline-offset-4">
+                      Clear search
+                    </Link>
+                  )}
+                </div>
+              )}
+
+              {rest.length > 0 && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {rest.map((post: IPost, i: number) => (
                     <BlogCard
                       key={post._id.toString()}
@@ -175,61 +177,42 @@ export default async function JournalPage({ searchParams }: PageProps) {
                     />
                   ))}
                 </div>
+              )}
+
+              <JournalPagination currentPage={page} totalPages={totalPages} queryParams={queryParams} />
+
+              <div className="mt-12 flex justify-center">
+                <AdSlot placement="journal-index-bottom" />
               </div>
-            )}
-
-            {/* Pagination Component */}
-            <JournalPagination
-              currentPage={page}
-              totalPages={totalPages}
-              queryParams={queryParams}
-            />
-
-            <div className="mt-12 flex justify-center">
-              <AdSlot placement="journal-index-bottom" />
             </div>
+
+            <aside className="h-fit space-y-4 lg:sticky lg:top-28" aria-label="Journal sidebar">
+              <div className="mk-card rounded-card p-6">
+                <h2 className="eyebrow mb-4">Search</h2>
+                <JournalSearch />
+              </div>
+
+              <JournalTagsFilter allTags={allTags as string[]} />
+
+              <div className="relative overflow-hidden rounded-card border border-white/10 bg-forge p-6 text-ash">
+                <div aria-hidden="true" className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(255,75,31,0.3),transparent)]" />
+                <h2 className="relative font-mono text-label uppercase text-steel">Newsletter</h2>
+                <p className="relative mt-3 font-display text-[22px] font-semibold leading-[28px] tracking-display text-ash">
+                  New essays, a few times a month.
+                </p>
+                <p className="relative mb-5 mt-2 text-body-sm text-steel">No fluff. Unsubscribe any time.</p>
+                <div className="relative [&_input]:border-white/15 [&_input]:bg-white/5 [&_input]:text-ash [&_input]:placeholder:text-steel">
+                  <SubscribeForm />
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <AdSlot placement="journal-index-sidebar" />
+              </div>
+            </aside>
           </div>
-
-          {/* Sidebar */}
-          <aside className="h-fit space-y-5 lg:sticky lg:top-32" aria-label="Journal sidebar">
-            {/* Search */}
-            <div className="card-flat rounded-2xl p-6" style={{
-              backgroundColor: "var(--bg-primary)",
-              borderColor: "var(--border-primary)",
-              border: "1px solid var(--border-primary)"
-            }}>
-              <h2 className="font-semibold text-sm mb-4 tracking-tight" style={{ color: "var(--text-primary)" }}>
-                Search
-              </h2>
-              <JournalSearch />
-            </div>
-
-            {/* Tags */}
-            <JournalTagsFilter
-              allTags={allTags as string[]}
-            />
-
-            {/* Subscribe box */}
-            <div className="rounded-2xl p-6" style={{
-              backgroundColor: "var(--bg-secondary)",
-              borderColor: "var(--border-primary)",
-              border: "1px solid var(--border-primary)"
-            }}>
-              <h2 className="font-semibold text-sm mb-2 tracking-tight" style={{ color: "var(--text-primary)" }}>
-                Subscribe
-              </h2>
-              <p className="text-xs leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
-                Occasional essays. No fluff.
-              </p>
-              <SubscribeForm />
-            </div>
-
-            <div className="flex justify-center">
-              <AdSlot placement="journal-index-sidebar" />
-            </div>
-          </aside>
         </div>
-      </SectionWrapper>
+      </section>
     </>
   );
 }

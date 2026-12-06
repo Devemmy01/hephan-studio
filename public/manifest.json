@@ -1,7 +1,7 @@
 {
   "name": "Hephan",
   "short_name": "Hephan",
-  "description": "Hephan is a product studio. We build software first, then the hardware that runs it.",
+  "description": "Hephan is a product studio. We design, build and run websites, web apps and mobile apps.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

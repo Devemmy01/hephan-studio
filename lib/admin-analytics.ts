@@ -6,6 +6,9 @@ import ActivityEvent from "@/models/ActivityEvent";
 import Contact from "@/models/Contact";
 import CreatorCourse from "@/models/CreatorCourse";
 import MarketplacePayment from "@/models/MarketplacePayment";
+import Project from "@/models/Project";
+import { countRenewalsDue } from "@/lib/stack";
+import { OPEN_STAGES } from "@/lib/studio-constants";
 import Subscriber from "@/models/Subscriber";
 
 export type DailyPoint = { date: string; value: number };
@@ -23,6 +26,18 @@ export type AdminAnalytics = {
   queues: { pendingCreators: number; refundsDue: number; coursesInReview: number };
   marketplace: { publishedCourses: number; salesInRange: number };
   site: { subscribers: number; inquiriesInRange: number };
+};
+
+/** Creators waiting on an admin decision (new applications, and older paid listings never reviewed). */
+const PENDING_CREATOR_FILTER = {
+  $or: [
+    { "creatorProfile.application.status": "pending" },
+    {
+      "creatorProfile.application.status": { $exists: false },
+      "creatorProfile.listingFee.status": "paid",
+      "creatorProfile.payoutStatus": { $ne: "active" },
+    },
+  ],
 };
 
 const STREAM_LABELS: Record<string, string> = {
@@ -106,16 +121,7 @@ export async function getAdminAnalytics(rangeDays = 30): Promise<AdminAnalytics>
       { $match: { status: "success", paidAt: { $gte: since } } },
       { $group: { _id: { kind: "$kind", currency: "$currency" }, amount: { $sum: "$amount" }, count: { $sum: 1 } } },
     ]),
-    AcademyStudent.countDocuments({
-      $or: [
-        { "creatorProfile.application.status": "pending" },
-        {
-          "creatorProfile.application.status": { $exists: false },
-          "creatorProfile.listingFee.status": "paid",
-          "creatorProfile.payoutStatus": { $ne: "active" },
-        },
-      ],
-    }),
+    AcademyStudent.countDocuments(PENDING_CREATOR_FILTER),
     AcademyStudent.countDocuments({ "creatorProfile.application.refund.status": "due" }),
     CreatorCourse.countDocuments({ status: "pending_review" }),
     CreatorCourse.countDocuments({ status: "published" }),
@@ -189,5 +195,24 @@ export async function getActivityFeed({ area, type, q, page = 1 }: FeedFilters, 
       currency: event.currency ?? null,
       createdAt: new Date(event.createdAt).toISOString(),
     })),
+  };
+}
+
+/** Small counts for the admin sidebar: things waiting on someone. */
+export async function getNavBadges(): Promise<Record<string, number>> {
+  await connectDB();
+  const [inquiries, creators, courses, overdue, renewals] = await Promise.all([
+    Contact.countDocuments({ $or: [{ status: "new" }, { status: { $exists: false } }] }),
+    AcademyStudent.countDocuments(PENDING_CREATOR_FILTER),
+    CreatorCourse.countDocuments({ status: "pending_review" }),
+    Project.countDocuments({ dueDate: { $lt: new Date() }, stage: { $in: OPEN_STAGES } }),
+    countRenewalsDue(),
+  ]);
+  return {
+    "/admin/inquiries": inquiries,
+    "/admin/creators": creators,
+    "/admin/marketplace": courses,
+    "/admin/projects": overdue,
+    "/admin/stack": renewals,
   };
 }

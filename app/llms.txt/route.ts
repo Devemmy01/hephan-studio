@@ -34,7 +34,7 @@ ${lineItems([
 
 ## Core Entities
 
-- Hephan (say HEF-an): a product studio that builds software first, then the hardware that runs it. Formerly known as Lumyn.
+- Hephan (say HEF-an): a product studio that designs, builds and runs websites, web apps and mobile apps, for its own products and for partner teams. Formerly known as Lumyn.
 - Hephan Academy: an AI-powered software engineering learning product with personalized learning paths, lessons, projects, assessments, progress tracking, certificates, and Astra tutor support.
 - MindFuel: a personal growth and reflection network where people document what life is teaching them and grow together through thoughtful posts.
 - Chapread: a home for people who write stories and people who read them, chapter by chapter.

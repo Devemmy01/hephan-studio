@@ -10,6 +10,8 @@ export const metadata: Metadata = { title: "Activity | Admin" };
 
 const AREAS = [
   { id: "", label: "Everything" },
+  { id: "studio", label: "Studio" },
+  { id: "stack", label: "Stack" },
   { id: "student", label: "Learners" },
   { id: "payment", label: "Payments" },
   { id: "creator", label: "Creators" },

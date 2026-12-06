@@ -400,11 +400,11 @@ export default function StudentDashboard() {
   const showPurchases = dashboardView === "purchases";
   const notificationStorageKey =
     user?.uid || dashboard?.student.email
-      ? `lumyn_academy_notifications_read_${user?.uid ?? dashboard?.student.email}`
+      ? `hephan_academy_notifications_read_${user?.uid ?? dashboard?.student.email}`
       : "";
   const pushedNotificationStorageKey =
     user?.uid || dashboard?.student.email
-      ? `lumyn_academy_notifications_pushed_${user?.uid ?? dashboard?.student.email}`
+      ? `hephan_academy_notifications_pushed_${user?.uid ?? dashboard?.student.email}`
       : "";
   const notifications = useMemo(
     () => buildAcademyNotifications(dashboard),
@@ -613,7 +613,9 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     setPreferredAstraName(
-      window.localStorage.getItem("lumyn_academy_astra_name") ?? "",
+      window.localStorage.getItem("hephan_academy_astra_name") ??
+        window.localStorage.getItem("lumyn_academy_astra_name") ??
+        "",
     );
     setAppOrigin(window.location.origin);
   }, []);
@@ -1258,7 +1260,7 @@ export default function StudentDashboard() {
 
   const updatePreferredAstraName = useCallback((value: string) => {
     setPreferredAstraName(value);
-    window.localStorage.setItem("lumyn_academy_astra_name", value);
+    window.localStorage.setItem("hephan_academy_astra_name", value);
   }, []);
 
   async function askTutor(event: FormEvent<HTMLFormElement>) {
@@ -1594,7 +1596,7 @@ export default function StudentDashboard() {
     const code = dashboard?.student.referralCode;
     if (!code) return;
     const origin = window.location.origin.includes("localhost")
-      ? "https://www.lumynhq.studio"
+      ? "https://www.hephanstudio.com"
       : window.location.origin;
     const link = `${origin}/academy?ref=${encodeURIComponent(code)}`;
     try {
@@ -1665,7 +1667,7 @@ export default function StudentDashboard() {
     (enrollment) => enrollment.id === selectedId,
   );
   const referralOrigin = appOrigin.includes("localhost")
-    ? "https://www.lumynhq.studio"
+    ? "https://www.hephanstudio.com"
     : appOrigin;
   const referralLink =
     dashboard?.student.referralCode && appOrigin
@@ -2401,6 +2403,7 @@ export default function StudentDashboard() {
                   (showLearning || showAssignments) && (
                     <LearningRoute
                       selected={selected}
+                      token={token}
                       activeModuleData={activeModuleData}
                       activeModule={activeModule}
                       showLearning={showLearning}
@@ -2432,6 +2435,7 @@ export default function StudentDashboard() {
                           });
                         }
                       }}
+                      onOpenModule={openModule}
                       onLessonOpen={(lessonIndex) => {
                         void persistLearningCursor({
                           moduleIndex: activeModule,
@@ -2482,6 +2486,7 @@ export default function StudentDashboard() {
 
             {showRewards && dashboard && (
               <RewardsRoute
+                token={token}
                 gamification={dashboard.student.gamification}
                 diamondsBalance={diamondsBalance}
                 referralCode={dashboard.student.referralCode}

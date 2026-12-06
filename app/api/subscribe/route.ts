@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
         body:
           "<p>Expect useful notes on software engineering, product building, MindFuel, and the Hephan Academy ecosystem.</p>",
         ctaLabel: "Read the Journal",
-        ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/journal`,
+        ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/journal`,
       }),
       text:
         "Welcome to Hephan. You are subscribed to essays, product updates, Academy notes, and intentional software thinking.",

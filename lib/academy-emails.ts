@@ -74,23 +74,23 @@ export async function sendAcademyEmail({
       intro: item.intro,
       body: details ? `<p>${details}</p>` : "<p>Open your dashboard to continue.</p>",
       ctaLabel: "Open Academy",
-      ctaHref: ctaHref ?? `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/academy/dashboard`,
+      ctaHref: ctaHref ?? `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/academy/dashboard`,
     }),
     text: `${item.intro}\n\n${details ?? "Open your dashboard to continue."}`,
   });
 }
 
 export async function notifyAcademyAdmin(details: string) {
-  const adminEmail = process.env.LUMYN_ADMIN_EMAIL;
+  const adminEmail = process.env.HEPHAN_ADMIN_EMAIL ?? process.env.LUMYN_ADMIN_EMAIL;
 
   if (!adminEmail) {
-    return { skipped: true, reason: "LUMYN_ADMIN_EMAIL is not configured" };
+    return { skipped: true, reason: "HEPHAN_ADMIN_EMAIL is not configured" };
   }
 
   return sendAcademyEmail({
     event: "admin_notification",
     to: adminEmail,
     details,
-    ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/admin/academy`,
+    ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/admin/academy`,
   });
 }

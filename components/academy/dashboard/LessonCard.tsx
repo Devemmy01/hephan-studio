@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionText } from "@/components/academy/quest/QuestionText";
 import { useEffect, useRef, useState } from "react";
 import { type GeneratedLesson } from "@/lib/academy";
 import { ChevronDownIcon } from "@/components/academy/dashboard/icons";
@@ -488,7 +489,7 @@ function LessonQuickCheck({
         <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
           <span className="block h-full rounded-full bg-ember transition-all" style={{ width: `${((questionIndex + (correct ? 1 : 0)) / questions.length) * 100}%` }} />
         </div>
-        <h3 className="text-sm font-semibold leading-6 sm:text-base">{question.question}</h3>
+        <h3 className="text-sm font-semibold leading-6 sm:text-base"><QuestionText question={question.question} /></h3>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {question.options.map((option, optionIndex) => {
             const selected = selectedOption === optionIndex;
@@ -933,8 +934,8 @@ function TerminalOutputPanel({
           </p>
           <p className="mt-1 text-[11px] leading-5 text-white/55">
             {autoRun
-              ? "This is the real output from running your code in this workspace. Click Run code again any time to refresh it; you can add notes below it too."
-              : "Use this Academy terminal panel to record expected output, test cases, errors, or results from the built-in runner. This evidence is included with your submission; do not paste an external link."}
+              ? "What your program prints shows up here. Press Run code to try it."
+              : "Write what your code should print, or paste the result from your tests. It is included when you submit."}
           </p>
         </div>
         <textarea

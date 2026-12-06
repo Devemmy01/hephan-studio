@@ -2,8 +2,35 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "lumynhq.studio" }],
-      "destination": "https://www.lumynhq.studio/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hephanstudio.com"
+        }
+      ],
+      "destination": "https://www.hephanstudio.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lumynhq.studio"
+        }
+      ],
+      "destination": "https://www.hephanstudio.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lumynhq.studio"
+        }
+      ],
+      "destination": "https://www.hephanstudio.com/:path*",
       "permanent": true
     }
   ]
