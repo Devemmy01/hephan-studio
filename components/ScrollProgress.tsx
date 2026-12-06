@@ -35,7 +35,7 @@ export default function ScrollProgress() {
     >
       <div
         ref={barRef}
-        className="h-full w-0 bg-[#7c6cf6] shadow-[0_0_12px_rgba(124,108,246,0.6)]"
+        className="h-full w-0 bg-ember"
       />
     </div>
   );

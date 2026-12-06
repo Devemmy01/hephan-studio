@@ -173,7 +173,7 @@ export default function PostEditor({ post }: PostEditorProps) {
               type="text"
               name="title"
               required
-              className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2 text-lg font-semibold text-white placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-[#7c6cf6] focus:border-[#7c6cf6]"
+              className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2 text-lg font-semibold text-white placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-ember focus:border-ember"
               value={formData.title}
               onChange={handleChange}
               placeholder="Post Title"
@@ -333,7 +333,7 @@ export default function PostEditor({ post }: PostEditorProps) {
                 </button>
               </div>
               {formData.coverImage && (
-                <div className="mt-2 text-xs text-sage font-medium flex items-center gap-1">
+                <div className="mt-2 text-xs text-ember font-medium flex items-center gap-1">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>

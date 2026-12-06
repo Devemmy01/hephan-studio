@@ -19,6 +19,19 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {},
+  async redirects() {
+    return [
+      { source: "/products", destination: "/work", permanent: true },
+      // The guide store and the free tools (Labs) were retired in the rebrand.
+      { source: "/guides", destination: "/", permanent: true },
+      { source: "/guides/:path*", destination: "/", permanent: true },
+      { source: "/tools", destination: "/", permanent: true },
+      { source: "/tools/:path*", destination: "/", permanent: true },
+      // Creator Studio lives inside the installed Academy app's scope.
+      { source: "/studio", destination: "/academy/studio", permanent: true },
+      { source: "/studio/:path*", destination: "/academy/studio/:path*", permanent: true },
+    ];
+  },
   async headers() {
     const adsOrigin = process.env.NEXT_PUBLIC_ADS_ORIGIN;
     // Both the apex and www origins, regardless of which one
@@ -40,10 +53,28 @@ const nextConfig: NextConfig = {
         return [raw];
       }
     })();
+    // Firebase Auth's signInWithPopup (Academy "Continue with Google") hands
+    // the result back through a hidden iframe served from the auth domain,
+    // e.g. https://<project>.firebaseapp.com/__/auth/iframe. Blocking it lets
+    // the Google popup open but sign-in never completes.
+    const firebaseAuthOrigin = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+      ? `https://${process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`
+      : undefined;
+    // Academy lesson videos: YouTube study videos (lib/youtube.ts builds
+    // https://www.youtube.com/embed/<id> URLs) and Bunny Stream creator videos
+    // (lib/bunny-stream.ts builds https://iframe.mediadelivery.net/embed/... URLs).
+    // Without these the lesson player shows "This content is blocked".
+    const videoEmbedOrigins = [
+      "https://www.youtube.com",
+      "https://www.youtube-nocookie.com",
+      "https://iframe.mediadelivery.net",
+    ];
     // frame-src: what THIS site's pages are allowed to embed as an iframe.
-    // Only 'self' plus the dedicated ads subdomain, if configured — nothing
-    // else on the site ever needs to frame third-party content.
-    const frameSrc = ["'self'", adsOrigin].filter(Boolean).join(" ");
+    // 'self', the dedicated ads subdomain (if configured), the Firebase auth
+    // domain, and the lesson video hosts above — nothing else frames third-party content.
+    const frameSrc = ["'self'", adsOrigin, firebaseAuthOrigin, ...videoEmbedOrigins]
+      .filter(Boolean)
+      .join(" ");
 
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
@@ -88,12 +119,10 @@ const nextConfig: NextConfig = {
       { source: "/ad-frame/:path*", headers: adFrameHeaders },
       { source: "/admin/:path*", headers: privateRouteHeaders },
       { source: "/academy/dashboard/:path*", headers: privateRouteHeaders },
+      { source: "/academy/studio/:path*", headers: privateRouteHeaders },
+      { source: "/academy/studio", headers: privateRouteHeaders },
       { source: "/academy/sign-in", headers: privateRouteHeaders },
       { source: "/academy/payment/:path*", headers: privateRouteHeaders },
-      { source: "/guides/checkout/:path*", headers: privateRouteHeaders },
-      { source: "/guides/success", headers: privateRouteHeaders },
-      { source: "/guides/download/:path*", headers: privateRouteHeaders },
-      { source: "/guides/resend", headers: privateRouteHeaders },
     ];
   },
 };

@@ -1,7 +1,13 @@
 import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 
-const SESSION_ISSUER = "lumyn-academy";
-const SESSION_AUDIENCE = "lumyn-academy-dashboard";
+const SESSION_ISSUER = "hephan-academy";
+const SESSION_AUDIENCE = "hephan-academy-dashboard";
+// Sessions signed before the rename still verify until they expire.
+const LEGACY_ISSUER = "lumyn-academy";
+const LEGACY_AUDIENCE = "lumyn-academy-dashboard";
+
+export const ACADEMY_SESSION_COOKIE = "hephan_academy_session";
+export const LEGACY_ACADEMY_SESSION_COOKIE = "lumyn_academy_session";
 const SESSION_MAX_AGE = "7d";
 
 export const ACADEMY_SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
@@ -57,8 +63,8 @@ export async function verifyAcademySessionToken(
 
   const { payload } = await jwtVerify(token, academySessionSecret(), {
     algorithms: ["HS256"],
-    issuer: SESSION_ISSUER,
-    audience: SESSION_AUDIENCE,
+    issuer: [SESSION_ISSUER, LEGACY_ISSUER],
+    audience: [SESSION_AUDIENCE, LEGACY_AUDIENCE],
   });
 
   if (

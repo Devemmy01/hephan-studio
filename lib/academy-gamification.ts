@@ -1,5 +1,8 @@
 import connectDB from "@/lib/mongodb";
 import AcademyStudent from "@/models/AcademyStudent";
+import { MAX_STREAK_FREEZES, weekKey } from "@/lib/academy-game-constants";
+
+export { DAILY_GOAL_OPTIONS, LEAGUES, MAX_STREAK_FREEZES, leagueForXp, weekKey } from "@/lib/academy-game-constants";
 
 export const XP_REWARDS = {
   lesson: 50,
@@ -48,16 +51,46 @@ function daysBetween(laterKey: string, earlierKey: string) {
   return Math.round(diff / 86_400_000);
 }
 
-/** Awards XP for a single activity transition. Safe to call with amount 0 (no-op). */
+
+/**
+ * Awards XP for a single activity transition. Safe to call with amount 0
+ * (no-op). Written as one atomic pipeline update so it can run concurrently
+ * with recordActivity() without either clobbering the other's fields.
+ */
 export async function awardXp(studentUid: string, reason: AcademyXpReason) {
   const amount = XP_REWARDS[reason];
   if (!amount) return null;
   await connectDB();
-  return AcademyStudent.findOneAndUpdate(
-    { firebaseUid: studentUid },
-    { $inc: { "gamification.xpTotal": amount } },
-    { new: true, runValidators: true },
-  );
+
+  const today = dateKey(new Date());
+  const thisWeek = weekKey();
+  const base = (path: string) => ({ $ifNull: [path, 0] });
+  await AcademyStudent.updateOne({ firebaseUid: studentUid }, [
+    {
+      $set: {
+        "gamification.xpTotal": { $add: [base("$gamification.xpTotal"), amount] },
+        "gamification.dailyXp": {
+          date: today,
+          xp: {
+            $add: [
+              { $cond: [{ $eq: ["$gamification.dailyXp.date", today] }, base("$gamification.dailyXp.xp"), 0] },
+              amount,
+            ],
+          },
+        },
+        "gamification.weeklyXp": {
+          week: thisWeek,
+          xp: {
+            $add: [
+              { $cond: [{ $eq: ["$gamification.weeklyXp.week", thisWeek] }, base("$gamification.weeklyXp.xp"), 0] },
+              amount,
+            ],
+          },
+        },
+      },
+    },
+  ]);
+  return AcademyStudent.findOne({ firebaseUid: studentUid });
 }
 
 /**
@@ -86,15 +119,36 @@ export async function recordActivity(studentUid: string) {
   }
 
   const lastActive = activeDates[activeDates.length - 1];
-  const isConsecutive = Boolean(lastActive) && daysBetween(today, lastActive) === 1;
-  const nextCurrent = isConsecutive ? (student.gamification?.streakCurrent ?? 0) + 1 : 1;
+  const gap = lastActive ? daysBetween(today, lastActive) : 0;
+  const isConsecutive = Boolean(lastActive) && gap === 1;
+  // A streak freeze quietly covers missed days (one freeze per missed day).
+  const missedDays = Math.max(0, gap - 1);
+  const freezes = student.gamification?.streakFreezes ?? 0;
+  const coveredByFreeze = Boolean(lastActive) && gap > 1 && missedDays <= freezes;
+  if (coveredByFreeze) student.gamification.streakFreezes = freezes - missedDays;
+  const keepsStreak = isConsecutive || coveredByFreeze;
+  const nextCurrent = keepsStreak ? (student.gamification?.streakCurrent ?? 0) + 1 : 1;
+  // Every 7th day of a streak earns a freeze (capped).
+  if (nextCurrent > 1 && nextCurrent % 7 === 0) {
+    student.gamification.streakFreezes = Math.min(
+      MAX_STREAK_FREEZES,
+      (student.gamification.streakFreezes ?? 0) + 1,
+    );
+  }
   const nextLongest = Math.max(student.gamification?.streakLongest ?? 0, nextCurrent);
 
-  student.gamification.activeDates = [...activeDates, today].slice(-400);
-  student.gamification.streakCurrent = nextCurrent;
-  student.gamification.streakLongest = nextLongest;
-  student.markModified("gamification");
-  await student.save();
+  // Targeted $set so a concurrent awardXp() update is never overwritten.
+  await AcademyStudent.updateOne(
+    { firebaseUid: studentUid },
+    {
+      $set: {
+        "gamification.activeDates": [...activeDates, today].slice(-400),
+        "gamification.streakCurrent": nextCurrent,
+        "gamification.streakLongest": nextLongest,
+        "gamification.streakFreezes": student.gamification.streakFreezes ?? 0,
+      },
+    },
+  );
 
   let newBadgeId: AcademyBadgeId | null = null;
   if (nextCurrent >= 30) {

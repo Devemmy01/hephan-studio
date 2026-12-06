@@ -141,13 +141,13 @@ export function VideoUploadWidget({
 
       {isUploading || isProcessing ? (
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#6c5ce7] dark:text-[#b9b1ff]">
+          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-accent-text">
             <LoadingSpinner />
             {isProcessing ? "Processing…" : `Uploading ${progress}%`}
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-400/15">
             <div
-              className={`h-full rounded-full bg-[#7c6cf6] transition-[width] duration-300 ease-out ${isProcessing ? "animate-pulse" : ""}`}
+              className={`h-full rounded-full bg-ember transition-[width] duration-300 ease-out ${isProcessing ? "animate-pulse" : ""}`}
               style={{ width: `${isProcessing ? 100 : progress}%` }}
             />
           </div>
@@ -155,7 +155,7 @@ export function VideoUploadWidget({
       ) : (
         <label
           htmlFor={`video-upload-${moduleIndex}-${lessonIndex}`}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#7c6cf6]/30 bg-[#7c6cf6]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6c5ce7] transition hover:bg-[#7c6cf6]/20 dark:text-[#b9b1ff]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-ember/30 bg-ember/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent-text transition hover:bg-ember/20 dark:text-ember"
         >
           {status === "ready" ? "Replace video" : "Upload video"}
         </label>

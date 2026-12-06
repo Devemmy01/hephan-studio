@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { AcademyDatabaseUnavailableError, getVerifiedAcademyStudent } from "@/lib/academy-access";
 import { deleteBunnyVideo } from "@/lib/bunny-stream";
 import connectDB from "@/lib/mongodb";
+import { creatorApprovalGate } from "@/lib/creator-gate";
 import CreatorCourse from "@/models/CreatorCourse";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -30,7 +31,9 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
     const { id } = await params;
-    const { decoded } = await getVerifiedAcademyStudent(request);
+    const { decoded, student } = await getVerifiedAcademyStudent(request);
+    const gate = creatorApprovalGate(student);
+    if (gate) return gate;
     const body = (await request.json().catch(() => null)) as {
       title?: string;
       subtitle?: string;

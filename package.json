@@ -1,5 +1,5 @@
 {
-  "name": "lumyn",
+  "name": "hephan",
   "version": "1.0.0",
   "private": true,
   "browserslist": {
@@ -28,10 +28,10 @@
     "seed": "ts-node --project tsconfig.seed.json scripts/seed.ts",
     "migrate:tags": "ts-node --project tsconfig.seed.json scripts/migrate-tags.ts",
     "test": "TS_NODE_PROJECT=tsconfig.test.json node -r ts-node/register -r tsconfig-paths/register --test --test-concurrency=1 tests/*.test.ts",
-    "store:upload": "ts-node --project tsconfig.seed.json scripts/store-upload.ts",
     "generate:catalog": "ts-node --project tsconfig.seed.json scripts/generate_academy_catalog.ts",
     "draft:seo": "ts-node --project tsconfig.seed.json scripts/generate_seo_drafts.ts",
-    "publish:seo": "ts-node --project tsconfig.seed.json scripts/publish_seo_drafts.ts"
+    "publish:seo": "ts-node --project tsconfig.seed.json scripts/publish_seo_drafts.ts",
+    "brand:assets": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -55,7 +55,7 @@
     "jose": "^4.15.9",
     "mongodb": "^6.12.0",
     "mongoose": "^8.24.2",
-    "next": "^15.5.22",
+    "next": "^15.5.29",
     "next-auth": "^4.24.15",
     "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
@@ -69,9 +69,11 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.1.0",
+    "eslint-config-next": "^15.5.12",
     "postcss": "^8.5.25",
     "tailwindcss": "^3.4.17",
     "ts-node": "^10.9.2",
@@ -80,6 +82,6 @@
   },
   "overrides": {
     "postcss": "$postcss",
-    "sharp": "0.35.0"
+    "sharp": "0.35.5"
   }
 }

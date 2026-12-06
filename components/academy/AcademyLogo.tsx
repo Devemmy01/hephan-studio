@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import Image from "next/image";
+import { HephanLogo } from "@/components/Logo";
 
 type AcademyLogoProps = {
   compact?: boolean;
@@ -10,32 +10,11 @@ export default function AcademyLogo({ compact = false, className }: AcademyLogoP
   return (
     <span
       className={clsx(
-        "group inline-flex items-center gap-2.5 text-[#18131f] dark:text-white",
+        "group inline-flex items-center gap-2.5 text-forge dark:text-white",
         className,
       )}
-      aria-label="Lumyn Academy"
     >
-      <span className="relative shrink-0" aria-hidden="true">
-        <Image
-          src="/logomainwhite.png"
-          alt=""
-          width={compact ? 84 : 104}
-          height={compact ? 27 : 33}
-          sizes={compact ? "84px" : "104px"}
-          className="block dark:hidden"
-          priority
-        />
-        <Image
-          src="/logomain.png"
-          alt=""
-          width={compact ? 84 : 104}
-          height={compact ? 27 : 33}
-          sizes={compact ? "84px" : "104px"}
-          className="hidden dark:block"
-          priority
-        />
-      </span>
-      
+      <HephanLogo height={compact ? 26 : 32} title="Hephan Academy" />
     </span>
   );
 }

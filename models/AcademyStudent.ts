@@ -31,6 +31,18 @@ export interface IAcademyStudentDocument extends Document {
     streakLongest: number;
     activeDates: string[];
     badges: IAcademyStudentBadge[];
+    /** XP the student aims to earn each day (drives the daily goal ring). */
+    dailyGoalXp?: number;
+    /** XP earned on `date` (UTC day key). Reset implicitly when the date rolls over. */
+    dailyXp?: { date: string; xp: number };
+    /** XP earned in ISO week `week` (e.g. 2026-W45). Drives the weekly league. */
+    weeklyXp?: { week: string; xp: number };
+    /** Earned at every 7-day streak milestone; spent automatically to cover a missed day. */
+    streakFreezes?: number;
+    /** Study buddies: other students whose streaks this student follows. */
+    buddyUids?: string[];
+    /** Whether the student appears on league leaderboards. Defaults to true. */
+    leaderboardVisible?: boolean;
   };
   diamondsBalance: number;
   referralCode?: string;
@@ -62,6 +74,22 @@ export interface IAcademyStudentDocument extends Document {
       status: "unpaid" | "paid";
       paymentReference?: string;
       paidAt?: Date;
+    };
+    /** Creator application: paying the listing fee submits it; an admin approves or rejects it. */
+    application?: {
+      status: "pending" | "approved" | "rejected";
+      submittedAt?: Date;
+      decidedAt?: Date;
+      decidedBy?: string;
+      rejectionReason?: string;
+      /** Rejected applicants are refunded manually; the admin marks it done. */
+      refund?: {
+        status: "due" | "refunded";
+        amountCents?: number;
+        currency?: string;
+        paymentReference?: string;
+        refundedAt?: Date;
+      };
     };
   };
   createdAt: Date;
@@ -146,6 +174,18 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
         ],
         default: [],
       },
+      dailyGoalXp: { type: Number, default: 50, min: 10, max: 500 },
+      dailyXp: {
+        type: new Schema({ date: String, xp: { type: Number, default: 0 } }, { _id: false }),
+        default: undefined,
+      },
+      weeklyXp: {
+        type: new Schema({ week: String, xp: { type: Number, default: 0 } }, { _id: false }),
+        default: undefined,
+      },
+      streakFreezes: { type: Number, default: 0, min: 0, max: 3 },
+      buddyUids: { type: [String], default: [] },
+      leaderboardVisible: { type: Boolean, default: true },
     },
     diamondsBalance: {
       type: Number,
@@ -204,6 +244,20 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
         paymentReference: String,
         paidAt: Date,
       },
+      application: {
+        status: { type: String, enum: ["pending", "approved", "rejected"] },
+        submittedAt: Date,
+        decidedAt: Date,
+        decidedBy: String,
+        rejectionReason: { type: String, trim: true, maxlength: 1000 },
+        refund: {
+          status: { type: String, enum: ["due", "refunded"] },
+          amountCents: Number,
+          currency: String,
+          paymentReference: String,
+          refundedAt: Date,
+        },
+      },
     },
   },
   {
@@ -211,6 +265,8 @@ const AcademyStudentSchema = new Schema<IAcademyStudentDocument>(
     versionKey: false,
   }
 );
+
+AcademyStudentSchema.index({ "creatorProfile.application.status": 1, "creatorProfile.application.submittedAt": 1 });
 
 const AcademyStudent: Model<IAcademyStudentDocument> =
   mongoose.models.AcademyStudent ||

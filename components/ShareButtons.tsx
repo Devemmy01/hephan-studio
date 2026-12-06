@@ -58,7 +58,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
       {/* Twitter / X */}
       <button
         onClick={shareX}
-        className="p-2  border transition-all hover:bg-sage/5 active:scale-95"
+        className="p-2  border transition-all hover:bg-ember/5 active:scale-95"
         style={{
           borderColor: "var(--border-primary)",
           color: "var(--text-secondary)"
@@ -74,7 +74,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
       {/* LinkedIn */}
       <button
         onClick={shareLinkedIn}
-        className="p-2  border transition-all hover:bg-sage/5 active:scale-95"
+        className="p-2  border transition-all hover:bg-ember/5 active:scale-95"
         style={{
           borderColor: "var(--border-primary)",
           color: "var(--text-secondary)"
@@ -91,7 +91,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
       <div className="relative">
         <button
           onClick={copyToClipboard}
-          className="p-2  border transition-all hover:bg-sage/5 active:scale-95"
+          className="p-2  border transition-all hover:bg-ember/5 active:scale-95"
           style={{
             borderColor: "var(--border-primary)",
             color: "var(--text-secondary)"
@@ -100,7 +100,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
           aria-label="Copy link to clipboard"
         >
           {copied ? (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-sage">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-accent-text">
               <path d="M20 6L9 17l-5-5" />
             </svg>
           ) : (

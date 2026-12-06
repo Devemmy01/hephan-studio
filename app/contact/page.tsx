@@ -6,18 +6,18 @@ import { buildMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Our Software Studio",
   description:
-    "Contact Lumyn about a custom software project, MVP, web application, product partnership, Lumyn Academy, or general support.",
+    "Contact Hephan about a website, web app, mobile app, MVP, partnership or investment, Hephan Academy, or general support.",
   path: "/contact",
-  keywords: ["contact software development studio", "hire software development team", "Lumyn contact"],
+  keywords: ["contact software development studio", "hire software development team", "Hephan contact"],
 });
 
 const jsonLd = buildWebPageJsonLd({
   path: "/contact",
-  name: "Contact Lumyn",
+  name: "Contact Hephan",
   description:
-    "Contact Lumyn about product work, partnerships, Lumyn Academy, MindFuel, or general support.",
+    "Contact Hephan about product work, partnerships, Hephan Academy, MindFuel, or general support.",
   pageType: "ContactPage",
-  keywords: ["contact Lumyn", "Lumyn product studio", "Lumyn support"],
+  keywords: ["contact Hephan", "Hephan product studio", "Hephan support"],
 });
 
 export default function ContactPage() {
@@ -30,11 +30,9 @@ export default function ContactPage() {
 
       <InteriorHero
         eyebrow="Contact"
-        title="Bring us the"
-        accent="complicated part."
-        description="Tell us what you’re building, where it feels stuck, or what needs to become clearer. We’ll respond thoughtfully."
-        signals={["Product projects", "Partnerships", "General inquiries"]}
-        note="Open for conversation"
+        title="Tell us what"
+        accent="you're building."
+        description="A new product, a rebuild, or a partnership. Send a short note and we will reply with a clear next step."
       />
 
       <ContactForm />

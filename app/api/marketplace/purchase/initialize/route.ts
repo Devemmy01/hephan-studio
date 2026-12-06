@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   try {
     if (!isPaystackConfigured()) {
       return NextResponse.json(
-        { error: "Payments are temporarily unavailable. Please contact Lumyn support." },
+        { error: "Payments are temporarily unavailable. Please contact Hephan support." },
         { status: 503 },
       );
     }

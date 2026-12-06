@@ -100,14 +100,14 @@ export default function PaymentCallback() {
   const isSuccess = state.status === "success";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#050505] px-6 text-white">
+    <main className="flex min-h-screen items-center justify-center bg-forge px-6 text-white">
       <div className="max-w-lg rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center shadow-2xl">
         <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border text-sm font-black ${
-          isSuccess ? "border-[#7c6cf6]/40 bg-[#7c6cf6]/15 text-[#c9c2ff]" : state.status === "error" ? "border-amber-400/35 bg-amber-400/10 text-amber-200" : "border-white/10 bg-white/[0.05] text-white"
+          isSuccess ? "border-ember/40 bg-ember/15 text-ember" : state.status === "error" ? "border-amber-400/35 bg-amber-400/10 text-amber-200" : "border-white/10 bg-white/[0.05] text-white"
         }`}>
           {isChecking ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" /> : isSuccess ? "OK" : "!"}
         </div>
-        <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b9b1ff]">{isSuccess ? "Transaction complete" : state.status === "error" ? "Transaction not completed" : "Secure verification"}</p>
+        <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-ember">{isSuccess ? "Transaction complete" : state.status === "error" ? "Transaction not completed" : "Secure verification"}</p>
         <h1 className="mt-3 text-3xl font-semibold">{state.message}</h1>
         <p className="mt-4 text-sm leading-6 text-white/55">{state.detail}</p>
         {state.status === "error" && (

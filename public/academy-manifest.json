@@ -1,17 +1,17 @@
 {
-  "name": "Lumyn Academy",
+  "name": "Hephan Academy",
   "short_name": "Academy",
   "id": "/academy/dashboard",
   "lang": "en",
   "dir": "ltr",
-  "description": "An installable Lumyn Academy workspace for free courses, projects, progress, and certificates.",
+  "description": "Hephan Academy: courses, projects, progress and certificates, plus Creator Studio for teaching.",
   "start_url": "/academy/dashboard",
-  "scope": "/academy/dashboard",
+  "scope": "/academy/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait-primary",
-  "background_color": "#f4f7f2",
-  "theme_color": "#23352a",
+  "background_color": "#1A1816",
+  "theme_color": "#1A1816",
   "categories": ["education", "productivity"],
   "icons": [
     {
@@ -65,6 +65,11 @@
       "name": "Certificates",
       "url": "/academy/dashboard/certificates",
       "description": "View earned certificates"
+    },
+    {
+      "name": "Creator Studio",
+      "url": "/academy/studio",
+      "description": "Manage your courses and earnings"
     }
   ]
 }

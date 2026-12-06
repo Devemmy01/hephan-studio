@@ -195,7 +195,7 @@ export function SubmissionSummary({
           {parsed.files.map((file) => (
             <details
               key={`${file.name}-${file.language}`}
-              className="overflow-hidden rounded-xl border border-black/[0.08] bg-[#08090c] text-white dark:border-white/10"
+              className="overflow-hidden rounded-xl border border-black/[0.08] bg-forge text-white dark:border-white/10"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-white/[0.06] px-4 py-3 text-xs font-bold [&::-webkit-details-marker]:hidden">
                 <span className="truncate">{file.name}</span>
@@ -203,7 +203,7 @@ export function SubmissionSummary({
                   {file.language}
                 </span>
               </summary>
-              <pre className="max-h-72 overflow-auto p-4 text-xs leading-6 text-[#d9d6ff]">
+              <pre className="max-h-72 overflow-auto p-4 text-xs leading-6 text-ember">
                 <code>{file.code}</code>
               </pre>
             </details>
@@ -276,7 +276,7 @@ export function Toast({
     success: "border-emerald-500/25 bg-emerald-950 text-emerald-50",
     error: "border-red-500/25 bg-red-950 text-red-50",
     warning: "border-amber-500/25 bg-amber-950 text-amber-50",
-    info: "border-[#7c6cf6]/25 bg-[#17142b] text-white",
+    info: "border-ember/25 bg-coal text-white",
   };
   const icons = { success: "✓", error: "!", warning: "!", info: "i" };
   return (
@@ -319,7 +319,7 @@ export function QuizResultModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-[#111218] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2rem] sm:p-7"
+        className="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-coal p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2rem] sm:p-7"
         onClick={(event) => event.stopPropagation()}
       >
         <div
@@ -327,7 +327,7 @@ export function QuizResultModal({
         >
           {result.score}%
         </div>
-        <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[#a99eff] sm:mt-6">
+        <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-ember sm:mt-6">
           Quiz result
         </p>
         <h2 id="quiz-result-title" className="mt-2 text-xl font-semibold sm:text-2xl">
@@ -344,7 +344,7 @@ export function QuizResultModal({
         <button
           type="button"
           onClick={onClose}
-          className="mt-5 h-11 w-full rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white sm:mt-6"
+          className="mt-5 h-11 w-full rounded-xl bg-ember px-5 text-sm font-bold text-forge sm:mt-6"
         >
           Review answers
         </button>
@@ -376,18 +376,18 @@ export function CelebrationModal({
               left: `${(index * 37) % 100}%`,
               animationDelay: `${(index % 8) * 0.14}s`,
               backgroundColor: [
-                "#7c6cf6",
-                "#f59e0b",
-                "#10b981",
-                "#38bdf8",
-                "#f472b6",
+                "#FF4B1F",
+                "#FFB03B",
+                "#4FD8C4",
+                "#F2EDE5",
+                "#C0300B",
               ][index % 5],
             }}
           />
         ))}
       </div>
       <div
-        className="relative max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-[#111218] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2.25rem] sm:p-10"
+        className="relative max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-coal p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2.25rem] sm:p-10"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-white/[0.06] sm:h-28 sm:w-28 sm:rounded-[2rem]">
@@ -396,7 +396,7 @@ export function CelebrationModal({
             className="h-24 w-24 translate-y-1 sm:h-32 sm:w-32"
           />
         </div>
-        <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b9b1ff] sm:mt-6">
+        <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-ember sm:mt-6">
           Course complete
         </p>
         <h2 className="mt-2 text-2xl font-semibold sm:mt-3 sm:text-3xl">You did it!</h2>
@@ -415,7 +415,7 @@ export function CelebrationModal({
           <Link
             href="/academy/dashboard/certificates"
             onClick={onClose}
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-[#7c6cf6] px-3 text-xs font-bold text-white sm:px-5 sm:text-sm"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-ember px-3 text-xs font-bold text-forge sm:px-5 sm:text-sm"
           >
             View certificate
           </Link>
@@ -453,11 +453,11 @@ export function ModuleCelebrationModal({
               animationDelay: `${(index % 10) * 0.09}s`,
               animationDuration: `${2.4 + (index % 5) * 0.22}s`,
               backgroundColor: [
-                "#7c6cf6",
-                "#f59e0b",
-                "#10b981",
-                "#38bdf8",
-                "#f472b6",
+                "#FF4B1F",
+                "#FFB03B",
+                "#4FD8C4",
+                "#F2EDE5",
+                "#C0300B",
               ][index % 5],
             }}
           />
@@ -472,10 +472,10 @@ export function ModuleCelebrationModal({
               rotate: `${index * 20}deg`,
               animationDelay: `${(index % 4) * 0.04}s`,
               backgroundColor: [
-                "#b9b1ff",
+                "#FF8A66",
                 "#fbbf24",
                 "#34d399",
-                "#38bdf8",
+                "#FFB03B",
                 "#fb7185",
               ][index % 5],
             }}
@@ -483,14 +483,14 @@ export function ModuleCelebrationModal({
         ))}
       </div>
       <div
-        className="relative max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-[#111218] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2rem] sm:p-7"
+        className="relative max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-coal p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white shadow-2xl sm:rounded-[2rem] sm:p-7"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_center,rgba(124,108,246,0.34),transparent_68%)]" />
-        <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-[#7c6cf6]/15 text-2xl font-black text-[#d8d3ff] ring-1 ring-[#b9b1ff]/25 shadow-[0_0_70px_rgba(124,108,246,0.36)] sm:h-24 sm:w-24 sm:rounded-[1.75rem] sm:text-3xl">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_center,rgba(255,75,31,0.34),transparent_68%)]" />
+        <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-ember/15 text-2xl font-black text-[#F2EDE5] ring-1 ring-[#FF8A66]/25 shadow-[0_0_70px_rgba(255,75,31,0.36)] sm:h-24 sm:w-24 sm:rounded-[1.75rem] sm:text-3xl">
           +{xp}
         </div>
-        <p className="relative mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-[#b9b1ff] sm:mt-6">
+        <p className="relative mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-ember sm:mt-6">
           Module complete
         </p>
         <h2 className="relative mt-2 text-xl font-semibold tracking-[-0.03em] sm:text-2xl">
@@ -502,7 +502,7 @@ export function ModuleCelebrationModal({
         <button
           type="button"
           onClick={onClose}
-          className="relative mt-5 h-11 w-full rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white transition hover:bg-[#6b5bdd] sm:mt-7"
+          className="relative mt-5 h-11 w-full rounded-xl bg-ember px-5 text-sm font-bold text-forge transition hover:bg-[#ff6a43] sm:mt-7"
         >
           Keep learning
         </button>
@@ -521,7 +521,7 @@ export function CertificateCard({
   return (
     <section
       id="certificates"
-      className="relative overflow-hidden rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]"
+      className="relative overflow-hidden rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal"
     >
       <div className="relative flex items-center justify-between">
         <div>
@@ -536,11 +536,11 @@ export function CertificateCard({
       </div>
       {enrollment?.certificate ? (
         <>
-          <div className="relative mt-5 rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/10 p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+          <div className="relative mt-5 rounded-2xl border border-ember/20 bg-ember/10 p-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-text">
               {enrollment.certificate.certificateName?.trim() ||
                 studentName ||
-                "Lumyn Academy Student"}
+                "Hephan Academy Student"}
             </p>
             <p className="mt-3 text-sm font-semibold">
               {enrollment.courseTitle}
@@ -552,7 +552,7 @@ export function CertificateCard({
           <button
             type="button"
             onClick={() => void openCertificate(studentName, enrollment)}
-            className="relative mt-4 w-full rounded-xl border border-[#7c6cf6]/30 bg-[#7c6cf6]/10 p-3 text-sm font-semibold text-[#6c5ce7] transition hover:bg-[#7c6cf6]/15 dark:text-[#b9b1ff]"
+            className="relative mt-4 w-full rounded-xl border border-ember/30 bg-ember/10 p-3 text-sm font-semibold text-accent-text transition hover:bg-ember/15 dark:text-ember"
           >
             View / save as PDF
           </button>

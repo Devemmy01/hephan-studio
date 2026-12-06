@@ -13,7 +13,7 @@ function buildCertificatePayload(
   unlockMethod: AcademyCertificateUnlockMethod,
 ) {
   return {
-    certificateId: `LUMYN-${randomUUID().slice(0, 8).toUpperCase()}`,
+    certificateId: `HEPHAN-${randomUUID().slice(0, 8).toUpperCase()}`,
     issuedAt: new Date().toISOString(),
     certificateName: student.certificateName?.trim() || student.name?.trim() || undefined,
     unlockMethod,

@@ -37,7 +37,7 @@ export function buildAcademyNotifications(
       id: "start-first-course",
       title: "Enroll in your first course",
       message:
-        "Browse the Lumyn Academy catalog and start a free, structured learning path.",
+        "Browse the Hephan Academy catalog and start a free, structured learning path.",
       href: "/academy/dashboard/catalog",
       actionLabel: "Browse catalog",
       createdAt: now,
@@ -154,7 +154,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
   const url = new URL(notification.href, window.location.origin).toString();
   const options: NotificationOptions = {
     body: notification.message,
-    tag: `lumyn-academy-${notification.id}`,
+    tag: `hephan-academy-${notification.id}`,
     icon: "/android-chrome-192x192.png",
     badge: "/android-chrome-192x192.png",
     data: { url },
@@ -171,7 +171,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
 
       if (academyRegistration?.showNotification) {
         await academyRegistration.showNotification(
-          `Lumyn Academy: ${notification.title}`,
+          `Hephan Academy: ${notification.title}`,
           options,
         );
         return true;
@@ -182,7 +182,7 @@ export async function showBrowserNotification(notification: AcademyNotification)
   }
 
   const browserNotification = new Notification(
-    `Lumyn Academy: ${notification.title}`,
+    `Hephan Academy: ${notification.title}`,
     options,
   );
   browserNotification.onclick = () => {
@@ -219,7 +219,7 @@ export function NotificationBell({
   mobile?: boolean;
 }) {
   const toneClasses = {
-    info: "bg-[#7c6cf6]/10 text-[#6c5ce7] dark:text-[#b9b1ff]",
+    info: "bg-ember/10 text-accent-text",
     success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
     warning: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
     urgent: "bg-red-500/10 text-red-600 dark:text-red-300",
@@ -240,14 +240,14 @@ export function NotificationBell({
         onClick={onToggle}
         className={
           mobile
-            ? "relative grid size-11 place-items-center rounded-2xl bg-white/80 text-neutral-600 shadow-sm ring-1 ring-black/[0.06] transition hover:text-[#6c5ce7] dark:bg-white/[0.06] dark:text-white/60 dark:ring-white/10"
-            : "relative hidden h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white/60 text-neutral-500 transition hover:border-[#7c6cf6]/40 hover:text-[#6c5ce7] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60 lg:flex"
+            ? "relative grid size-11 place-items-center rounded-2xl bg-white/80 text-neutral-600 shadow-sm ring-1 ring-black/[0.06] transition hover:text-accent-text dark:bg-white/[0.06] dark:text-white/60 dark:ring-white/10"
+            : "relative hidden h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white/60 text-neutral-500 transition hover:border-ember/40 hover:text-accent-text dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60 lg:flex"
         }
         aria-expanded={open}
         aria-label={`Academy notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
       >
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-[#ff5c7a] px-1 text-[10px] font-black text-white ring-2 ring-[#f2f1ed] dark:ring-[#08090c]">
+          <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-[#ff5c7a] px-1 text-[10px] font-black text-white ring-2 ring-[#f2f1ed] dark:ring-[#100F0E]">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -271,12 +271,12 @@ export function NotificationBell({
             onClick={onClose}
           />
           <section
-            className="fixed right-4 top-24 z-[110] w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-[1.55rem] border border-black/[0.08] bg-white text-[#18181b] shadow-[0_24px_80px_rgba(23,19,31,0.24)] dark:border-white/10 dark:bg-[#111219] dark:text-white lg:absolute lg:right-0 lg:top-12 lg:w-96"
+            className="fixed right-4 top-24 z-[110] w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-[1.55rem] border border-black/[0.08] bg-white text-forge shadow-[0_24px_80px_rgba(16,15,14,0.24)] dark:border-white/10 dark:bg-coal dark:text-white lg:absolute lg:right-0 lg:top-12 lg:w-96"
             aria-label="Academy notification center"
           >
             <div className="flex items-start justify-between gap-4 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
                   Notifications
                 </p>
                 <h2 className="mt-1 text-lg font-black tracking-[-0.02em]">
@@ -297,7 +297,7 @@ export function NotificationBell({
                   className={`rounded-full border px-3 py-1.5 text-[10px] font-black transition disabled:cursor-not-allowed disabled:opacity-60 ${
                     browserPermission === "granted"
                       ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"
-                      : "border-black/[0.08] text-neutral-500 hover:border-[#7c6cf6]/30 hover:text-[#6c5ce7] dark:border-white/10 dark:text-white/45 dark:hover:text-[#b9b1ff]"
+                      : "border-black/[0.08] text-neutral-500 hover:border-ember/30 hover:text-accent-text dark:border-white/10 dark:text-white/45 dark:hover:text-ember"
                   }`}
                 >
                   {pushLabel}
@@ -306,7 +306,7 @@ export function NotificationBell({
                   type="button"
                   onClick={onMarkAllRead}
                   disabled={!notifications.length || unreadCount === 0}
-                  className="rounded-full border border-black/[0.08] px-3 py-1.5 text-[10px] font-black text-neutral-500 transition hover:border-[#7c6cf6]/30 hover:text-[#6c5ce7] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:text-white/45 dark:hover:text-[#b9b1ff]"
+                  className="rounded-full border border-black/[0.08] px-3 py-1.5 text-[10px] font-black text-neutral-500 transition hover:border-ember/30 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:text-white/45 dark:hover:text-ember"
                 >
                   Mark all read
                 </button>
@@ -328,7 +328,7 @@ export function NotificationBell({
                       className={`group block rounded-[1.25rem] border p-4 shadow-sm transition ${
                         read
                           ? "border-black/[0.05] bg-black/[0.018] hover:bg-black/[0.04] dark:border-white/[0.06] dark:bg-white/[0.025] dark:hover:bg-white/[0.05]"
-                          : "border-[#7c6cf6]/25 bg-[#7c6cf6]/[0.07] shadow-[#7c6cf6]/10 hover:bg-[#7c6cf6]/[0.11]"
+                          : "border-ember/25 bg-ember/[0.07] shadow-ember/10 hover:bg-ember/[0.11]"
                       }`}
                     >
                       <div className="flex gap-3">
@@ -347,13 +347,13 @@ export function NotificationBell({
                               {notification.title}
                             </span>
                             {!read && (
-                              <span className="mt-1 size-2 shrink-0 rounded-full bg-[#7c6cf6]" />
+                              <span className="mt-1 size-2 shrink-0 rounded-full bg-ember" />
                             )}
                           </span>
                           <span className="mt-1 block text-xs leading-5 text-neutral-500 dark:text-white/45">
                             {notification.message}
                           </span>
-                          <span className="mt-2 block text-[10px] font-black uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                          <span className="mt-2 block text-[10px] font-black uppercase tracking-[0.14em] text-accent-text">
                             {notification.actionLabel}
                           </span>
                         </span>
@@ -363,7 +363,7 @@ export function NotificationBell({
                 })
               ) : (
                 <div className="p-6 text-center">
-                  <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#7c6cf6]/10 text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-ember/10 text-accent-text">
                     ✓
                   </div>
                   <p className="mt-3 text-sm font-bold">

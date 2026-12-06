@@ -10,6 +10,7 @@ import { recalculateEnrollmentProgress } from "@/lib/academy-progress";
 import connectDB from "@/lib/mongodb";
 import AcademyCatalogCourse from "@/models/AcademyCatalogCourse";
 import AcademyEnrollment from "@/models/AcademyEnrollment";
+import { logActivity } from "@/lib/activity";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -31,10 +32,10 @@ function hasAcademyWorkspaceEvidence(content: string) {
 
 function validateInSystemProject(content: string) {
   if (!hasAcademyWorkspaceEvidence(content)) {
-    return "Build and submit the project using the Lumyn Academy workspace files. External work cannot be assessed.";
+    return "Build and submit the project using the Hephan Academy workspace files. External work cannot be assessed.";
   }
   if (containsExternalProjectLink(projectNarrative(content))) {
-    return "External project, repository, deployment, and demo links are not accepted. Submit only the files, preview evidence, terminal evidence, and notes created inside Lumyn Academy.";
+    return "External project, repository, deployment, and demo links are not accepted. Submit only the files, preview evidence, terminal evidence, and notes created inside Hephan Academy.";
   }
   return null;
 }
@@ -256,6 +257,14 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
           lesson.completionStatus = "completed";
           enrollment.activityLog.push({ action: "lesson_completed", createdAt: new Date().toISOString() });
           xpAwarded += 50;
+          await logActivity({
+            type: "student.lesson_completed",
+            summary: `${student.email} completed “${lesson.title}”`,
+            actorId: decoded.uid,
+            actorEmail: student.email,
+            subjectId: enrollment.catalogCourseSlug,
+            metadata: { moduleIndex, lessonIndex },
+          });
         }
         enrollment.learningCursor = nextCursorAfterStep(hydrated, moduleIndex, lessonIndex);
       }

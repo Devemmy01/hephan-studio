@@ -17,7 +17,7 @@ export type AcademyInstallStatus =
   | "installed"
   | "manual";
 
-const INSTALL_DISMISS_KEY = "lumyn_academy_install_dismissed_at";
+const INSTALL_DISMISS_KEY = "hephan_academy_install_dismissed_at";
 const INSTALL_DISMISS_DAYS = 7;
 
 function isStandalone() {
@@ -208,18 +208,18 @@ export function AcademyInstallPrompt({
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-end justify-center overflow-hidden bg-[#08090d]/55 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[120] flex items-end justify-center overflow-hidden bg-forge/55 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="academy-install-title"
       onClick={onClose}
     >
       <section
-        className="relative flex max-h-[92svh] w-full max-w-[540px] flex-col overflow-hidden rounded-t-[1.75rem] border border-white/10 bg-[#101118] text-white shadow-[0_35px_120px_rgba(0,0,0,0.5)] sm:max-h-[90vh] sm:rounded-[2.3rem]"
+        className="relative flex max-h-[92svh] w-full max-w-[540px] flex-col overflow-hidden rounded-t-[1.75rem] border border-white/10 bg-coal text-white shadow-[0_35px_120px_rgba(0,0,0,0.5)] sm:max-h-[90vh] sm:rounded-[2.3rem]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#7c6cf6]/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#21e0aa]/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-ember/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-signal/10 blur-3xl" />
 
         <button
           type="button"
@@ -233,15 +233,15 @@ export function AcademyInstallPrompt({
         <div className="academy-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
         <div className="relative p-5 pb-4 sm:p-6 sm:pb-4">
           <div className="flex items-center gap-3 pr-10">
-            <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#9185ff] to-[#6655dc] shadow-[0_18px_45px_rgba(124,108,246,0.3)] sm:h-12 sm:w-12">
+            <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ember to-[#ff6a43] shadow-[0_18px_45px_rgba(255,75,31,0.3)] sm:h-12 sm:w-12">
               <AstraMascot expression="happy" className="h-12 w-12 translate-y-1 sm:h-14 sm:w-14" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#b9b1ff]">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-ember">
                 Your academy, one tap away
               </p>
               <h2 id="academy-install-title" className="mt-1 text-lg font-semibold tracking-[-0.035em] sm:text-xl">
-                Install Lumyn Academy
+                Install Hephan Academy
               </h2>
             </div>
           </div>
@@ -265,15 +265,15 @@ export function AcademyInstallPrompt({
           </div>
 
           {ios && (
-            <div className="mt-4 rounded-2xl border border-[#21e0aa]/20 bg-[#21e0aa]/[0.07] p-3.5">
-              <p className="text-xs font-bold text-[#8ff5d5]">Install on iPhone or iPad</p>
+            <div className="mt-4 rounded-2xl border border-signal/20 bg-signal/[0.07] p-3.5">
+              <p className="text-xs font-bold text-signal">Install on iPhone or iPad</p>
               <ol className="mt-2 space-y-1.5 text-xs leading-5 text-white/62">
                 <li><strong className="mr-2 text-white">1.</strong>Open this page in Safari.</li>
                 <li><strong className="mr-2 text-white">2.</strong>Tap the Share button at the bottom of Safari.</li>
                 <li><strong className="mr-2 text-white">3.</strong>Choose <strong className="text-white">Add to Home Screen</strong>.</li>
               </ol>
               {legacyIOS && (
-                <p className="mt-2 border-t border-[#21e0aa]/15 pt-2 text-[10px] leading-4 text-white/45">
+                <p className="mt-2 border-t border-signal/15 pt-2 text-[10px] leading-4 text-white/45">
                   Older iOS can still add Academy to the Home Screen, but it needs an internet connection and may have limited offline behavior.
                 </p>
               )}
@@ -281,21 +281,21 @@ export function AcademyInstallPrompt({
           )}
 
           {android && (
-            <div className="mt-4 rounded-2xl border border-[#21e0aa]/20 bg-[#21e0aa]/[0.07] p-3.5">
-              <p className="text-xs font-bold text-[#8ff5d5]">Install on Android</p>
+            <div className="mt-4 rounded-2xl border border-signal/20 bg-signal/[0.07] p-3.5">
+              <p className="text-xs font-bold text-signal">Install on Android</p>
               <ol className="mt-2 space-y-1.5 text-xs leading-5 text-white/62">
                 <li><strong className="mr-2 text-white">1.</strong>Open Academy in Chrome.</li>
                 <li><strong className="mr-2 text-white">2.</strong>Tap the three-dot browser menu.</li>
                 <li><strong className="mr-2 text-white">3.</strong>Choose <strong className="text-white">Add to Home screen</strong> or <strong className="text-white">Install app</strong>.</li>
               </ol>
-              <p className="mt-2 border-t border-[#21e0aa]/15 pt-2 text-[10px] leading-4 text-white/45">
+              <p className="mt-2 border-t border-signal/15 pt-2 text-[10px] leading-4 text-white/45">
                 On older Android browsers, use Chrome rather than the built-in browser. Academy will launch from your Home Screen and stay online-synced.
               </p>
             </div>
           )}
 
           {manual && (
-            <div className="mt-4 rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/[0.08] p-3.5 text-xs leading-5 text-white/62">
+            <div className="mt-4 rounded-2xl border border-ember/20 bg-ember/[0.08] p-3.5 text-xs leading-5 text-white/62">
               Open your browser menu and choose <strong className="text-white">Install app</strong> or <strong className="text-white">Add to Home Screen</strong>. If that option is missing, try Chrome, Edge, or Safari.
             </div>
           )}
@@ -307,12 +307,12 @@ export function AcademyInstallPrompt({
             <button
               type="button"
               onClick={onInstall}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#7c6cf6] px-6 text-sm font-black text-white shadow-[0_14px_32px_rgba(124,108,246,0.28)] transition hover:-translate-y-0.5 hover:bg-[#897af8]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-ember px-6 text-sm font-black text-forge shadow-[0_14px_32px_rgba(255,75,31,0.28)] transition hover:-translate-y-0.5 hover:bg-[#ff6a43]"
             >
               <InstallIcon /> Install free
             </button>
           ) : (
-            <button type="button" onClick={onClose} className="h-11 rounded-2xl bg-[#7c6cf6] px-6 text-sm font-black text-white transition hover:bg-[#897af8]">
+            <button type="button" onClick={onClose} className="h-11 rounded-2xl bg-ember px-6 text-sm font-black text-forge transition hover:bg-[#ff6a43]">
               Got it
             </button>
           )}

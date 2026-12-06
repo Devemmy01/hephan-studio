@@ -1,11 +1,12 @@
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { authOptions } from "@/lib/auth";
-import { createPaystackSplit, createPaystackSubaccount, isPaystackConfigured } from "@/lib/paystack";
-import { decryptField } from "@/lib/crypto";
+import { activateCreatorPayouts, CreatorPayoutSetupError } from "@/lib/creator-payouts";
+import { logActivity } from "@/lib/activity";
+import { sendCourseDecision } from "@/lib/creator-emails";
 import connectDB from "@/lib/mongodb";
 import CreatorCourse from "@/models/CreatorCourse";
-import AcademyStudent, { type IAcademyStudentDocument } from "@/models/AcademyStudent";
+import AcademyStudent from "@/models/AcademyStudent";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -56,41 +57,19 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return NextResponse.json({ error: "Course was not found." }, { status: 404 });
     }
 
-    let creator: IAcademyStudentDocument | null = null;
-    if (body.status === "published") {
-      // First-ever approval for this creator activates their payout channel.
-      // Do this BEFORE touching course.status so a Paystack failure aborts
-      // the whole publish action — a course must never go live with no way
-      // to pay its creator.
-      creator = await AcademyStudent.findOne({ firebaseUid: course.creatorUid });
-      if (creator && creator.creatorProfile?.payoutStatus !== "active") {
-        if (!isPaystackConfigured()) {
-          return NextResponse.json({ error: "Payments are temporarily unavailable." }, { status: 503 });
+    const creator = await AcademyStudent.findOne({ firebaseUid: course.creatorUid });
+    if (body.status === "published" && creator) {
+      // Creators normally get payouts at approval time; this covers anyone
+      // approved before that step existed. It runs BEFORE the status change
+      // so a Paystack failure aborts the publish: a course must never go
+      // live with no way to pay its creator.
+      try {
+        await activateCreatorPayouts(creator);
+      } catch (error) {
+        if (error instanceof CreatorPayoutSetupError) {
+          return NextResponse.json({ error: error.message }, { status: error.httpStatus });
         }
-        const bankDetails = creator.creatorProfile?.bankDetails;
-        if (!bankDetails?.accountNumber || !bankDetails?.bankCode) {
-          return NextResponse.json(
-            { error: "This creator hasn't submitted payout bank details yet." },
-            { status: 400 },
-          );
-        }
-        const subaccountCode = await createPaystackSubaccount({
-          businessName: bankDetails.businessName || creator.name || creator.email,
-          bankCode: bankDetails.bankCode,
-          accountNumber: decryptField(bankDetails.accountNumber),
-        });
-        const splitCode = await createPaystackSplit({
-          name: `Lumyn Marketplace — ${creator.email}`,
-          creatorSubaccountCode: subaccountCode,
-        });
-        creator.creatorProfile = {
-          ...creator.creatorProfile,
-          payoutStatus: "active",
-          paystackSubaccountCode: subaccountCode,
-          paystackSplitCode: splitCode,
-          listingFee: creator.creatorProfile?.listingFee ?? { status: "unpaid" },
-        };
-        await creator.save();
+        throw error;
       }
     }
 
@@ -104,6 +83,19 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     await course.save();
+
+    await logActivity({
+      type: body.status === "published" ? "course.published" : body.status === "rejected" ? "course.rejected" : "course.archived",
+      summary: `“${course.title}” was ${body.status === "published" ? "approved and published" : body.status}`,
+      actorId: "admin",
+      actorEmail: session.user?.email ?? undefined,
+      subjectId: course._id.toString(),
+      metadata: { creatorUid: course.creatorUid, reason: course.rejectionReason },
+    });
+    if (creator?.email && (body.status === "published" || body.status === "rejected")) {
+      await sendCourseDecision(creator.email, course.title, body.status, course.rejectionReason);
+    }
+
     return NextResponse.json({ success: true, course });
   } catch (error) {
     console.error("[PATCH /api/admin/marketplace/courses/:id]", error);

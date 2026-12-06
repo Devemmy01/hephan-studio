@@ -36,8 +36,8 @@ export function MyPurchasesRoute() {
 
   return (
     <div className="min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">My purchases</p>
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">My purchases</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Courses you own</h1>
       </section>
 
@@ -52,13 +52,13 @@ export function MyPurchasesRoute() {
           <LoadingSpinner /> Loading your purchases…
         </div>
       ) : purchases.length === 0 ? (
-        <p className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-10 text-center text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-[#111219]">
+        <p className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-10 text-center text-sm text-neutral-500 dark:border-white/[0.08] dark:bg-coal">
           You haven&apos;t purchased any creator courses yet. Browse the marketplace to find one.
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {purchases.map((purchase) => (
-            <div key={purchase._id} className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-[#111219]">
+            <div key={purchase._id} className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 dark:border-white/[0.08] dark:bg-coal">
               <h2 className="font-semibold">{purchase.courseId?.title ?? "Course"}</h2>
               <p className="mt-1 text-xs text-neutral-400">
                 Purchased {new Date(purchase.createdAt).toLocaleDateString()}

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import dbConnect from "@/lib/mongodb";
 import Post, { IPost } from "@/models/Post";
 import BlogCard from "@/components/BlogCard";
-import SectionWrapper from "@/components/SectionWrapper";
 import JournalPagination from "@/components/JournalPagination";
 import JournalTagsFilter from "@/components/JournalTagsFilter";
 import InteriorHero from "@/components/InteriorHero";
@@ -35,7 +34,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
   return buildMetadata({
     title: `${label} Articles${page > 1 ? ` | Page ${page}` : ""}`,
-    description: `Essays and guides tagged "${label}" from the Lumyn journal — software engineering, product strategy, and building useful digital products.`,
+    description: `Essays and guides tagged "${label}" from the Hephan Journal — software engineering, product strategy, and building useful digital products.`,
     path: `/journal/tag/${slug}${page > 1 ? `?page=${page}` : ""}`,
     noIndex: count < MIN_POSTS_TO_INDEX,
   });
@@ -70,7 +69,7 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
       buildWebPageJsonLd({
         path: `/journal/tag/${slug}`,
         name: `${label} Articles`,
-        description: `Essays tagged "${label}" from the Lumyn journal.`,
+        description: `Essays tagged "${label}" from the Hephan Journal.`,
         pageType: "CollectionPage",
       }),
     ],
@@ -84,23 +83,25 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
       />
 
       <InteriorHero
-        eyebrow="Journal"
+        eyebrow="Journal · Topic"
         title={label}
         accent="articles."
-        description={`Essays and guides tagged "${label}."`}
-        signals={["Product thinking", "Engineering", "Learning"]}
-        note="Lumyn journal"
+        description={`Essays and guides from the Hephan Journal tagged “${label}”.`}
       />
 
-      <SectionWrapper background="default">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          {/* Posts column */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-4 md:px-8 lg:grid-cols-[1fr_320px] lg:gap-16">
           <div>
-            <Link href="/journal" className="text-sage font-medium mb-8 inline-block hover:underline">
-              ← All articles
-            </Link>
+            <div className="mb-8 flex items-end justify-between gap-4 border-b border-border pb-5">
+              <Link href="/journal" className="font-medium text-fg underline-offset-4 hover:underline">
+                ← All articles
+              </Link>
+              <p className="font-mono text-label uppercase text-muted">
+                {totalCount} {totalCount === 1 ? "article" : "articles"}
+              </p>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {posts.map((post: IPost, i: number) => (
                 <BlogCard
                   key={post._id.toString()}
@@ -123,12 +124,11 @@ export default async function JournalTagPage({ params, searchParams }: PageProps
             />
           </div>
 
-          {/* Sidebar */}
-          <aside className="h-fit space-y-5 lg:sticky lg:top-32" aria-label="Journal sidebar">
+          <aside className="h-fit space-y-4 lg:sticky lg:top-28" aria-label="Journal sidebar">
             <JournalTagsFilter allTags={allTags as string[]} currentTag={slug} />
           </aside>
         </div>
-      </SectionWrapper>
+      </section>
     </>
   );
 }

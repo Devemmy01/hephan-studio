@@ -1,7 +1,11 @@
 import { cookies } from "next/headers";
 import { decodeProtectedHeader } from "jose";
 import connectDB, { MongoConnectionUnavailableError } from "@/lib/mongodb";
-import { verifyAcademySessionToken } from "@/lib/academy-session";
+import {
+  ACADEMY_SESSION_COOKIE,
+  LEGACY_ACADEMY_SESSION_COOKIE,
+  verifyAcademySessionToken,
+} from "@/lib/academy-session";
 import { FirebaseCertificatesUnavailableError, verifyAcademyToken } from "@/lib/firebase/admin";
 import { ensureAcademyReferralCode } from "@/lib/academy-referrals";
 import AcademyStudent, { type IAcademyStudentDocument } from "@/models/AcademyStudent";
@@ -23,7 +27,7 @@ export async function getAcademyTokenFromRequest(request: Request) {
   }
 
   const cookieStore = await cookies();
-  return cookieStore.get("lumyn_academy_session")?.value;
+  return cookieStore.get(ACADEMY_SESSION_COOKIE)?.value ?? cookieStore.get(LEGACY_ACADEMY_SESSION_COOKIE)?.value;
 }
 
 async function getFirebaseTokenFromRequest(request: Request) {
@@ -38,7 +42,7 @@ async function getFirebaseTokenFromRequest(request: Request) {
 
 async function getAcademySessionTokenFromRequest() {
   const cookieStore = await cookies();
-  return cookieStore.get("lumyn_academy_session")?.value;
+  return cookieStore.get(ACADEMY_SESSION_COOKIE)?.value ?? cookieStore.get(LEGACY_ACADEMY_SESSION_COOKIE)?.value;
 }
 
 function isFirebaseIdToken(token?: string | null) {

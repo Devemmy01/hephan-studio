@@ -1,24 +1,39 @@
-"use client";
-
 import Link from "next/link";
-import LumynLogo from "./LumynLogo";
+import { HephanLogo } from "./Logo";
 
 const footerLinks = [
   {
-    title: "Explore",
+    title: "Services",
     links: [
-      { label: "Studio", href: "/about" },
+      { label: "Websites", href: "/#services" },
+      { label: "Web apps", href: "/#services" },
+      { label: "Mobile apps", href: "/#services" },
+      { label: "Start a project", href: "/contact" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "How we work", href: "/philosophy" },
+      { label: "Work", href: "/work" },
       { label: "Journal", href: "/journal" },
-      { label: "Free Tools", href: "/tools" },
-      { label: "Field Guides", href: "/guides" },
     ],
   },
   {
     title: "Products",
     links: [
-      { label: "Lumyn Academy", href: "/academy" },
+      { label: "Hephan Academy", href: "/academy" },
+      { label: "Creator Studio", href: "/academy/studio" },
       { label: "MindFuel", href: "/mindfuel" },
-      { label: "All products", href: "/products" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms", href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Refunds", href: "/refund-policy" },
     ],
   },
 ];
@@ -27,74 +42,67 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-black/10 bg-[color:var(--bg-primary)] text-[color:var(--text-primary)] dark:border-white/10">
-      <div className="container-wide py-8 md:py-12">
-        <div className="dark-visual lumyn-noise relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#09090b] px-6 py-10 text-white md:px-10 md:py-14 lg:px-14 lg:py-16">
-          <div className="lumyn-grid absolute inset-0 opacity-20" />
-          <div className="absolute -right-24 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#7c6cf6]/25 blur-[100px]" />
-          <div className="relative grid gap-9 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
-                Your next product can be clearer
-              </p>
-              <h2 className="max-w-4xl text-balance text-[clamp(2.5rem,5vw,5.4rem)] font-medium leading-[0.94] tracking-[-0.055em] text-white">
-                Bring us the complicated part.
-                <span className="block font-[Georgia] font-normal italic text-[#a99ef9]">
-                  We&apos;ll find the simple way through.
-                </span>
-              </h2>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-14 w-full items-center justify-between gap-8 rounded-full bg-white px-6 text-sm font-semibold text-[#111] transition hover:bg-[#7c6cf6] hover:text-white sm:w-auto"
+    <footer className="relative overflow-hidden border-t border-border bg-bg text-fg">
+      <div className="mx-auto max-w-[1280px] px-4 md:px-8">
+        <div className="flex flex-col gap-8 border-b border-border py-14 md:flex-row md:items-end md:justify-between md:py-20">
+          <p className="max-w-2xl font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-fg">
+            Ideas become products<span className="text-ember">.</span>
+          </p>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-3 self-start text-body font-medium text-fg md:self-auto"
+          >
+            <span className="underline decoration-border decoration-1 underline-offset-[6px] transition-colors group-hover:decoration-fg">
+              Start a project
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-ember text-forge transition-transform duration-200 group-hover:translate-x-0.5"
             >
-              Start a conversation
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
+              →
+            </span>
+          </Link>
         </div>
 
-        <div className="grid gap-12 py-12 md:grid-cols-[1fr_1.25fr] md:py-16">
-          <div className="max-w-sm">
-            <Link href="/" className="inline-block" aria-label="Lumyn home">
-              <LumynLogo />
+        <div className="grid gap-12 py-14 md:grid-cols-[1.3fr_2.7fr] md:py-16">
+          <div className="max-w-xs">
+            <Link
+              href="/"
+              aria-label="Hephan home"
+              className="inline-block rounded-chip focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+            >
+              <HephanLogo height={34} title="" />
             </Link>
-            <p className="mt-6 text-sm leading-6 text-[color:var(--text-secondary)]">
-              Independent product studio. Strategy, design, engineering and
-              applied AI, working as one clear system.
+            <p className="mt-5 text-body-sm text-muted">
+              A product studio. We design, build and run websites, web apps and mobile apps, for our
+              own products and for the teams we partner with.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             {footerLinks.map((group) => (
-              <div key={group.title}>
-                <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--text-tertiary)]">
-                  {group.title}
-                </h4>
+              <nav key={group.title} aria-label={group.title}>
+                <h2 className="eyebrow mb-5">{group.title}</h2>
                 <ul className="space-y-3">
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm font-medium text-[color:var(--text-secondary)] transition-colors hover:text-[#7c6cf6]"
+                        className="text-body-sm text-muted transition-colors duration-200 hover:text-fg"
                       >
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-black/10 pt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--text-tertiary)] dark:border-white/10 sm:flex-row sm:items-center sm:justify-between text-center mx-auto whitespace-nowrap">
-          <p>&copy; {year} Lumyn Studio</p>
-          <div className="flex gap-5 w-full mx-auto items-center justify-center md:justify-end">
-            <Link href="/terms" className="hover:text-[#7c6cf6]">Terms</Link>
-            <Link href="/refund-policy" className="hover:text-[#7c6cf6]">Refunds</Link>
-            <Link href="/privacy" className="hover:text-[#7c6cf6]">Privacy</Link>
-          </div>
+        <div className="flex flex-col gap-3 border-t border-border py-6 text-body-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {year} Hephan. All rights reserved.</p>
+          <p className="font-mono text-label uppercase">Say it: HEF-an</p>
         </div>
       </div>
     </footer>

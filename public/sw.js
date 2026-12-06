@@ -1,9 +1,9 @@
-const CACHE_NAME = 'lumyn-v1';
+const CACHE_NAME = 'hephan-v2';
 const OFFLINE_URL = '/';
 
 const PRECACHE_ASSETS = [
   '/',
-  '/products',
+  '/work',
   '/about',
   '/philosophy',
   '/journal',

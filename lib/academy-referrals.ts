@@ -4,7 +4,7 @@ import { awardReferralDiamonds } from "@/lib/academy-diamonds";
 import AcademyStudent, { type IAcademyStudentDocument } from "@/models/AcademyStudent";
 
 function makeReferralCode() {
-  return `LUMYN${randomBytes(3).toString("hex").toUpperCase()}`;
+  return `HPN${randomBytes(3).toString("hex").toUpperCase()}`;
 }
 
 export async function ensureAcademyReferralCode(student: IAcademyStudentDocument) {

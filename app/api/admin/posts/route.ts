@@ -6,6 +6,7 @@ import { authOptions } from "@/lib/auth";
 import { slugifyTag } from "@/lib/tags";
 
 import readingTime from "reading-time";
+import { logActivity } from "@/lib/activity";
 
 export async function POST(req: Request) {
   try {
@@ -36,6 +37,9 @@ export async function POST(req: Request) {
     }
 
     const post = await Post.create(data);
+    if (post.published) {
+      await logActivity({ type: "journal.published", summary: `Published “${post.title}”`, actorId: "admin", subjectId: post._id.toString() });
+    }
     return NextResponse.json(post, { status: 201 });
   } catch (error: unknown) {
     const err = error as { code?: number; message?: string };

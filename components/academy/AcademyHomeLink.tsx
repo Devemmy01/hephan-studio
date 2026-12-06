@@ -1,20 +1,13 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
+import { isStandalonePwa } from "@/lib/academy-app";
 
 type AcademyHomeLinkProps = {
   children: ReactNode;
   className?: string;
   label?: string;
 };
-
-function isStandalonePwa() {
-  return (
-    window.matchMedia?.("(display-mode: standalone)").matches ||
-    window.matchMedia?.("(display-mode: fullscreen)").matches ||
-    Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
-  );
-}
 
 export default function AcademyHomeLink({
   children,

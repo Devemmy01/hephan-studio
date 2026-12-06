@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Subscriber from "@/models/Subscriber";
-import { lumynEmailLayout, sendLumynEmail } from "@/lib/resend";
+import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
+import { logActivity } from "@/lib/activity";
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,27 +37,28 @@ export async function POST(request: NextRequest) {
     }
 
     await Subscriber.create({ email: normalizedEmail });
+    await logActivity({ type: "site.subscribed", summary: `${normalizedEmail} subscribed to the journal`, actorEmail: normalizedEmail });
 
-    sendLumynEmail({
+    sendHephanEmail({
       to: normalizedEmail,
-      subject: "Welcome to Lumyn",
-      html: lumynEmailLayout({
-        title: "Welcome to Lumyn.",
+      subject: "Welcome to Hephan",
+      html: hephanEmailLayout({
+        title: "Welcome to Hephan.",
         intro:
-          "You are now subscribed to essays, product updates, Academy notes, and intentional software thinking from Lumyn.",
+          "You are now subscribed to essays, product updates, Academy notes, and intentional software thinking from Hephan.",
         body:
-          "<p>Expect useful notes on software engineering, product building, MindFuel, and the Lumyn Academy ecosystem.</p>",
+          "<p>Expect useful notes on software engineering, product building, MindFuel, and the Hephan Academy ecosystem.</p>",
         ctaLabel: "Read the Journal",
-        ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/journal`,
+        ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/journal`,
       }),
       text:
-        "Welcome to Lumyn. You are subscribed to essays, product updates, Academy notes, and intentional software thinking.",
+        "Welcome to Hephan. You are subscribed to essays, product updates, Academy notes, and intentional software thinking.",
     }).catch((error) => {
       console.error("[resend/subscribe]", error);
     });
 
     return NextResponse.json(
-      { success: true, message: "Successfully subscribed. Welcome to Lumyn." },
+      { success: true, message: "Successfully subscribed. Welcome to Hephan." },
       { status: 201 }
     );
   } catch (error) {

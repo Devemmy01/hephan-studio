@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Contact from "@/models/Contact";
-import { lumynEmailLayout, sendLumynEmail } from "@/lib/resend";
+import { hephanEmailLayout, sendHephanEmail } from "@/lib/resend";
+import { logActivity } from "@/lib/activity";
 
 function escapeHtml(value: string) {
   return value
@@ -46,23 +47,28 @@ export async function POST(request: NextRequest) {
       email: email.toLowerCase().trim(),
       message: message.trim(),
     });
+    await logActivity({
+      type: "site.inquiry",
+      summary: `New inquiry from ${name.trim()}`,
+      actorEmail: email.toLowerCase().trim(),
+    });
 
-    const adminEmail = process.env.LUMYN_ADMIN_EMAIL;
+    const adminEmail = process.env.HEPHAN_ADMIN_EMAIL ?? process.env.LUMYN_ADMIN_EMAIL;
     if (adminEmail) {
-      sendLumynEmail({
+      sendHephanEmail({
         to: adminEmail,
-        subject: `New Lumyn inquiry from ${name.trim()}`,
+        subject: `New Hephan inquiry from ${name.trim()}`,
         replyTo: email.toLowerCase().trim(),
-        html: lumynEmailLayout({
-          title: "New Lumyn inquiry",
-          intro: `${escapeHtml(name.trim())} sent a message through the Lumyn website.`,
+        html: hephanEmailLayout({
+          title: "New Hephan inquiry",
+          intro: `${escapeHtml(name.trim())} sent a message through the Hephan website.`,
           body: `
             <p><strong style="color:#ffffff;">Email:</strong> ${escapeHtml(email.toLowerCase().trim())}</p>
             <p><strong style="color:#ffffff;">Message:</strong></p>
             <p>${escapeHtml(message.trim())}</p>
           `,
           ctaLabel: "Open Admin",
-          ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lumynhq.studio"}/admin/inquiries`,
+          ctaHref: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hephanstudio.com"}/admin/inquiries`,
         }),
         text: `${name.trim()} <${email.toLowerCase().trim()}>: ${message.trim()}`,
       }).catch((error) => {

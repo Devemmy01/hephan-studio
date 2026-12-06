@@ -6,12 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     "/api/",
     "/admin/",
     "/academy/dashboard/",
+    "/academy/studio",
     "/academy/sign-in",
     "/academy/payment/",
-    "/guides/checkout",
-    "/guides/success",
-    "/guides/download/",
-    "/guides/resend",
   ];
   const aiAndSearchCrawlers = [
     "GPTBot",

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 type HeroAction = {
   label: string;
@@ -13,23 +12,13 @@ interface InteriorHeroProps {
   description: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
+  /** Short facts shown in a row under the hero, e.g. ["Strategy", "Design"]. */
   signals?: string[];
+  /** Label for the signals row. */
   note?: string;
 }
 
-function ArrowIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-      <path
-        d="M2.5 7.5h9M8.5 4.5l3 3-3 3"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
+// Editorial page hero for interior pages: left-aligned, generous, quiet grid behind.
 export default function InteriorHero({
   eyebrow,
   title,
@@ -37,72 +26,53 @@ export default function InteriorHero({
   description,
   primaryAction,
   secondaryAction,
-  signals = ["Strategy", "Design", "Engineering"],
-  note = "Independent product studio",
+  signals = [],
+  note,
 }: InteriorHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[color:var(--border-primary)] bg-[color:var(--bg-secondary)]">
-      <div className="pointer-events-none absolute left-1/2 top-[-18rem] h-[34rem] w-[56rem] -translate-x-1/2 rounded-full bg-[#7c6cf6]/12 blur-[150px]" />
+    <section className="relative overflow-hidden border-b border-border">
+      <div aria-hidden="true" className="mk-grid mk-fade-top pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-56 h-[520px] w-[720px] rounded-full bg-[radial-gradient(closest-side,rgba(255,75,31,0.12),transparent)]" />
+      <div className="relative mx-auto max-w-[1280px] px-4 pb-16 pt-16 md:px-8 md:pb-24 md:pt-28">
+        <p className="mk-rise flex items-center gap-3 font-mono text-label uppercase text-muted">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />
+          {eyebrow}
+        </p>
+        <h1 className="mk-display mk-rise mk-rise-1 mt-7 max-w-5xl text-[clamp(2.75rem,7vw,6rem)] text-fg">
+          {title}
+          {accent ? <span className="block text-muted">{accent}</span> : null}
+        </h1>
+        <p className="mk-rise mk-rise-2 mt-8 max-w-2xl text-body text-muted md:text-body-lg">{description}</p>
 
-      <div className="container-wide relative py-16 sm:py-20 lg:py-24">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="label-sm mb-7 inline-flex items-center justify-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7c6cf6] shadow-[0_0_14px_rgba(124,108,246,0.7)]" />
-            {eyebrow}
-          </p>
-          <h1 className="text-balance text-[clamp(2.75rem,6.4vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.055em] text-[color:var(--text-primary)]">
-            {title}
-            {accent ? (
-              <span className="mt-2 block font-[Georgia] font-normal italic tracking-[-0.045em] text-[#897af8]">
-                {accent}
-              </span>
+        {primaryAction || secondaryAction ? (
+          <div className="mk-rise mk-rise-3 mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            {primaryAction ? (
+              <ButtonLink href={primaryAction.href} size="lg">
+                {primaryAction.label}
+                <ArrowIcon />
+              </ButtonLink>
             ) : null}
-          </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-[color:var(--text-secondary)] sm:text-xl sm:leading-9">
-            {description}
-          </p>
+            {secondaryAction ? (
+              <ButtonLink href={secondaryAction.href} variant="secondary" size="lg">
+                {secondaryAction.label}
+              </ButtonLink>
+            ) : null}
+          </div>
+        ) : null}
 
-          {primaryAction || secondaryAction ? (
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              {primaryAction ? (
-                <Link href={primaryAction.href} className="btn-primary gap-7">
-                  {primaryAction.label}
-                  <ArrowIcon />
-                </Link>
-              ) : null}
-              {secondaryAction ? (
-                <Link href={secondaryAction.href} className="btn-secondary">
-                  {secondaryAction.label}
-                </Link>
-              ) : null}
-            </div>
-          ) : null}
-
-          {signals.length > 0 ? (
-            <div
-              className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-3 border-t pt-7"
-              style={{ borderColor: "var(--border-primary)" }}
-            >
-              <span
-                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-                style={{ color: "var(--text-tertiary)" }}
-              >
-                {note}
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
-                {signals.map((signal) => (
-                  <span
-                    key={signal}
-                    className="rounded-full border px-3.5 py-1.5 text-xs font-medium"
-                    style={{ borderColor: "var(--border-primary)", color: "var(--text-secondary)" }}
-                  >
-                    {signal}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </Reveal>
+        {signals.length > 0 ? (
+          <div className="mk-rise mk-rise-4 mt-14 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:gap-8">
+            {note ? <span className="eyebrow shrink-0">{note}</span> : null}
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-body-sm text-fg">
+              {signals.map((signal) => (
+                <li key={signal} className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-muted" />
+                  {signal}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </section>
   );

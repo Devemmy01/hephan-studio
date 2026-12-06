@@ -35,19 +35,19 @@ export function CertificateRoute({
 
   return (
     <div className="certificates-route min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-6 h-48 w-48 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
               Your achievements
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
               Certificates
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-white/50">
-              Every completed course earns a verified Lumyn Academy credential.
+              Every completed course earns a verified Hephan Academy credential.
               Subscribers and students with 2 diamonds unlock certificates for
               free. Everyone else can unlock one for {certificatePrice}.
             </p>
@@ -59,8 +59,8 @@ export function CertificateRoute({
       </section>
 
       {unlockable.length > 0 && (
-        <section className="rounded-[1.75rem] border border-[#7c6cf6]/25 bg-[#7c6cf6]/[0.06] p-5 shadow-sm sm:p-7">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+        <section className="rounded-[1.75rem] border border-ember/25 bg-ember/[0.06] p-5 shadow-sm sm:p-7">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">
             Ready to unlock
           </p>
           <h2 className="mt-1 text-2xl font-semibold">
@@ -74,7 +74,7 @@ export function CertificateRoute({
               return (
                 <article
                   key={enrollment.id}
-                  className="rounded-2xl border border-black/[0.08] bg-white/85 p-4 dark:border-white/[0.08] dark:bg-[#0d0e13] sm:p-5"
+                  className="rounded-2xl border border-black/[0.08] bg-white/85 p-4 dark:border-white/[0.08] dark:bg-forge sm:p-5"
                 >
                   <p className="font-bold">{enrollment.courseTitle ?? "Completed course"}</p>
                   <p className="mt-1 text-xs text-neutral-500 dark:text-white/42">
@@ -88,7 +88,7 @@ export function CertificateRoute({
                     ) : (
                       <Link
                         href="/academy/dashboard/billing"
-                        className="flex flex-col items-center justify-center gap-1 rounded-xl border border-black/[0.08] px-3 py-3 text-center text-xs font-bold text-neutral-600 transition hover:border-[#7c6cf6]/35 hover:text-[#6c5ce7] dark:border-white/10 dark:text-white/60 dark:hover:text-[#b9b1ff]"
+                        className="flex flex-col items-center justify-center gap-1 rounded-xl border border-black/[0.08] px-3 py-3 text-center text-xs font-bold text-neutral-600 transition hover:border-ember/35 hover:text-accent-text dark:border-white/10 dark:text-white/60 dark:hover:text-ember"
                       >
                         <span>Subscribe</span>
                         <span className="text-[10px] font-semibold text-neutral-400">Free while active</span>
@@ -98,7 +98,7 @@ export function CertificateRoute({
                       type="button"
                       disabled={paymentPending || diamondsPending}
                       onClick={() => onUnlockWithPayment(enrollment.id)}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-black/[0.08] px-3 py-3 text-center text-xs font-bold text-neutral-600 transition hover:border-[#7c6cf6]/35 hover:text-[#6c5ce7] disabled:cursor-not-allowed disabled:opacity-55 dark:border-white/10 dark:text-white/60 dark:hover:text-[#b9b1ff]"
+                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-black/[0.08] px-3 py-3 text-center text-xs font-bold text-neutral-600 transition hover:border-ember/35 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-55 dark:border-white/10 dark:text-white/60 dark:hover:text-ember"
                     >
                       <span className="inline-flex items-center gap-1.5">
                         {paymentPending && <LoadingSpinner />}
@@ -110,7 +110,7 @@ export function CertificateRoute({
                       type="button"
                       disabled={!canAffordDiamonds || paymentPending || diamondsPending}
                       onClick={() => onUnlockWithDiamonds(enrollment.id)}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl bg-[#7c6cf6] px-3 py-3 text-center text-xs font-bold text-white transition hover:bg-[#6b5bdd] disabled:cursor-not-allowed disabled:bg-black/[0.06] disabled:text-neutral-400 dark:disabled:bg-white/[0.05] dark:disabled:text-white/30"
+                      className="flex flex-col items-center justify-center gap-1 rounded-xl bg-ember px-3 py-3 text-center text-xs font-bold text-forge transition hover:bg-[#ff6a43] disabled:cursor-not-allowed disabled:bg-black/[0.06] disabled:text-neutral-400 dark:disabled:bg-white/[0.05] dark:disabled:text-white/30"
                     >
                       <span className="inline-flex items-center gap-1.5">
                         {diamondsPending && <LoadingSpinner />}
@@ -128,7 +128,7 @@ export function CertificateRoute({
         </section>
       )}
 
-      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
+      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -175,7 +175,7 @@ export function CertificateRoute({
                       onClick={() =>
                         void openCertificate(certificateDisplayName, enrollment)
                       }
-                      className="rounded-xl bg-[#7c6cf6] px-4 py-2.5 text-xs font-black text-white transition hover:bg-[#6b5bdd]"
+                      className="rounded-xl bg-ember px-4 py-2.5 text-xs font-black text-forge transition hover:bg-[#ff6a43]"
                     >
                       View / save PDF
                     </button>
@@ -197,7 +197,7 @@ export function CertificateRoute({
       {!isSubscribed && (
         <p className="text-center text-xs text-neutral-500 dark:text-white/40">
           Subscribe to {ACADEMY_TUTOR_NAME} to unlock certificates on every course, forever.{" "}
-          <Link href="/academy/dashboard/billing" className="font-semibold text-[#6c5ce7] hover:underline dark:text-[#b9b1ff]">
+          <Link href="/academy/dashboard/billing" className="font-semibold text-accent-text hover:underline dark:text-ember">
             See plans
           </Link>
         </p>

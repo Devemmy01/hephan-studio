@@ -1,6 +1,7 @@
 "use client";
 
 import { DIAMONDS_TO_UNLOCK_CERTIFICATE, REFERRALS_PER_DIAMOND } from "@/lib/academy";
+import { LeaguePanel } from "@/components/academy/quest/LeaguePanel";
 import { AwardIcon } from "@/components/academy/dashboard/icons";
 import type { DashboardBadge, DashboardGamification } from "@/components/academy/dashboard/types";
 
@@ -16,6 +17,7 @@ const BADGE_INFO: Record<string, { name: string; description: string }> = {
 const ALL_BADGE_IDS = Object.keys(BADGE_INFO);
 
 export function RewardsRoute({
+  token,
   gamification,
   diamondsBalance,
   referralCode,
@@ -23,6 +25,7 @@ export function RewardsRoute({
   referralLink,
   onCopyReferralLink,
 }: {
+  token: string;
   gamification: DashboardGamification;
   diamondsBalance: number;
   referralCode?: string;
@@ -43,9 +46,9 @@ export function RewardsRoute({
 
   return (
     <div className="rewards-route min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
-        <p className="relative text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
+        <p className="relative text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">
           Rewards
         </p>
         <h1 className="relative mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
@@ -56,14 +59,14 @@ export function RewardsRoute({
         </p>
         <div className="relative mt-5 h-3 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#7c6cf6] to-[#38bdf8] transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-ember to-molten transition-all"
             style={{ width: `${levelProgress}%` }}
           />
         </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]">
+        <div className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
             Current streak
           </p>
@@ -74,7 +77,7 @@ export function RewardsRoute({
             Longest streak: {gamification.streakLongest} {gamification.streakLongest === 1 ? "day" : "days"}
           </p>
         </div>
-        <div className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219]">
+        <div className="rounded-[1.5rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
             Diamonds
           </p>
@@ -85,7 +88,9 @@ export function RewardsRoute({
         </div>
       </section>
 
-      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
+      <LeaguePanel token={token} referralCode={referralCode} />
+
+      <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -109,13 +114,13 @@ export function RewardsRoute({
                 key={badgeId}
                 className={`rounded-2xl border p-4 ${
                   earned
-                    ? "border-[#7c6cf6]/30 bg-[#7c6cf6]/[0.07]"
+                    ? "border-ember/30 bg-ember/[0.07]"
                     : "border-dashed border-black/[0.1] bg-black/[0.015] opacity-60 dark:border-white/10 dark:bg-white/[0.015]"
                 }`}
               >
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg ${
-                    earned ? "bg-[#7c6cf6] text-white" : "bg-black/[0.06] text-neutral-400 dark:bg-white/[0.06]"
+                    earned ? "bg-ember text-forge" : "bg-black/[0.06] text-neutral-400 dark:bg-white/[0.06]"
                   }`}
                 >
                   {earned ? "★" : "•"}
@@ -125,7 +130,7 @@ export function RewardsRoute({
                   {info.description}
                 </p>
                 {earned && badge?.earnedAt && (
-                  <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-accent-text">
                     Earned {new Date(badge.earnedAt).toLocaleDateString()}
                   </p>
                 )}
@@ -135,8 +140,8 @@ export function RewardsRoute({
         </div>
       </section>
 
-      <section className="rounded-[1.75rem] border border-[#7c6cf6]/25 bg-[#7c6cf6]/[0.06] p-5 shadow-sm sm:p-7">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+      <section className="rounded-[1.75rem] border border-ember/25 bg-ember/[0.06] p-5 shadow-sm sm:p-7">
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-text">
           Referrals
         </p>
         <h2 className="mt-1 text-2xl font-semibold">{referralsCount} friends joined</h2>
@@ -146,7 +151,7 @@ export function RewardsRoute({
         </p>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
           <div
-            className="h-full rounded-full bg-[#7c6cf6] transition-all"
+            className="h-full rounded-full bg-ember transition-all"
             style={{ width: `${referralProgress}%` }}
           />
         </div>
@@ -154,13 +159,13 @@ export function RewardsRoute({
           {referralsIntoDiamond} of {REFERRALS_PER_DIAMOND} referrals toward your next diamond.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <p className="min-w-0 flex-1 truncate rounded-xl bg-white/65 px-3 py-2.5 text-xs font-semibold text-[#6c5ce7] dark:bg-black/20 dark:text-[#b9b1ff]">
+          <p className="min-w-0 flex-1 truncate rounded-xl bg-white/65 px-3 py-2.5 text-xs font-semibold text-accent-text dark:bg-black/20 dark:text-ember">
             {referralLink || (referralCode ? `Code: ${referralCode}` : "Referral link loading...")}
           </p>
           <button
             type="button"
             onClick={onCopyReferralLink}
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-[#7c6cf6] px-5 text-sm font-bold text-white transition hover:bg-[#6b5bdd]"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-ember px-5 text-sm font-bold text-forge transition hover:bg-[#ff6a43]"
           >
             Copy link
           </button>

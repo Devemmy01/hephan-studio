@@ -4,6 +4,7 @@ import { certificatePriceCents } from "@/lib/flutterwave";
 import connectDB from "@/lib/mongodb";
 import AcademyCatalogCourse from "@/models/AcademyCatalogCourse";
 import AcademyEnrollment from "@/models/AcademyEnrollment";
+import { logActivity } from "@/lib/activity";
 
 type PopulatedCatalogCourse = {
   _id: { toString(): string };
@@ -128,6 +129,13 @@ export async function POST(request: NextRequest) {
       },
     });
     await AcademyCatalogCourse.updateOne({ _id: catalogCourse._id }, { $inc: { enrollmentCount: 1 } });
+    await logActivity({
+      type: "student.enrolled",
+      summary: `${decoded.email ?? "A learner"} enrolled in ${catalogCourse.content?.courseTitle ?? catalogCourse.slug}`,
+      actorId: decoded.uid,
+      actorEmail: decoded.email,
+      subjectId: catalogCourse.slug,
+    });
 
     return NextResponse.json({ success: true, enrollmentId: enrollment._id.toString(), alreadyEnrolled: false });
   } catch (error) {

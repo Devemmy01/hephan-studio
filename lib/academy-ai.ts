@@ -502,13 +502,15 @@ async function requestSubmissionEvaluation(input: {
   return complete(
     {
       temperature: 0.1,
-      max_tokens: 650,
+      // Gemini counts thinking against this limit, and grading thinks for
+      // ~600 tokens before writing the ~150-token JSON verdict.
+      max_tokens: 2400,
       response_format: { type: "json_schema", json_schema: submissionEvaluationSchema },
       messages: [
         {
           role: "system",
           content:
-            "You are a strict but constructive software education assessor. Return only the requested compact JSON. Keep summary, strengths, and improvements brief. Evaluate only the Lumyn Academy workspace files, built-in preview or terminal evidence, and in-system notes present in the submission. External project, repository, deployment, and demo links are forbidden and must never count as evidence. Require a clear explanation of the implementation, relevant workspace file details, and how each requested deliverable was met. Set passed=true only for a score of 70 or higher.",
+            "You are a strict but constructive software education assessor. Return only the requested compact JSON. Keep summary, strengths, and improvements brief. Evaluate only the Hephan Academy workspace files, built-in preview or terminal evidence, and in-system notes present in the submission. External project, repository, deployment, and demo links are forbidden and must never count as evidence. Require a clear explanation of the implementation, relevant workspace file details, and how each requested deliverable was met. Set passed=true only for a score of 70 or higher.",
         },
         {
           role: "user",
@@ -517,6 +519,10 @@ async function requestSubmissionEvaluation(input: {
       ],
     },
     {
+      thinkingLevel: "low",
+      // A learner is waiting on this one-off grade, so ride out Gemini's
+      // short high-demand spikes a little longer than other requests.
+      transientRetries: Math.max(transientRetryLimit(), 4),
       lengthErrorMessage:
         "The assessment response was too large to finish. Please submit a shorter explanation or fewer code details and try again.",
     },

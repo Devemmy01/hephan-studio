@@ -42,13 +42,13 @@ export function CreatorEarningsRoute() {
 
   return (
     <div className="min-w-0 space-y-7">
-      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#111219] sm:p-7">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#7c6cf6]/18 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/75 p-5 shadow-sm dark:border-white/[0.08] dark:bg-coal sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-ember/18 blur-3xl" />
         <div className="relative">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#6c5ce7] dark:text-[#b9b1ff]">Creator studio</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-text">Creator studio</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Earnings</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-white/50">
-            What you&apos;ve earned across every course sale, after Lumyn&apos;s cut. Paystack settles this to your bank on its normal schedule.
+            What you&apos;ve earned across every course sale, after Hephan&apos;s cut. Paystack settles this to your bank on its normal schedule.
           </p>
         </div>
       </section>
@@ -67,17 +67,17 @@ export function CreatorEarningsRoute() {
         totals && (
           <>
             <section className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
+              <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-coal">
                 <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Total earnings</p>
                 <p className="mt-1.5 text-2xl font-semibold">{formatMoney(totals.totalEarningsCents, totals.currency)}</p>
               </div>
-              <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-[#111219]">
+              <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-4 dark:border-white/[0.08] dark:bg-coal">
                 <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">Total sales</p>
                 <p className="mt-1.5 text-2xl font-semibold">{totals.totalSales}</p>
               </div>
             </section>
 
-            <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-[#111219]">
+            <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-coal">
               <div className="border-b border-black/[0.06] p-5 dark:border-white/[0.06]">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">By course</p>
               </div>
@@ -98,7 +98,7 @@ export function CreatorEarningsRoute() {
               )}
             </section>
 
-            <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-[#111219]">
+            <section className="rounded-[1.75rem] border border-black/[0.08] bg-white/75 dark:border-white/[0.08] dark:bg-coal">
               <div className="border-b border-black/[0.06] p-5 dark:border-white/[0.06]">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Recent sales</p>
               </div>

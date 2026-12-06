@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
 import "@/app/globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import LayoutWrapper from "@/components/LayoutWrapper";
@@ -18,11 +19,29 @@ import {
   SOCIAL_PROFILES,
 } from "@/lib/seo";
 
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-sora",
+  display: "swap",
+});
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lumyn | Product & Software Development Studio",
-    template: "%s | Lumyn",
+    default: "Hephan: Ideas become products",
+    template: "%s | Hephan",
   },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
@@ -49,31 +68,31 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Lumyn | Product & Software Development Studio",
+    title: "Hephan: Ideas become products",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: absoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: "Lumyn | Modern Product Studio",
+        alt: "Hephan, a product studio for websites, web apps, and mobile apps.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumyn | Product & Software Development Studio",
+    title: "Hephan: Ideas become products",
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
-    creator: "@lumynstudio",
-    site: "@lumynstudio",
+    creator: "@HephanStudio",
+    site: "https://x.com/hephanstudio?s=11",
   },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: "/lumyn-mark.svg",
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google:
@@ -83,7 +102,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#100F0E",
   width: "device-width",
   initialScale: 1,
 };
@@ -96,7 +115,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       legalName: SITE_LEGAL_NAME,
-      alternateName: ["Lumyn Studio", "Lumyn Product Studio", "Lumyn Academy"],
+      alternateName: ["Hephan Studio", "Hephan Academy"],
       slogan: SITE_TAGLINE,
       url: SITE_URL,
       logo: {
@@ -128,7 +147,7 @@ const jsonLd = {
       brand: [
         {
           "@type": "Brand",
-          name: "Lumyn Academy",
+          name: "Hephan Academy",
           url: absoluteUrl("/academy"),
         },
         {
@@ -146,10 +165,10 @@ const jsonLd = {
             name: "Product Strategy Consulting",
             serviceType: "Product strategy consulting",
             description:
-              "Clarifying the product, the system, and the path to market before expensive code gets written.",
+              "We work out what the product must do, and how it reaches people, before code gets written.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -160,10 +179,10 @@ const jsonLd = {
             name: "Product Design",
             serviceType: "Digital product design",
             description:
-              "Design systems and interfaces that feel coherent at every size, built on foundations a product can grow on.",
+              "Interfaces and design systems that hold together at every size, built so the product can grow.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -174,10 +193,10 @@ const jsonLd = {
             name: "Custom Software Development",
             serviceType: "Custom software engineering",
             description:
-              "Fast, durable web applications and MVPs built with modern technology and careful technical judgment.",
+              "Fast, durable web and mobile apps, from first version to the systems behind them.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
@@ -188,17 +207,17 @@ const jsonLd = {
             name: "Applied AI Integration",
             serviceType: "Applied AI product development",
             description:
-              "Useful AI woven into real product workflows, integrated with intent rather than added as a decoration.",
+              "AI features that do a real job inside the product, not decoration.",
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
-            url: absoluteUrl("/#capabilities"),
+            url: absoluteUrl("/contact"),
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "SoftwareApplication",
-            name: "Lumyn Academy",
+            name: "Hephan Academy",
             applicationCategory: "EducationalApplication",
             url: absoluteUrl("/academy"),
           },
@@ -218,7 +237,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: ["Lumyn Product Studio", "Lumyn Academy", "MindFuel"],
+      alternateName: ["Hephan Studio", "Hephan Academy", "MindFuel"],
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       inLanguage: "en",
@@ -241,12 +260,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${sora.variable} ${instrument.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();",
+              "(function(){try{var s=localStorage.getItem('theme');var t=location.pathname.indexOf('/admin')===0?'dark':s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();",
           }}
         />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -254,7 +277,7 @@ export default function RootLayout({
           rel="alternate"
           type="text/plain"
           href="/llms.txt"
-          title="Lumyn AI-readable site summary"
+          title="Hephan AI-readable site summary"
         />
         <script
           type="application/ld+json"

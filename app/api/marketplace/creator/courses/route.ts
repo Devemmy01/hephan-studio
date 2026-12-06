@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { AcademyDatabaseUnavailableError, getVerifiedAcademyStudent } from "@/lib/academy-access";
 import { marketplaceCurrency } from "@/lib/paystack";
 import connectDB from "@/lib/mongodb";
+import { creatorApprovalGate } from "@/lib/creator-gate";
+import { logActivity } from "@/lib/activity";
 import CreatorCourse from "@/models/CreatorCourse";
 
 function slugify(value: string) {
@@ -42,6 +44,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const { decoded, student } = await getVerifiedAcademyStudent(request);
+    const gate = creatorApprovalGate(student);
+    if (gate) return gate;
     const body = (await request.json().catch(() => null)) as {
       title?: string;
       subtitle?: string;
@@ -78,6 +82,14 @@ export async function POST(request: NextRequest) {
       currency: marketplaceCurrency(),
       status: "draft",
       modules: [],
+    });
+
+    await logActivity({
+      type: "course.created",
+      summary: `${student.email} started a course: “${course.title}”`,
+      actorId: decoded.uid,
+      actorEmail: student.email,
+      subjectId: course._id.toString(),
     });
 
     return NextResponse.json({ success: true, course }, { status: 201 });

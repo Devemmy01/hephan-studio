@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import AstraMascot from "@/components/academy/AstraMascot";
+import AcademyProductStage from "@/components/academy/AcademyProductStage";
+import { LanguageLogo } from "@/components/academy/LanguageLogo";
 import {
   ArrowIcon,
   CheckIcon,
-  CourseStudioPreview,
+  AcademyHeroVisual,
   FeatureCard,
 } from "@/components/academy/AcademyLandingParts";
 import {
   ACADEMY_TUTOR_NAME,
   academyFaqs,
+  academyLanguages,
   academySubscriptionPlan,
-  academyTestimonials,
+  academyTracks,
   DIAMONDS_TO_UNLOCK_CERTIFICATE,
   howAcademyWorks,
   learningPathModules,
   REFERRALS_PER_DIAMOND,
 } from "@/lib/academy";
 import { certificatePriceCents } from "@/lib/flutterwave";
+import { listingFeeCents, marketplaceCurrency, platformSharePercent } from "@/lib/paystack";
 import {
   buildMetadata,
   buildProductJsonLd,
@@ -64,16 +67,16 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: hasReferral
-      ? "You’re Invited to Lumyn Academy"
+      ? "You’re Invited to Hephan Academy"
       : "Free, Gamified Courses with an AI Tutor",
     description: hasReferral
-      ? `You’ve been invited to Lumyn Academy. Learn to code with free, structured courses, earn XP and badges, and get support from ${ACADEMY_TUTOR_NAME} along the way.`
+      ? `You’ve been invited to Hephan Academy. Learn to code with free, structured courses, earn XP and badges, and get support from ${ACADEMY_TUTOR_NAME} along the way.`
       : academyMetadataDescription,
     path: "/academy",
     keywords: academyMetadataKeywords,
     ogImage: "/academy/opengraph-image",
     imageAlt:
-      "Lumyn Academy free, gamified courses with an AI tutor and earned certificates",
+      "Hephan Academy free, gamified courses with an AI tutor and earned certificates",
   });
 }
 export const dynamic = "force-dynamic";
@@ -83,14 +86,14 @@ const jsonLd = {
   "@graph": [
     buildWebPageJsonLd({
       path: "/academy",
-      name: "Lumyn Academy - Free, Gamified Courses with an AI Tutor",
+      name: "Hephan Academy - Free, Gamified Courses with an AI Tutor",
       description: academyMetadataDescription,
       keywords: academyMetadataKeywords,
     }),
     {
       "@type": "EducationalOrganization",
       "@id": `${SITE_URL}/academy#educationalorganization`,
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       url: `${SITE_URL}/academy`,
       description:
         "A free, gamified academy for structured programming courses, with an AI tutor subscription and earned certificates.",
@@ -115,7 +118,7 @@ const jsonLd = {
       ],
     },
     buildProductJsonLd({
-      name: "Lumyn Academy",
+      name: "Hephan Academy",
       path: "/academy",
       description: academyMetadataDescription,
       image: "/academy/opengraph-image",
@@ -154,6 +157,14 @@ function buildAcademyStartHref(referralCode?: string) {
   return `/academy/dashboard?${params.toString()}`;
 }
 
+function formatCurrency(cents: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en-GB", { style: "currency", currency, maximumFractionDigits: 0 }).format(cents / 100);
+  } catch {
+    return `${currency} ${(cents / 100).toFixed(0)}`;
+  }
+}
+
 export default async function AcademyPage({ searchParams }: AcademyPageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : {};
   const referralCode =
@@ -161,6 +172,9 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       ? resolvedSearchParams.ref.trim()
       : "";
   const academyStartHref = buildAcademyStartHref(referralCode);
+  const creatorSharePercent = platformSharePercent();
+  const listingFee = listingFeeCents();
+  const creatorListingFee = listingFee > 0 ? formatCurrency(listingFee, marketplaceCurrency()) : null;
 
   return (
     <div className="academy-app-font -mt-24 overflow-hidden bg-[var(--bg-primary)] pt-24 text-[var(--text-primary)] md:-mt-28 md:pt-28">
@@ -174,27 +188,40 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       />
 
       <section className="relative overflow-hidden border-b border-[var(--border-primary)] px-6 pb-24 pt-16 md:px-12 md:pb-32 md:pt-24">
-        <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(circle_at_24%_0%,rgba(124,108,246,0.2),transparent_52%)]" />
-        <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(circle_at_24%_0%,rgba(255,75,31,0.2),transparent_52%)]" />
+        <div className="hephan-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         <div className="ambient-glow pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-cyan-300/[0.07] blur-[110px] [animation-delay:-10s] [animation-direction:alternate-reverse]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-          <div>
+          <div className="min-w-0">
             <Reveal>
-              <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#7c6cf6]/20 bg-[#7c6cf6]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#6a5adc] dark:text-[#bbb3ff]">
-                <span className="h-2 w-2 rounded-full bg-[#7c6cf6]" />
-                Lumyn Academy
+              <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                <span className="h-2 w-2 rounded-full bg-ember" />
+                Hephan Academy
               </div>
-              <h1 className="max-w-[760px] text-balance text-[clamp(2.85rem,5vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.045em]">
-                Learn to build, one course
-                <span className="bg-gradient-to-r from-[#7665ed] via-[#9b74ee] to-[#479fdf] bg-clip-text text-transparent dark:from-[#c4bcff] dark:via-[#9588ff] dark:to-[#75c8ff]">
-                  {" "}
+              <h1 className="max-w-[780px] text-balance text-[clamp(3rem,5.4vw,6.1rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+                Learn to build, one course{" "}
+                <span className="relative inline-block whitespace-nowrap text-accent-text">
                   at a time.
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 14"
+                    preserveAspectRatio="none"
+                    className="absolute -bottom-2 left-0 h-[0.16em] w-full"
+                  >
+                    <path
+                      d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8"
+                      fill="none"
+                      stroke="#FF4B1F"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--text-secondary)] md:text-xl">
                 Structured, gamified courses across languages and levels.
-                Every lesson, project, and quiz is free, with {ACADEMY_TUTOR_NAME}
+                Every lesson, project, and quiz is free, with {ACADEMY_TUTOR_NAME}{" "}
                 support and visible progress along the way.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -209,40 +236,64 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   See pricing
                 </Link>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[var(--text-tertiary)]">
-                {[
-                  "Free forever to learn",
-                  "Learn at your level",
-                  "Build portfolio proof",
-                ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    <CheckIcon />
-                    {item}
-                  </span>
-                ))}
+              <div className="mt-10 border-t border-[var(--border-primary)] pt-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
+                  Start with
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2.5">
+                  {academyLanguages
+                    .filter((language) => language.available)
+                    .map((language) => (
+                      <li
+                        key={language.id}
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--border-secondary)] bg-surface px-3.5 py-2 text-xs font-medium"
+                      >
+                        <LanguageLogo language={language.id} className="h-4 w-4" />
+                        {language.label}
+                      </li>
+                    ))}
+                  <li className="inline-flex items-center rounded-full border border-dashed border-[var(--border-primary)] px-3.5 py-2 text-xs font-medium text-[var(--text-tertiary)]">
+                    +{academyLanguages.filter((language) => !language.available).length} more soon
+                  </li>
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[var(--text-tertiary)]">
+                  {["Free forever to learn", "Learn at your level", "Build portfolio proof"].map((item) => (
+                    <span key={item} className="inline-flex items-center gap-2">
+                      <CheckIcon />
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
+              <p className="mt-6 text-sm text-[var(--text-secondary)]">
+                Want to teach instead?{" "}
+                <Link href="#teach" className="font-medium text-accent-text underline underline-offset-4">
+                  Sell your course on Hephan
+                </Link>
+              </p>
             </Reveal>
           </div>
 
-          <Reveal delay={120} variant="scale">
-            <div className="relative">
-              <CourseStudioPreview />
-              <div className="pointer-events-none absolute -bottom-8 -right-5 hidden w-44 rounded-[1.7rem] border border-[#7c6cf6]/20 bg-white/85 p-3 shadow-[0_24px_70px_rgba(53,42,110,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111018]/88 sm:block lg:-bottom-10 lg:-right-8 lg:w-52">
-                <div className="flex items-center gap-3">
-                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#7c6cf6]/10">
-                    <AstraMascot expression="happy" className="h-20 w-20 translate-y-1" priority />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">
-                      Astra
-                    </p>
-                    <p className="mt-1 text-xs font-semibold leading-5 text-[var(--text-secondary)]">
-                      Your AI learning assistant
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <Reveal delay={120} variant="scale" className="min-w-0">
+            <AcademyHeroVisual />
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="inside-title" className="relative overflow-hidden border-b border-[var(--border-primary)] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="label-sm">Inside the app</p>
+            <h2 id="inside-title" className="mt-4 text-balance text-4xl font-medium tracking-[-0.04em] md:text-6xl">
+              Your path, your goal, your streak.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+              Every lesson sits on a clear path. Short questions give instant feedback, and a daily
+              goal and streak keep you coming back.
+            </p>
+          </Reveal>
+          <Reveal className="mt-12 md:mt-16" variant="scale">
+            <AcademyProductStage />
           </Reveal>
         </div>
       </section>
@@ -257,7 +308,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-l border-[#7c6cf6]/35 pl-4 md:pl-6"
+              className="border-l border-ember/35 pl-4 md:pl-6"
             >
               <p className="text-lg font-semibold md:text-xl">{value}</p>
               <p className="mt-1 text-xs uppercase tracking-[0.15em] text-[var(--text-tertiary)]">
@@ -290,10 +341,10 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             {howAcademyWorks.map((step, index) => (
               <Reveal key={step} delay={index * 45} variant="scale">
                 <article
-                  className={`group relative h-full min-h-60 overflow-hidden rounded-[1.75rem] border p-6 transition duration-300 hover:-translate-y-1 md:p-7 ${index === 0 ? "border-[#7c6cf6]/35 bg-[#7c6cf6]/10" : "border-[var(--border-primary)] bg-[color-mix(in_srgb,var(--text-primary)_3%,transparent)]"}`}
+                  className={`group relative h-full min-h-60 overflow-hidden rounded-[1.75rem] border p-6 transition duration-300 hover:-translate-y-1 md:p-7 ${index === 0 ? "border-[var(--border-primary)] bg-surface" : "border-[var(--border-primary)] bg-[color-mix(in_srgb,var(--text-primary)_3%,transparent)]"}`}
                 >
                   <div className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#7c6cf6] text-sm font-bold text-white shadow-[0_12px_30px_rgba(124,108,246,0.28)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-2 font-mono text-sm font-medium text-fg">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-5xl font-medium text-[color-mix(in_srgb,var(--text-primary)_7%,transparent)]">
@@ -336,7 +387,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                     key={item}
                     className="flex items-center gap-3 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3 text-sm"
                   >
-                    <span className="text-xs font-bold text-[#7c6cf6]">
+                    <span className="text-xs font-bold text-accent-text">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{item}</span>
@@ -351,7 +402,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               body="Ask for another explanation, a compact example, or a useful hint without leaving the module you are working through."
             >
               <div className="mt-8 space-y-3">
-                <div className="ml-12 rounded-2xl bg-[#7c6cf6] p-4 text-sm leading-6 text-white">
+                <div className="ml-12 rounded-2xl bg-fg p-4 text-sm leading-6 text-bg">
                   Can you explain state using a real app example?
                 </div>
                 <div className="mr-8 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 text-sm leading-6 text-[var(--text-secondary)]">
@@ -376,7 +427,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
               className="lg:col-span-4"
               eyebrow="Proof"
               title="Finish with something earned."
-              body="Complete the path and final project to unlock a verifiable Lumyn Academy certificate."
+              body="Complete the path and final project to unlock a verifiable Hephan Academy certificate."
             />
           </div>
         </div>
@@ -386,7 +437,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
         id="learning-options"
         className="relative overflow-hidden border-y border-[var(--border-primary)] bg-[var(--bg-secondary)] px-6 py-24 md:px-12 md:py-32"
       >
-        <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(circle_at_center,black,transparent_72%)]" />
+        <div className="hephan-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(circle_at_center,black,transparent_72%)]" />
 
         <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
           <Reveal>
@@ -411,7 +462,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                   key={label}
                   className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-5 shadow-sm"
                 >
-                  <p className="text-4xl font-semibold tracking-[-0.03em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <p className="text-4xl font-semibold tracking-[-0.03em] text-fg">
                     {value}
                   </p>
                   <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
@@ -428,7 +479,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
             <article className="relative overflow-hidden rounded-[2rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-6 shadow-[0_28px_90px_rgba(40,36,70,0.09)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.22)] md:p-8">
               <div className="relative grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:items-center">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6c5ce7] dark:text-[#b9b1ff]">
+                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-muted">
                     {academySubscriptionPlan.name}
                   </p>
                   <div className="mt-6 flex items-end gap-2">
@@ -465,7 +516,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
           </Reveal>
           <Reveal delay={100} variant="scale">
             <aside className="dark-visual h-full rounded-[2rem] border border-white/10 bg-[#111018] p-6 text-white shadow-[0_28px_90px_rgba(0,0,0,0.22)] md:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b9b1ff]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-ember">
                 Unlock a certificate
               </p>
               <div className="mt-6 grid gap-3">
@@ -482,7 +533,7 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
                     className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-sm font-semibold text-white"
                   >
                     <span>{label}</span>
-                    <span className="text-[#b9b1ff]">{value}</span>
+                    <span className="text-ember">{value}</span>
                   </div>
                 ))}
               </div>
@@ -501,34 +552,92 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
         <div className="mx-auto max-w-[1400px]">
           <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="label-sm">Student perspective</p>
+              <p className="label-sm">Pick a track</p>
               <h2 className="mt-4 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
-                What momentum feels like.
+                Three languages. Three levels each.
               </h2>
             </div>
             <p className="max-w-md text-[var(--text-secondary)]">
-              Less guessing. More building, feedback, and visible proof that you
-              are getting better.
+              Every level ends with a project you build yourself, inside the
+              Academy workspace. C++ and Java are on the way.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {academyTestimonials.map((item, index) => (
-              <Reveal key={item.name} delay={index * 60} variant="scale">
-                <figure className="h-full rounded-[1.75rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-7">
-                  <div className="text-3xl text-[#7c6cf6]">“</div>
-                  <blockquote className="mt-5 text-lg leading-8">
-                    {item.quote}
-                  </blockquote>
-                  <figcaption className="mt-8 border-t border-[var(--border-primary)] pt-5">
-                    <p className="font-semibold">{item.name}</p>
-                    <p className="mt-1 text-sm text-[var(--text-tertiary)]">
-                      {item.role}
-                    </p>
-                  </figcaption>
-                </figure>
+            {academyTracks.map((track, index) => (
+              <Reveal key={track.language} delay={index * 60} variant="scale">
+                <article className="flex h-full flex-col rounded-[1.75rem] border border-[var(--border-primary)] bg-[var(--bg-primary)] p-7">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-2">
+                      <LanguageLogo language={track.language} className="h-6 w-6" />
+                    </span>
+                    <h3 className="text-2xl font-semibold">{track.name}</h3>
+                  </div>
+                  <p className="mt-5 leading-7 text-[var(--text-secondary)]">{track.summary}</p>
+                  <ol className="mt-7 flex-1 border-t border-[var(--border-primary)]">
+                    {track.levels.map((item) => (
+                      <li
+                        key={item.level}
+                        className="flex items-baseline justify-between gap-4 border-b border-[var(--border-primary)] py-3.5"
+                      >
+                        <span className="font-mono text-label uppercase text-[var(--text-tertiary)]">{item.level}</span>
+                        <span className="text-right text-sm font-medium">{item.project}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-5 text-xs text-[var(--text-tertiary)]">Final project at each level</p>
+                </article>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="teach" aria-labelledby="teach-title" className="px-6 py-24 md:px-12 md:py-32">
+        <div className="mx-auto max-w-[1200px]">
+          <Reveal>
+            <div className="grid gap-10 rounded-[2rem] border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-7 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <div>
+                <p className="label-sm">Creator Studio</p>
+                <h2 id="teach-title" className="mt-4 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
+                  Teach on Hephan.
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--text-secondary)]">
+                  Know something worth teaching? Build a video course in Creator Studio and sell it on the
+                  Academy marketplace. You keep {100 - creatorSharePercent}% of every sale, paid straight to
+                  your bank.
+                </p>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/academy/studio" className="btn-primary gap-2">
+                    Open Creator Studio
+                    <ArrowIcon />
+                  </Link>
+                </div>
+                <p className="mt-5 text-sm text-[var(--text-tertiary)]">
+                  Use your existing Hephan account, or create one in a minute.
+                </p>
+              </div>
+              <ol className="space-y-5 border-t border-[var(--border-primary)] pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+                {[
+                  ["01", "Apply", "Your legal name, a government ID and the bank account for payouts."],
+                  [
+                    "02",
+                    "Pay the listing fee",
+                    `${creatorListingFee ? `${creatorListingFee}, once.` : "A small one-time fee."} Refunded in full if we can't approve you.`,
+                  ],
+                  ["03", "Get approved", "We review every creator within 24 hours."],
+                  ["04", "Publish and earn", "Each course is reviewed before it goes on the marketplace. Then you earn from every sale."],
+                ].map(([number, title, body]) => (
+                  <li key={number} className="flex gap-5">
+                    <span className="pt-1 font-mono text-label text-accent-text">{number}</span>
+                    <span>
+                      <span className="block text-lg font-semibold">{title}</span>
+                      <span className="mt-1 block leading-7 text-[var(--text-secondary)]">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -561,9 +670,9 @@ export default async function AcademyPage({ searchParams }: AcademyPageProps) {
       </section>
 
       <section className="px-6 pb-24 md:px-12 md:pb-32">
-        <Reveal className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-[#7c6cf6]/25 bg-[#7c6cf6]/10 px-7 py-16 text-center md:px-12 md:py-24">
+        <Reveal className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-border bg-surface px-7 py-16 text-center md:px-12 md:py-24">
           <div className="relative">
-            <p className="label-sm text-[#6c5ce7] dark:text-[#b9b1ff]">
+            <p className="label-sm text-muted">
               Your next chapter
             </p>
             <h2 className="mx-auto mt-5 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] md:text-7xl">

@@ -15,7 +15,7 @@ export const javascriptAdvancedCourse: GeneratedCourse = {
   difficulty: "Advanced",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Task Scheduler & Event Emitter entirely inside the Lumyn Academy workspace: an in-memory task scheduling system combining closures and factory functions for private state, a generator for filtering due tasks, a publish-subscribe event bus, and async/await-driven simulated task execution with defensive error handling and memoized calculations.",
+    "Build a Task Scheduler & Event Emitter entirely inside the Hephan Academy workspace: an in-memory task scheduling system combining closures and factory functions for private state, a generator for filtering due tasks, a publish-subscribe event bus, and async/await-driven simulated task execution with defensive error handling and memoized calculations.",
   finalProjectPlan: {
     overview:
       "You'll build a Task Scheduler using a factory function that manages a private collection of tasks, each with a title, a priority, and a due tick (a plain integer standing in for a due time, so the project stays deterministic and runs entirely with setTimeout-based simulated delays). This project deliberately combines every major topic from the course: closures and a factory function for private, validated state; a generator method that yields only the tasks currently due without building an intermediate array; a publish-subscribe event bus that notifies independent listeners when a task completes; async/await with try/catch driving simulated task execution and handling a deliberately failing task; a custom error class enforcing validation with guard clauses; and a memoized helper avoiding repeated work.",

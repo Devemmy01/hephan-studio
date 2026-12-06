@@ -18,32 +18,28 @@ export default function JournalTagsFilter({
   const visibleTags = showAllTags ? allTags : allTags.slice(0, visibleCount);
 
   return (
-    <div className="card-flat rounded-2xl p-6" style={{
-      backgroundColor: "var(--bg-primary)",
-      borderColor: "var(--border-primary)",
-      border: "1px solid var(--border-primary)"
-    }}>
-      <h2 className="font-semibold text-sm mb-4 tracking-tight flex items-center justify-between" style={{ color: "var(--text-primary)" }}>
-        Browse by Topic
+    <div className="mk-card rounded-card p-6">
+      <h2 className="eyebrow mb-4 flex items-center justify-between">
+        Browse by topic
         {currentTag && (
-          <Link href="/journal" className="text-xs text-sage font-medium hover:underline">
-            Clear Tag
+          <Link href="/journal" className="normal-case tracking-normal text-accent-text hover:underline">
+            Clear
           </Link>
         )}
       </h2>
       <div className="flex flex-wrap gap-2">
         {visibleTags.sort().map((t) => {
           const isActive = currentTag === t;
-
           return (
             <Link
               key={t}
               href={isActive ? "/journal" : `/journal/tag/${t}`}
-              className="rounded-full border border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-[#7c6cf6] hover:bg-[#7c6cf6] hover:text-white"
-              style={{
-                backgroundColor: isActive ? "#7c6cf6" : "var(--bg-secondary)",
-                color: isActive ? "white" : "var(--text-secondary)"
-              }}
+              aria-current={isActive ? "page" : undefined}
+              className={
+                isActive
+                  ? "rounded-full border border-fg bg-fg px-3 py-1.5 text-body-sm text-bg"
+                  : "rounded-full border border-border px-3 py-1.5 text-body-sm text-muted transition-colors duration-200 hover:border-muted hover:text-fg"
+              }
             >
               {t.replace(/-/g, " ")}
             </Link>
@@ -53,14 +49,9 @@ export default function JournalTagsFilter({
           <button
             type="button"
             onClick={() => setShowAllTags((current) => !current)}
-            className="cursor-pointer rounded-full border border-dashed border-[color:var(--border-primary)] px-3 py-2 text-xs transition-colors hover:border-[#7c6cf6] hover:text-[#7c6cf6]"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              color: "var(--text-secondary)",
-              borderStyle: "dashed"
-            }}
+            className="rounded-full border border-dashed border-border px-3 py-1.5 text-body-sm text-muted transition-colors duration-200 hover:border-muted hover:text-fg"
           >
-            {showAllTags ? "Show less" : `Show more (${allTags.length - visibleCount})`}
+            {showAllTags ? "Show less" : `${allTags.length - visibleCount} more`}
           </button>
         )}
       </div>

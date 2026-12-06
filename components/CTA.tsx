@@ -1,57 +1,66 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
+import Reveal from "@/components/Reveal";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 interface CTAProps {
   headline: string;
   subtext?: string;
+  eyebrow?: string;
   primaryCTA: { label: string; href: string };
   secondaryCTA?: { label: string; href: string };
+  id?: string;
 }
 
-export default function CTA({ headline, subtext, primaryCTA, secondaryCTA }: CTAProps) {
+// Closing call to action: a dark stage in both themes, one ember action.
+export default function CTA({ headline, subtext, eyebrow, primaryCTA, secondaryCTA, id = "cta-title" }: CTAProps) {
   return (
-    <section>
-      <div className="relative">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="dark-visual lumyn-noise relative z-10 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#09090b] p-7 text-left text-white shadow-[0_35px_110px_rgba(0,0,0,0.28)] sm:p-10 md:rounded-[2.25rem] md:p-14 lg:p-16"
-        >
-          <div className="pointer-events-none absolute -right-28 -top-32 h-96 w-96 rounded-full bg-[#7c6cf6]/25 blur-[120px]" />
-          <div className="lumyn-grid pointer-events-none absolute inset-0 opacity-20" />
-          <div className="relative z-20 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-4xl">
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
-                Start something useful
-              </p>
-              <h2 className="text-balance text-[clamp(2.6rem,5.7vw,5.8rem)] font-medium leading-[0.92] tracking-[-0.055em] text-white">
-              {headline}
-              </h2>
-            
-              {subtext && (
-                <p className="mt-6 max-w-2xl text-base leading-7 text-white/55 md:text-lg md:leading-8">
-                  {subtext}
-                </p>
-              )}
-            </div>
+    <section aria-labelledby={id}>
+      <Reveal>
+        <div className="relative overflow-hidden rounded-stage border border-white/10 bg-forge px-6 py-16 text-ash md:px-16 md:py-24">
+          <div aria-hidden="true" className="mk-grid-dark mk-fade-y pointer-events-none absolute inset-0 opacity-70" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,75,31,0.32),transparent)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(255,176,59,0.1),transparent)]" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 120"
+            className="pointer-events-none absolute -bottom-20 right-10 hidden h-72 w-72 text-ash opacity-[0.035] md:block"
+          >
+            <g fill="none" stroke="currentColor" strokeWidth="18">
+              <path d="M30 104V24" />
+              <path d="M30 76H44L56 64H90" />
+              <path d="M90 104V36" />
+            </g>
+            <circle cx="30" cy="18" r="12" fill="currentColor" />
+            <circle cx="90" cy="25" r="10.5" fill="none" stroke="currentColor" strokeWidth="9" />
+          </svg>
 
-            <div className="flex min-w-fit flex-col gap-3 sm:flex-row lg:flex-col">
-              <Link href={primaryCTA.href} className="inline-flex min-h-14 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#111] transition hover:bg-[#7c6cf6] hover:text-white">
-                {primaryCTA.label}
-              </Link>
-              {secondaryCTA && (
-                <Link href={secondaryCTA.href} className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-semibold text-white transition hover:border-[#7c6cf6] hover:bg-[#7c6cf6]/15">
-                  {secondaryCTA.label}
-                </Link>
-              )}
-            </div>
+          <div className="relative z-10 max-w-3xl">
+            {eyebrow && (
+              <p className="flex items-center gap-3 font-mono text-label uppercase text-steel">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />
+                {eyebrow}
+              </p>
+            )}
+            <h2
+              id={id}
+              className="mt-5 text-balance font-display text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.045em] text-ash"
+            >
+              {headline}
+            </h2>
+            {subtext && <p className="mt-6 max-w-2xl text-body text-steel md:text-body-lg">{subtext}</p>}
           </div>
-        </motion.div>
-      </div>
+          <div className="relative z-10 mt-10 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={primaryCTA.href} size="lg">
+              {primaryCTA.label}
+              <ArrowIcon />
+            </ButtonLink>
+            {secondaryCTA && (
+              <ButtonLink href={secondaryCTA.href} size="lg" variant="onDark">
+                {secondaryCTA.label}
+              </ButtonLink>
+            )}
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

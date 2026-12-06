@@ -3,6 +3,7 @@ import type {
   GeneratedLesson,
   GeneratedModule,
 } from "@/lib/academy";
+import { beginnerBrief, shortMission } from "@/lib/academy-brief";
 
 export type PracticeCodeFileSnapshot = {
   name: string;
@@ -62,6 +63,13 @@ function workspaceFileName(language: string) {
   return names[language] ?? "main.txt";
 }
 
+function commentBlock(text: string, prefix: string) {
+  return text
+    .split("\n")
+    .map((line) => (line ? `${prefix} ${line}` : prefix))
+    .join("\n");
+}
+
 function workspaceStarterCode(language: string, title: string, brief: string) {
   const cleanTitle = title.replace(/[<>]/g, "");
   const cleanBrief = brief.replace(/--/g, "-");
@@ -73,15 +81,15 @@ function workspaceStarterCode(language: string, title: string, brief: string) {
     kotlin: `fun main() {\n  println("${cleanTitle}")\n}`,
     markdown: `# ${cleanTitle}\n\n${cleanBrief}\n`,
     php: `<?php\necho "${cleanTitle}";\n`,
-    python: `"""${cleanBrief}"""\n\nprint("${cleanTitle}")\n`,
-    ruby: `# ${cleanBrief}\n\nputs "${cleanTitle}"\n`,
+    python: `${commentBlock(cleanBrief, "#")}\n\nprint("${cleanTitle}")\n`,
+    ruby: `${commentBlock(cleanBrief, "#")}\n\nputs "${cleanTitle}"\n`,
     rust: `fn main() {\n    println!("${cleanTitle}");\n}`,
-    sql: `-- ${cleanBrief}\n\nSELECT '${cleanTitle}' AS project_title;`,
+    sql: `${commentBlock(cleanBrief, "--")}\n\nSELECT '${cleanTitle}' AS project_title;`,
     swift: `print("${cleanTitle}")`,
     tsx: `type ${cleanTitle.replace(/[^A-Za-z0-9_]/g, "") || "Learning"}Props = {\n  title: string;\n};\n\nexport function App({ title }: ${cleanTitle.replace(/[^A-Za-z0-9_]/g, "") || "Learning"}Props) {\n  return <main>{title}</main>;\n}\n\nconsole.log("${cleanTitle}");`,
     typescript: `type Nullable<T> = {\n  [K in keyof T]: T[K] | null;\n};\n\ntype Project = {\n  title: string;\n  complete: boolean;\n};\n\nconst project: Nullable<Project> = {\n  title: "${cleanTitle}",\n  complete: null,\n};\n\nconsole.log(project);`,
   };
-  return starters[language] ?? `# ${cleanTitle}\n\n${cleanBrief}\n`;
+  return starters[language] ?? `${commentBlock(cleanBrief, "#")}\n`;
 }
 
 function nonBrowserWorkspaceFiles(
@@ -99,7 +107,7 @@ function nonBrowserWorkspaceFiles(
     {
       name: "README.md",
       language: "markdown",
-      value: `# ${readmeTitle}\n\n${brief}\n\n## How to run or test\n\nExplain the command, inputs, expected output, and evidence for your submission.`,
+      value: `# ${readmeTitle}\n\n${brief}\n\n## What I built\n\nIn 2 or 3 sentences, say what your program does and how to run it.`,
     },
   ];
 }
@@ -137,8 +145,8 @@ export function buildLessonWorkspaceFiles(
   if (language === "html") return undefined;
 
   const title = lesson.title.replace(/[<>]/g, "");
-  const brief = `Practice: ${lesson.practicalTask}${
-    lesson.challenge ? `\nChallenge: ${lesson.challenge}` : ""
+  const brief = `Your task: ${shortMission(lesson.practicalTask)}${
+    lesson.challenge ? `\nBonus: ${shortMission(lesson.challenge)}` : ""
   }`;
   const starter = lesson.starterCode || lesson.codeExample?.code;
 
@@ -155,7 +163,7 @@ export function buildAssignmentWorkspaceFiles(
   module: GeneratedModule,
 ): PracticeCodeFileSnapshot[] {
   const title = module.title.replace(/[<>]/g, "");
-  const brief = `Assignment: ${module.assignment}\nMini project: ${module.miniProject}`;
+  const brief = beginnerBrief(module.assignment, module.assignmentDeliverables);
   const language = detectWorkspaceLanguage(
     `${module.title} ${module.description} ${module.assignment} ${module.miniProject} ${module.labEnvironment ?? ""}`,
   );
@@ -177,8 +185,7 @@ export function buildAssignmentWorkspaceFiles(
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Assignment: ${module.assignment} -->
-  <!-- Mini project: ${module.miniProject} -->
+  <!-- Your mission: ${shortMission(module.assignment).replace(/--/g, "-")} -->
 
   <main>
     <h1>${title} Project</h1>

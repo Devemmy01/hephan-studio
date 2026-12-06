@@ -15,7 +15,7 @@ export const pythonAdvancedCourse: GeneratedCourse = {
   difficulty: "Advanced",
   modules: [module1, module2, module3, module4, module5, module6, module7],
   finalProject:
-    "Build a Task Scheduler entirely inside the Lumyn Academy workspace: an in-memory task scheduling and event system combining dunder methods, a custom context manager, a generator function, and a custom decorator, that saves and loads its tasks to and from a JSON file.",
+    "Build a Task Scheduler entirely inside the Hephan Academy workspace: an in-memory task scheduling and event system combining dunder methods, a custom context manager, a generator function, and a custom decorator, that saves and loads its tasks to and from a JSON file.",
   finalProjectPlan: {
     overview:
       "You'll build a class-based Task Scheduler that manages a collection of tasks, each with a title, a priority, and a due day (a plain integer standing in for a due date, so the project stays deterministic and easy to test). This project deliberately combines every major topic from the course: a Task class with dunder methods for representation, equality, and ordering; a generator method that yields only the tasks currently due; a custom context manager for timing how long processing takes; a decorator that logs when a task handler runs; and JSON file persistence so the scheduler's state survives between runs.",

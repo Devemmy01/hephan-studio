@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionText } from "@/components/academy/quest/QuestionText";
 import { useEffect, useRef, useState } from "react";
 import { type GeneratedLesson } from "@/lib/academy";
 import { ChevronDownIcon } from "@/components/academy/dashboard/icons";
@@ -88,9 +89,9 @@ export function LessonCard({
       onToggle={(event) => {
         if (event.currentTarget.open) onOpen?.();
       }}
-      className="group overflow-hidden rounded-2xl border border-black/[0.08] bg-white/80 transition hover:border-[#7c6cf6]/25 open:bg-white open:shadow-sm dark:border-white/[0.08] dark:bg-[#111219] dark:open:bg-white/[0.04]"
+      className="group overflow-hidden rounded-2xl border border-black/[0.08] bg-white/80 transition hover:border-ember/25 open:bg-white open:shadow-sm dark:border-white/[0.08] dark:bg-coal dark:open:bg-white/[0.04]"
     >
-      <summary className="grid cursor-pointer list-none gap-4 p-4 outline-none transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-[#7c6cf6] md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_180px] lg:items-center sm:p-5 [&::-webkit-details-marker]:hidden">
+      <summary className="grid cursor-pointer list-none gap-4 p-4 outline-none transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-ember md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_180px] lg:items-center sm:p-5 [&::-webkit-details-marker]:hidden">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-xs font-bold ${completed ? "bg-emerald-500 text-white" : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.07] dark:text-white/60"}`}
         >
@@ -109,7 +110,7 @@ export function LessonCard({
               target="_blank"
               rel="noreferrer"
               onClick={(event) => event.stopPropagation()}
-              className="text-[#6c5ce7] underline-offset-4 hover:underline dark:text-[#b9b1ff]"
+              className="text-accent-text underline-offset-4 hover:underline dark:text-ember"
             >
               Watch lesson
             </a>
@@ -118,7 +119,7 @@ export function LessonCard({
         <span className="grid gap-2 md:col-span-2 lg:col-span-1 lg:min-w-40">
           <span className="relative h-2 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
             <span
-              className="academy-xp-bar absolute inset-y-0 left-0 overflow-hidden rounded-full bg-[#7c6cf6]"
+              className="academy-xp-bar absolute inset-y-0 left-0 overflow-hidden rounded-full bg-ember"
               style={{ width: `${completed ? 100 : 35}%` }}
             />
           </span>
@@ -140,7 +141,7 @@ export function LessonCard({
               key={step}
               className="flex gap-3 py-3 first:pt-0 last:pb-0 sm:block sm:rounded-2xl sm:border sm:border-black/[0.07] sm:bg-black/[0.025] sm:p-3 sm:dark:border-white/[0.07] sm:dark:bg-white/[0.035]"
             >
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#7c6cf6]/10 text-[9px] font-black text-[#6c5ce7] dark:text-[#b9b1ff] sm:hidden">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ember/10 text-[9px] font-black text-accent-text sm:hidden">
                 {stepIndex + 1}
               </span>
               <p className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-white/45 sm:block">
@@ -154,7 +155,7 @@ export function LessonCard({
         </div>
         <div className="-mx-4 mt-4 overflow-hidden border-y border-red-500/15 bg-red-500/[0.035] dark:border-red-400/20 dark:bg-red-400/[0.045] sm:mx-0 sm:mt-5 sm:rounded-2xl sm:border-x">
           <div
-            className={`relative overflow-hidden bg-[#08090d] ${
+            className={`relative overflow-hidden bg-forge ${
               enrichedVideo ? "aspect-video" : "min-h-48"
             }`}
           >
@@ -167,7 +168,7 @@ export function LessonCard({
                 className="h-full w-full border-0"
               />
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.16),transparent_58%),linear-gradient(145deg,#0b0c12,#14101a)] p-6 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.16),transparent_58%),linear-gradient(145deg,#100F0E,#100F0E)] p-6 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/15 text-red-200 ring-1 ring-red-500/20">
                   ▶
                 </div>
@@ -214,7 +215,7 @@ export function LessonCard({
               )}
               <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-white/60">
                 {lesson.videoLearningGoal ??
-                  "Watch a strong visual explanation first, then use Lumyn for practice and assessment."}
+                  "Watch a strong visual explanation first, then use Hephan for practice and assessment."}
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
@@ -248,7 +249,7 @@ export function LessonCard({
             </div>
           )}
         </div>
-        <div className="mt-4 border-l-2 border-[#7c6cf6]/55 py-1 pl-3 text-sm leading-6 sm:mt-5 sm:rounded-2xl sm:border sm:border-black/[0.07] sm:bg-black/[0.025] sm:p-4 sm:dark:border-white/[0.07] sm:dark:bg-white/[0.035]">
+        <div className="mt-4 border-l-2 border-ember/55 py-1 pl-3 text-sm leading-6 sm:mt-5 sm:rounded-2xl sm:border sm:border-black/[0.07] sm:bg-black/[0.025] sm:p-4 sm:dark:border-white/[0.07] sm:dark:bg-white/[0.035]">
           <span className="font-bold text-neutral-800 dark:text-white">
             Practice:
           </span>{" "}
@@ -362,11 +363,11 @@ export function LessonCard({
                       key={`${item}-${itemIndex}`}
                       className="flex min-w-0 flex-1 items-center gap-2 sm:flex-col"
                     >
-                      <div className="flex min-h-16 flex-1 items-center justify-center rounded-xl border border-[#7c6cf6]/15 bg-[#7c6cf6]/[0.06] p-3 text-center text-xs font-medium leading-5">
+                      <div className="flex min-h-16 flex-1 items-center justify-center rounded-xl border border-ember/15 bg-ember/[0.06] p-3 text-center text-xs font-medium leading-5">
                         {item}
                       </div>
                       {itemIndex < lesson.visualAid!.items.length - 1 && (
-                        <span className="rotate-90 text-[#7c6cf6] sm:rotate-0">
+                        <span className="rotate-90 text-accent-text sm:rotate-0">
                           →
                         </span>
                       )}
@@ -377,7 +378,7 @@ export function LessonCard({
             )}
             {(lesson.codeExample || lesson.starterCode) && (
               <div className="mt-4 overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.08]">
-                <div className="flex items-center justify-between bg-[#111218] px-4 py-3 text-white">
+                <div className="flex items-center justify-between bg-coal px-4 py-3 text-white">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">
                     {lesson.starterCode ? "Starter code" : "Example"} ·{" "}
                     {lesson.codeExample?.language ?? "code"}
@@ -393,7 +394,7 @@ export function LessonCard({
                   language={lesson.codeExample?.language ?? "code"}
                 />
                 {lesson.codeExample?.explanation && (
-                  <p className="border-t border-white/[0.08] bg-[#111218] px-4 py-3 text-xs leading-5 text-white/50">
+                  <p className="border-t border-white/[0.08] bg-coal px-4 py-3 text-xs leading-5 text-white/50">
                     {lesson.codeExample.explanation}
                   </p>
                 )}
@@ -420,7 +421,7 @@ export function LessonCard({
             type="button"
             disabled={pending || (!completed && hasQuickCheck && !quickCheckPassed)}
             onClick={onToggle}
-            className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition disabled:opacity-60 sm:w-auto ${completed ? "bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15" : "bg-[#7c6cf6] text-white hover:bg-[#6b5bdd]"}`}
+            className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition disabled:opacity-60 sm:w-auto ${completed ? "bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15" : "bg-ember text-forge hover:bg-[#ff6a43]"}`}
           >
             {pending && <LoadingSpinner />}
             {pending
@@ -476,19 +477,19 @@ function LessonQuickCheck({
   };
 
   return (
-    <section className="mt-5 overflow-hidden rounded-2xl border border-[#7c6cf6]/20 bg-[#7c6cf6]/[0.045]" aria-label="Lesson knowledge check">
-      <div className="flex items-center justify-between gap-4 border-b border-[#7c6cf6]/12 px-4 py-3">
+    <section className="mt-5 overflow-hidden rounded-2xl border border-ember/20 bg-ember/[0.045]" aria-label="Lesson knowledge check">
+      <div className="flex items-center justify-between gap-4 border-b border-ember/12 px-4 py-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#6c5ce7] dark:text-[#b9b1ff]">Quick check</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-accent-text">Quick check</p>
           <p className="mt-1 text-xs text-neutral-500 dark:text-white/45">One question at a time · instant feedback</p>
         </div>
-        <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-black text-[#6c5ce7] shadow-sm dark:bg-white/[0.06] dark:text-[#b9b1ff]">{questionIndex + 1}/{questions.length}</span>
+        <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-black text-accent-text shadow-sm dark:bg-white/[0.06] dark:text-ember">{questionIndex + 1}/{questions.length}</span>
       </div>
       <div className="p-4 sm:p-5">
         <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.08]">
-          <span className="block h-full rounded-full bg-[#7c6cf6] transition-all" style={{ width: `${((questionIndex + (correct ? 1 : 0)) / questions.length) * 100}%` }} />
+          <span className="block h-full rounded-full bg-ember transition-all" style={{ width: `${((questionIndex + (correct ? 1 : 0)) / questions.length) * 100}%` }} />
         </div>
-        <h3 className="text-sm font-semibold leading-6 sm:text-base">{question.question}</h3>
+        <h3 className="text-sm font-semibold leading-6 sm:text-base"><QuestionText question={question.question} /></h3>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {question.options.map((option, optionIndex) => {
             const selected = selectedOption === optionIndex;
@@ -503,9 +504,9 @@ function LessonQuickCheck({
                   setSelectedOption(optionIndex);
                   setChecked(false);
                 }}
-                className={`rounded-xl border p-3 text-left text-xs font-semibold leading-5 transition ${isCorrect ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : isWrong ? "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-300" : selected ? "border-[#7c6cf6]/50 bg-[#7c6cf6]/10" : "border-black/[0.08] bg-white/60 hover:border-[#7c6cf6]/30 dark:border-white/10 dark:bg-white/[0.035]"}`}
+                className={`rounded-xl border p-3 text-left text-xs font-semibold leading-5 transition ${isCorrect ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : isWrong ? "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-300" : selected ? "border-ember/50 bg-ember/10" : "border-black/[0.08] bg-white/60 hover:border-ember/30 dark:border-white/10 dark:bg-white/[0.035]"}`}
               >
-                <span className="mr-2 text-[#7c6cf6]">{String.fromCharCode(65 + optionIndex)}.</span>{option}
+                <span className="mr-2 text-accent-text">{String.fromCharCode(65 + optionIndex)}.</span>{option}
               </button>
             );
           })}
@@ -526,7 +527,7 @@ function LessonQuickCheck({
                 setChecked(true);
                 if (answerIsCorrect) setCorrectCount((count) => Math.max(count, questionIndex + 1));
               }}
-              className="rounded-xl bg-[#7c6cf6] px-5 py-2.5 text-xs font-black text-white transition hover:bg-[#6b5bdd] disabled:cursor-not-allowed disabled:opacity-45"
+              className="rounded-xl bg-ember px-5 py-2.5 text-xs font-black text-forge transition hover:bg-[#ff6a43] disabled:cursor-not-allowed disabled:opacity-45"
             >
               Check answer
             </button>
@@ -583,7 +584,7 @@ function ListPanel({
         {items.map((item, index) => (
           <li key={`${title}-${index}`} className={ordered ? "" : "flex gap-2"}>
             {!ordered && (
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c6cf6]" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
             )}
             <span>{item}</span>
           </li>
@@ -596,7 +597,7 @@ function ListPanel({
 function HighlightedCode({
   code,
   language,
-  className = "academy-scrollbar overflow-x-auto bg-[#090a0d] p-4 text-xs leading-6 text-[#d8d5ff]",
+  className = "academy-scrollbar overflow-x-auto bg-forge p-4 text-xs leading-6 text-ember",
   hideLineNumbers = false,
 }: {
   code: string;
@@ -607,7 +608,7 @@ function HighlightedCode({
   const lines = code.split("\n");
 
   return (
-    <pre className={`font-mono text-[#d8d5ff] ${className}`}>
+    <pre className={`font-mono text-ember ${className}`}>
       <code aria-label={`${language} code sample`}>
         {lines.map((line, index) => (
           <span
@@ -634,15 +635,15 @@ function highlightCodeLine(line: string) {
   const tokens = line.split(tokenPattern).filter((token) => token !== "");
 
   return tokens.map((token, index) => {
-    let className = "text-[#d8d5ff]";
-    if (/^(\/\/|\/\*|<!--)/.test(token)) className = "text-[#6f7890]";
+    let className = "text-ember";
+    if (/^(\/\/|\/\*|<!--)/.test(token)) className = "text-[#8B8F96]";
     else if (/^["'`]/.test(token)) className = "text-[#a7f3d0]";
     else if (
       /^(const|let|var|function|return|if|else|for|while|class|new|import|from|export|default|async|await|try|catch|throw|type|interface|extends|public|private|protected|def|True|False|None)$/.test(
         token,
       )
     )
-      className = "text-[#c4b5fd]";
+      className = "text-[#E4DDD1]";
     else if (
       /^(div|span|main|section|button|input|form|html|body|head|style|script|h1|h2|p|a)$/.test(
         token,
@@ -652,7 +653,7 @@ function highlightCodeLine(line: string) {
     else if (/^#[A-Fa-f0-9]{3,8}$/.test(token) || /^\d/.test(token))
       className = "text-[#fbbf24]";
     else if (/^[{}()[\].,;:<>/=+\-*]$/.test(token))
-      className = "text-[#94a3b8]";
+      className = "text-[#8B8F96]";
     return (
       <span key={`${index}-${token}`} className={className}>
         {token}
@@ -822,9 +823,9 @@ export function PracticeCodeWorkspace({
 
   return (
     <div className="mt-5 overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.08]">
-      <div className="flex items-center justify-between bg-[#111218] px-4 py-3 text-white">
+      <div className="flex items-center justify-between bg-coal px-4 py-3 text-white">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#a99eff]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ember">
             {title}
           </p>
           <p className="mt-0.5 text-[10px] text-white/55">{subtitle}</p>
@@ -833,7 +834,7 @@ export function PracticeCodeWorkspace({
           type="button"
           onClick={runCode}
           disabled={running || !runSupported}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#7c6cf6] px-3 py-2 text-xs font-bold text-white disabled:opacity-60 whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-lg bg-ember px-3 py-2 text-xs font-bold text-forge disabled:opacity-60 whitespace-nowrap"
         >
           {running && <LoadingSpinner />}
           {running
@@ -846,7 +847,7 @@ export function PracticeCodeWorkspace({
         </button>
       </div>
       {files.length > 1 && (
-        <div className="flex flex-wrap gap-1 border-b border-white/[0.08] bg-[#090a0d] px-3 pt-3">
+        <div className="flex flex-wrap gap-1 border-b border-white/[0.08] bg-forge px-3 pt-3">
           {files.map((file) => {
             const active = file.id === activeFile.id;
             return (
@@ -856,7 +857,7 @@ export function PracticeCodeWorkspace({
                 onClick={() => selectFile(file)}
                 className={`rounded-t-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.12em] transition ${
                   active
-                    ? "bg-[#151720] text-[#d8d5ff]"
+                    ? "bg-[#100F0E] text-ember"
                     : "text-white/60 hover:bg-white/[0.05] hover:text-white/85"
                 }`}
               >
@@ -875,7 +876,7 @@ export function PracticeCodeWorkspace({
         />
         {browserRunnable ? (
           <div className="min-h-72 bg-white">
-            <div className="flex h-10 items-center justify-between border-b border-black/10 bg-[#f8fafc] px-4 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
+            <div className="flex h-10 items-center justify-between border-b border-black/10 bg-[#FAF8F4] px-4 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
               <span>Output</span>
               <span>Run {previewRun + 1}</span>
             </div>
@@ -920,21 +921,21 @@ function TerminalOutputPanel({
   const command = terminalCommandForFile(primaryFile);
 
   return (
-    <div className="min-h-72 bg-[#05070b] text-white">
-      <div className="flex h-10 items-center justify-between border-b border-white/10 bg-[#0d1117] px-4 text-[10px] font-black uppercase tracking-[0.14em] text-white/60">
+    <div className="min-h-72 bg-forge text-white">
+      <div className="flex h-10 items-center justify-between border-b border-white/10 bg-[#100F0E] px-4 text-[10px] font-black uppercase tracking-[0.14em] text-white/60">
         <span>Terminal output</span>
         <span>{nonEmptyCount}/{files.length} files</span>
       </div>
       <div className="grid min-h-[248px] grid-rows-[auto_1fr]">
-        <div className="border-b border-white/10 bg-[#080b10] px-4 py-3 font-mono text-xs leading-6 text-white/70">
+        <div className="border-b border-white/10 bg-[#100F0E] px-4 py-3 font-mono text-xs leading-6 text-white/70">
           <p>
             <span className="text-emerald-300">$</span>{" "}
             <span>{command}</span>
           </p>
           <p className="mt-1 text-[11px] leading-5 text-white/55">
             {autoRun
-              ? "This is the real output from running your code in this workspace. Click Run code again any time to refresh it; you can add notes below it too."
-              : "Use this Academy terminal panel to record expected output, test cases, errors, or results from the built-in runner. This evidence is included with your submission; do not paste an external link."}
+              ? "What your program prints shows up here. Press Run code to try it."
+              : "Write what your code should print, or paste the result from your tests. It is included when you submit."}
           </p>
         </div>
         <textarea
@@ -946,7 +947,7 @@ function TerminalOutputPanel({
               ? `Click "Run code" to see ${primaryFile?.name ?? "your code"}'s output here...`
               : `Record in-system output or test evidence for ${primaryFile?.name ?? "your code"} here...`
           }
-          className="min-h-[208px] w-full resize-y border-0 bg-[#05070b] p-4 font-mono text-xs leading-6 text-emerald-100 outline-none placeholder:text-white/25"
+          className="min-h-[208px] w-full resize-y border-0 bg-forge p-4 font-mono text-xs leading-6 text-emerald-100 outline-none placeholder:text-white/25"
           aria-label="Terminal output"
         />
       </div>
@@ -1249,7 +1250,7 @@ function CodeEditor({
   const [scroll, setScroll] = useState({ left: 0, top: 0 });
 
   return (
-    <div className="relative min-h-72 overflow-hidden bg-[#090a0d]">
+    <div className="relative min-h-72 overflow-hidden bg-forge">
       <div
         className="pointer-events-none absolute inset-0"
         style={{ transform: `translate(${-scroll.left}px, ${-scroll.top}px)` }}
@@ -1273,7 +1274,7 @@ function CodeEditor({
         spellCheck={false}
         wrap="soft"
         placeholder={`Write ${fileName} here...`}
-        className="academy-scrollbar relative min-h-72 w-full resize-y overflow-auto border-0 bg-transparent p-4 font-mono text-xs leading-6 text-transparent caret-[#f8fafc] outline-none selection:bg-[#7c6cf6]/35 placeholder:text-white/28"
+        className="academy-scrollbar relative min-h-72 w-full resize-y overflow-auto border-0 bg-transparent p-4 font-mono text-xs leading-6 text-transparent caret-[#FAF8F4] outline-none selection:bg-ember/35 placeholder:text-white/28"
         aria-label={`${fileName} code editor`}
       />
     </div>
@@ -1568,7 +1569,7 @@ function buildHtmlPreview(
   const bodyHasMarkup =
     bodyContent.replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
   if (!bodyHasMarkup && !js.trim()) {
-    return `<!doctype html><html><head>${previewStyle}</head><body><main class="lumyn-empty-preview"><div><p>No visible output yet</p><h1>Your HTML body is empty.</h1><span>Add something between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>, like <code>&lt;h1&gt;Hello&lt;/h1&gt;</code>, then click Run code.</span></div></main></body></html>`;
+    return `<!doctype html><html><head>${previewStyle}</head><body><main class="hephan-empty-preview"><div><p>No visible output yet</p><h1>Your HTML body is empty.</h1><span>Add something between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>, like <code>&lt;h1&gt;Hello&lt;/h1&gt;</code>, then click Run code.</span></div></main></body></html>`;
   }
 
   const script = `${buildPreviewScript(js)}${buildPreviewNavigation(htmlPages, js)}`;
@@ -1592,7 +1593,7 @@ function buildHtmlPreview(
 function buildPreviewScript(js: string) {
   if (!js.trim()) return "";
   const serialized = JSON.stringify(js).replace(/<\/script/gi, "<\\/script");
-  return `<script>const lumynOutput=document.getElementById('output');const lumynWrite=(...args)=>{if(!lumynOutput)return;lumynOutput.textContent+=args.map(v=>typeof v==='object'?JSON.stringify(v,null,2):String(v)).join(' ')+'\\n';};const originalLog=console.log;const originalError=console.error;console.log=(...args)=>{originalLog(...args);lumynWrite(...args);};console.error=(...args)=>{originalError(...args);lumynWrite('Error:',...args);};try{(0,eval)(${serialized})}catch(error){lumynWrite('Error:',error.message)}if(lumynOutput&&!lumynOutput.textContent.trim())lumynOutput.textContent='Code ran. Use console.log(...) to print here, or update the page from script.js.';<\/script>`;
+  return `<script>const hephanOutput=document.getElementById('output');const hephanWrite=(...args)=>{if(!hephanOutput)return;hephanOutput.textContent+=args.map(v=>typeof v==='object'?JSON.stringify(v,null,2):String(v)).join(' ')+'\\n';};const originalLog=console.log;const originalError=console.error;console.log=(...args)=>{originalLog(...args);hephanWrite(...args);};console.error=(...args)=>{originalError(...args);hephanWrite('Error:',...args);};try{(0,eval)(${serialized})}catch(error){hephanWrite('Error:',error.message)}if(hephanOutput&&!hephanOutput.textContent.trim())hephanOutput.textContent='Code ran. Use console.log(...) to print here, or update the page from script.js.';<\/script>`;
 }
 
 function buildPreviewNavigation(htmlPages: Record<string, string>, js: string) {
@@ -1603,24 +1604,24 @@ function buildPreviewNavigation(htmlPages: Record<string, string>, js: string) {
     "<\\/script",
   );
   const serializedJs = JSON.stringify(js).replace(/<\/script/gi, "<\\/script");
-  return `<script>const lumynPages=${serializedPages};const lumynUserScript=${serializedJs};function lumynBodyFromPage(html){const parsed=new DOMParser().parseFromString(html,'text/html');return parsed.body?parsed.body.innerHTML:html;}function lumynRunUserScript(){if(!lumynUserScript.trim())return;try{(0,eval)(lumynUserScript)}catch(error){console.error(error)}}document.addEventListener('click',(event)=>{const link=event.target.closest&&event.target.closest('a[href]');if(!link)return;const rawHref=link.getAttribute('href')||'';const pageName=rawHref.split('#')[0].split('?')[0].split('/').pop();if(!pageName||!lumynPages[pageName])return;event.preventDefault();document.body.innerHTML=lumynBodyFromPage(lumynPages[pageName]);lumynRunUserScript();});<\/script>`;
+  return `<script>const hephanPages=${serializedPages};const hephanUserScript=${serializedJs};function hephanBodyFromPage(html){const parsed=new DOMParser().parseFromString(html,'text/html');return parsed.body?parsed.body.innerHTML:html;}function hephanRunUserScript(){if(!hephanUserScript.trim())return;try{(0,eval)(hephanUserScript)}catch(error){console.error(error)}}document.addEventListener('click',(event)=>{const link=event.target.closest&&event.target.closest('a[href]');if(!link)return;const rawHref=link.getAttribute('href')||'';const pageName=rawHref.split('#')[0].split('?')[0].split('/').pop();if(!pageName||!hephanPages[pageName])return;event.preventDefault();document.body.innerHTML=hephanBodyFromPage(hephanPages[pageName]);hephanRunUserScript();});<\/script>`;
 }
 
 function previewBaseStyles() {
   return `
     *{box-sizing:border-box}
-    html{scrollbar-color:rgba(124,108,246,.55) rgba(15,23,42,.08);scrollbar-width:thin}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0f172a}
+    html{scrollbar-color:rgba(255,75,31,.55) rgba(16,15,14,.08);scrollbar-width:thin}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#100F0E}
     ::-webkit-scrollbar{width:9px;height:9px}
-    ::-webkit-scrollbar-track{background:rgba(15,23,42,.08)}
-    ::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(124,108,246,.6);background-clip:content-box}
-    ::-webkit-scrollbar-thumb:hover{background:rgba(124,108,246,.78);background-clip:content-box}
-    #output{white-space:pre-wrap;border:1px solid #e2e8f0;border-radius:12px;min-height:96px;padding:14px;background:#f8fafc;color:#0f172a}
-    .lumyn-empty-preview{display:grid;min-height:248px;place-items:center;padding:24px;text-align:center}
-    .lumyn-empty-preview div{max-width:380px}
-    .lumyn-empty-preview p{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7c6cf6}
-    .lumyn-empty-preview h1{margin:0;font-size:22px}
-    .lumyn-empty-preview span{display:block;margin:12px 0 0;line-height:1.6;color:#64748b}
+    ::-webkit-scrollbar-track{background:rgba(16,15,14,.08)}
+    ::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(255,75,31,.6);background-clip:content-box}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(255,75,31,.78);background-clip:content-box}
+    #output{white-space:pre-wrap;border:1px solid #F2EDE5;border-radius:12px;min-height:96px;padding:14px;background:#FAF8F4;color:#100F0E}
+    .hephan-empty-preview{display:grid;min-height:248px;place-items:center;padding:24px;text-align:center}
+    .hephan-empty-preview div{max-width:380px}
+    .hephan-empty-preview p{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FF4B1F}
+    .hephan-empty-preview h1{margin:0;font-size:22px}
+    .hephan-empty-preview span{display:block;margin:12px 0 0;line-height:1.6;color:#8B8F96}
   `;
 }
 

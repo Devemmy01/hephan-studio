@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -9,23 +9,25 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-[color:var(--bg-secondary)]">
-      <div className="pointer-events-none absolute -left-40 top-[-12rem] h-[34rem] w-[34rem] rounded-full bg-[#7c6cf6]/15 blur-[130px]" />
-      <div className="container-mid relative text-center">
-        <p className="mb-6 font-[Georgia] text-8xl font-normal italic tracking-[-0.06em] text-[#897af8] md:text-9xl" aria-hidden="true">
-          404
+    <section className="relative flex min-h-[72vh] items-center overflow-hidden">
+      <div aria-hidden="true" className="mk-grid mk-fade-top pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-240px] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,75,31,0.14),transparent)]" />
+      <div className="relative mx-auto max-w-3xl px-4 py-24 text-center md:px-8">
+        <p className="font-mono text-label uppercase text-muted">Error 404</p>
+        <h1 className="mk-display mt-6 text-[clamp(2.75rem,7vw,5.5rem)] text-fg">
+          This page doesn&apos;t exist<span className="text-ember">.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-md text-body text-muted md:text-body-lg">
+          It may have moved, or the link may be wrong. Here are good places to go next.
         </p>
-        <h1 className="mb-5 text-4xl font-medium tracking-[-0.045em] text-[color:var(--text-primary)] md:text-7xl">This path ends here.</h1>
-        <p className="body-md max-w-md mx-auto mb-10">
-          This page doesn&apos;t exist or may have been moved. Let&apos;s get you back on track.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/" className="btn-primary">
-            Back to Home
-          </Link>
-          <Link href="/journal" className="btn-secondary">
-            Read the Journal
-          </Link>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/" size="lg">
+            Back to home
+            <ArrowIcon />
+          </ButtonLink>
+          <ButtonLink href="/work" variant="secondary" size="lg">
+            See our work
+          </ButtonLink>
         </div>
       </div>
     </section>

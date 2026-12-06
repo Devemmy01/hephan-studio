@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { AcademyDatabaseUnavailableError, getVerifiedAcademyStudent } from "@/lib/academy-access";
 import { createBunnyVideo, createTusUploadCredentials, deleteBunnyVideo, isBunnyStreamConfigured } from "@/lib/bunny-stream";
 import connectDB from "@/lib/mongodb";
+import { creatorApprovalGate } from "@/lib/creator-gate";
 import CreatorCourse from "@/models/CreatorCourse";
 
 type RouteContext = { params: Promise<{ id: string; m: string; l: string }> };
@@ -15,7 +16,9 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     const { id, m, l } = await params;
     const moduleIndex = Number(m);
     const lessonIndex = Number(l);
-    const { decoded } = await getVerifiedAcademyStudent(request);
+    const { decoded, student } = await getVerifiedAcademyStudent(request);
+    const gate = creatorApprovalGate(student);
+    if (gate) return gate;
 
     await connectDB();
     const course = await CreatorCourse.findOne({ _id: id, creatorUid: decoded.uid });
